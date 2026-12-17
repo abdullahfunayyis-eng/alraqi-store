@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الرجل الراقي — الرئيسية</title>
+<meta name="claude:search" content="متجر إلكتروني عربي للأزياء الرجالية: أشمغة وغتر وأحذية شرقية ورسمية وعطور. يتصفح الزائر المنتجات حسب التصنيف أو العلامة التجارية، ويختار المقاس، ويضيف إلى السلة ويرسل طلبه عبر واتساب. تصميم أسود وذهبي وعاجي مع شريط علامات متحرك.">
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./raqi-store.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F3EA;font-family:'Almarai',system-ui,sans-serif;color:#141414}
+a{color:#7A5C24;text-decoration:none}a:hover{color:#141414}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+@keyframes raqiMarquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.mq-track{animation:raqiMarquee 38s linear infinite}
+.mq:hover .mq-track{animation-play-state:paused}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:900px){.hv{inset:auto;left:6%;top:0;width:auto;height:100%;aspect-ratio:9/16}}
+/* شريط العلامات التجارية المتحرك */
+@keyframes raqiBrandMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.bq{position:relative;overflow:hidden;direction:ltr;background:#141414;border-bottom:1px solid #2E2B27}
+.bq::before,.bq::after{content:"";position:absolute;top:0;bottom:0;width:72px;z-index:2;pointer-events:none}
+.bq::before{left:0;background:linear-gradient(90deg,#141414,rgba(20,20,20,0))}
+.bq::after{right:0;background:linear-gradient(270deg,#141414,rgba(20,20,20,0))}
+.bq-track{display:flex;width:max-content;animation-name:raqiBrandMarquee;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.bq:hover .bq-track,.bq:focus-within .bq-track{animation-play-state:paused}
+.bq-half{display:flex;flex:none;align-items:center}
+.bq-item{display:flex;align-items:center;gap:28px;padding:0 0 0 28px;white-space:nowrap}
+.bq-btn{background:transparent;border:0;padding:0;min-height:58px;color:#C9A45C;font-family:'Almarai',system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:3px;transition:color .3s ease,letter-spacing .3s ease}
+.bq-btn:hover,.bq-btn:focus-visible{color:#FFFFFF;letter-spacing:3.6px;outline:none}
+.bq-btn:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#C9A45C}
+.bq-sep{color:#C9A45C;font-size:8px;opacity:.85}
+@media(max-width:640px){.bq-btn{font-size:14px;letter-spacing:2px;min-height:48px}.bq-item{gap:20px;padding-left:20px}.bq::before,.bq::after{width:32px}}
+@media(prefers-reduced-motion:reduce){
+.mq-track{animation:none}
+.bq-track{animation:none;width:auto;justify-content:center}
+.bq-half{flex-wrap:wrap;justify-content:center;padding:0 12px}
+.bq-half[aria-hidden="true"],.bq-rep{display:none}
+.bq::before,.bq::after{display:none}
+}
+/* بطاقات العلامات التجارية */
+.brand-tile{transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.brand-tile:hover,.brand-tile:focus-visible{border-color:#C9A45C !important;box-shadow:0 10px 26px rgba(20,20,20,.08);transform:translateY(-2px);outline:none}
+@media(prefers-reduced-motion:reduce){.brand-tile{transition:none}.brand-tile:hover{transform:none}}
+@media (max-width: 760px) { .desar-spot { grid-template-columns: 1fr !important; } .desar-spot > img { max-height: 380px !important; } }
+.hero-art { position: absolute; top: 0; left: 0; width: 52%; height: 100%; object-fit: cover; display: block; }
+.hero-art-fade { position: absolute; inset: 0; }
+@media (max-width: 760px) { .hero-art { width: 100%; opacity: .45; } }
+</style>
+</helmet>
+<div dir="rtl" style="min-height: 100vh; background: #F7F3EA; position: relative">
+
+<nav aria-label="التصنيفات" class="mq" style="background: #141414; border-bottom: 1px solid #2E2B27; overflow: hidden; direction: ltr">
+<div class="mq-track" style="display: flex; width: max-content">
+<sc-for list="{{tickerCats}}" as="c" hint-placeholder-count="12">
+<button onClick="{{c.pick}}" dir="rtl" style="background: transparent; border: 0; color: #E9D9B4; font-size: 15px; font-weight: 700; padding: 0 20px; min-height: 46px; display: flex; align-items: center; gap: 20px; white-space: nowrap">{{c.name}}<span aria-hidden="true" style="color: #C9A45C; font-size: 10px">◆</span></button>
+</sc-for>
+</div>
+</nav>
+
+<header style="background: #1B1A18; color: #F7F3EA; padding: 14px 16px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<a href="#top" onClick="{{clearCat}}" aria-label="الرجل الراقي — الرئيسية" style="display: flex; align-items: center; gap: 10px; color: #F7F3EA">
+<img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="شعار الرجل الراقي" style="width: 54px; height: 54px; border-radius: 27px; display: block">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Almarai', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; color: #C9A45C">الرجل الراقي</span>
+<span style="font-size: 10px; letter-spacing: 2px; color: #BDB6A6">THE ELEGANT MAN</span>
+</span>
+</a>
+<nav aria-label="الحساب والسلة" style="margin-inline-start: auto; display: flex; align-items: center; gap: 4px">
+<a href="Account.dc.html" aria-label="حسابي" style="display: flex; align-items: center; justify-content: center; color: #F7F3EA; width: 44px; height: 44px">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
+</a>
+<button aria-label="المفضلة" style="position: relative; background: transparent; border: 0; color: #F7F3EA; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+<span style="position: absolute; top: 2px; left: 2px; background: #C9A45C; color: #141414; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center">{{favCount}}</span>
+</button>
+<button onClick="{{openCart}}" aria-label="سلة المشتريات" style="position: relative; background: transparent; border: 1px solid #C9A45C; color: #C9A45C; width: 46px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+<span style="position: absolute; top: -4px; left: -4px; background: #F7F3EA; color: #141414; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid #141414">{{cartCount}}</span>
+</button>
+<button onClick="{{openMenu}}" aria-label="الرئيسية — قائمة التصنيفات" aria-expanded="{{menuOpen}}" style="background: #C9A45C; border: 0; color: #141414; height: 48px; border-radius: 24px; padding: 0 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+<span>الرئيسية</span>
+</button>
+</nav>
+<div style="order: 3; flex: 1 1 100%; position: relative; min-width: 0">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">ابحث عن منتج</label>
+<div style="display: flex; align-items: center; background: #F7F3EA; border-radius: 999px; padding: 0 18px; height: 48px; gap: 10px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B655A" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="q" value="{{query}}" onChange="{{onQuery}}" placeholder="ابحث عن شماغ، غترة، فروة، حذاء…" style="flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; outline: none; color: #141414">
+</div>
+<sc-if value="{{showSuggest}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 56px; inset-inline: 0; background: #FFFFFF; color: #141414; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.18); padding: 8px; z-index: 30">
+<sc-for list="{{suggestions}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 12px; padding: 8px 10px">
+<div style="width: 44px; height: 44px; border-radius: 8px; background: {{s.bg}}; flex: none"></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 700; font-size: 14px">{{s.name}}</div>
+<div style="font-size: 12px; color: #6B655A">{{s.cat}} · {{s.priceText}}</div>
+</div>
+<button onClick="{{s.add}}" style="border: 0; background: #141414; color: #F7F3EA; border-radius: 999px; padding: 8px 14px; font-size: 13px; min-height: 36px">{{s.addLabel}}</button>
+</div>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px; font-size: 14px; color: #6B655A">لا توجد نتائج مطابقة</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+
+<sc-if value="{{hasTicker}}" hint-placeholder-val="{{ true }}">
+<section aria-label="العلامات التجارية" class="bq">
+<div class="bq-track" style="animation-duration: {{tickerDur}}">
+<sc-for list="{{tickerHalves}}" as="h" hint-placeholder-count="2">
+<div class="bq-half" aria-hidden="{{h.hidden}}">
+<sc-for list="{{h.items}}" as="b" hint-placeholder-count="8">
+<span class="{{b.cls}}"><button class="bq-btn" onClick="{{b.pick}}" tabindex="{{h.tab}}" dir="auto" aria-label="{{b.label}}">{{b.name}}</button><span class="bq-sep" aria-hidden="true">◆</span></span>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<section id="top" aria-label="العروض الرئيسية" style="position: relative; height: 520px; background: #1B1A18; overflow: hidden">
+<video class="hv" src="{{heroVideo}}" poster="./assets/2e915c17fb298a0d0bfd7fdbd6612288.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="فيديو عرض الشماغ"></video>
+<div style="position: absolute; inset: 0; background: linear-gradient(270deg, rgba(20,20,20,.94) 0%, rgba(20,20,20,.75) 45%, rgba(20,20,20,0) 72%)"></div>
+<sc-if value="{{slide2}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: linear-gradient(135deg, #2E241A, #141414); background-image: repeating-linear-gradient(135deg, rgba(201,164,92,.08) 0 2px, transparent 2px 26px)"></div>
+</sc-if>
+<sc-if value="{{slide3}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #F4EFE6; background-image: repeating-linear-gradient(0deg,rgba(158,27,27,.12) 0 10px,transparent 10px 22px),repeating-linear-gradient(90deg,rgba(158,27,27,.12) 0 10px,transparent 10px 22px)"></div>
+</sc-if>
+<sc-if value="{{hasSlideArt}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: {{slideArtBg}}"></div>
+<img class="hero-art" src="{{slideArt}}" alt="{{slideArtAlt}}" style="object-position: {{slideArtPos}}">
+<div class="hero-art-fade" style="background: {{slideArtFade}}"></div>
+</sc-if>
+<div style="position: relative; height: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center">
+<div style="max-width: 560px; display: flex; flex-direction: column; gap: 20px">
+<span style="color: {{slideKickerColor}}; font-size: 14px; letter-spacing: 2px; font-weight: 700">{{slideKicker}}</span>
+<h1 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 60px; line-height: 1.15; color: {{slideTitleColor}}; font-weight: 700">{{slideTitle}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.8; color: {{slideTextColor}}">{{slideText}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button onClick="{{slideAction}}" style="background: #C9A45C; color: #141414; border: 0; padding: 15px 32px; border-radius: 999px; font-weight: 700; font-size: 16px">تسوق الآن</button>
+</div>
+</div>
+</div>
+<button onClick="{{prevSlide}}" aria-label="الشريحة السابقة" style="position: absolute; top: 50%; right: 16px; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 24px; border: 0; background: rgba(247,243,234,.9); color: #141414; font-size: 22px">›</button>
+<button onClick="{{nextSlide}}" aria-label="الشريحة التالية" style="position: absolute; top: 50%; left: 16px; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 24px; border: 0; background: rgba(247,243,234,.9); color: #141414; font-size: 22px">‹</button>
+<div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<button onClick="{{d.pick}}" aria-label="{{d.label}}" style="width: {{d.w}}; height: 10px; border-radius: 5px; border: 0; background: {{d.bg}}; padding: 0"></button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 56px 20px 16px">
+<h2 style="margin: 0 0 24px; font-family: 'Almarai', sans-serif; font-size: 32px; text-align: center">تسوق حسب التصنيف</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 12px">
+<sc-for list="{{catTiles}}" as="c" hint-placeholder-count="12">
+<button onClick="{{c.pick}}" style="background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span style="width: 104px; height: 104px; border-radius: 52px; background: {{c.bg}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px #E2D9C5; display: block; overflow: hidden"><sc-if value="{{c.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if></span>
+<span style="font-weight: 700; font-size: 14px; color: #141414">{{c.name}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<sc-if value="{{hasCat}}" hint-placeholder-val="{{ false }}">
+<section id="results" style="max-width: 1320px; margin: 0 auto; padding: 40px 20px 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px">
+<h2 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 30px">{{catTitle}} <span style="font-family: 'Almarai', sans-serif; font-size: 15px; color: #6B655A; font-weight: 400">({{catCount}} منتج)</span></h2>
+<button onClick="{{clearCat}}" style="border: 1px solid #141414; background: transparent; border-radius: 999px; padding: 0 18px; min-height: 44px; font-size: 14px">إلغاء التصفية ×</button>
+</div>
+<sc-if value="{{catEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px dashed #CFC5AE; border-radius: 18px; padding: 36px 20px; text-align: center; color: #6B655A; font-size: 15px; line-height: 1.9">لا توجد منتجات مرتبطة بهذه العلامة التجارية حالياً.<br>تواصل معنا عبر واتساب للاستفسار عن توفرها.</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px">
+<sc-for list="{{catList}}" as="p" hint-placeholder-count="4">
+<dc-import name="Card" p="{{p}}" hint-size="100%,430px"></dc-import>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<div id="rails"></div>
+<sc-for list="{{rails}}" as="r" hint-placeholder-count="2">
+<section style="max-width: 1320px; margin: 0 auto; padding: 44px 20px 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid #E2D9C5; padding-bottom: 12px">
+<h2 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 28px">{{r.title}}</h2>
+<div style="display: flex; gap: 8px">
+<button onClick="{{r.prev}}" aria-label="السابق" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #141414; background: #FFFFFF; font-size: 20px">›</button>
+<button onClick="{{r.next}}" aria-label="التالي" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #141414; background: #FFFFFF; font-size: 20px">‹</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px">
+<sc-for list="{{r.items}}" as="p" hint-placeholder-count="5">
+<dc-import name="Card" p="{{p}}" hint-size="100%,430px"></dc-import>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<section style="max-width: 1320px; margin: 0 auto; padding: 40px 20px">
+<div style="background: #141414; border-radius: 24px; padding: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background-image: repeating-linear-gradient(135deg, rgba(201,164,92,.07) 0 2px, transparent 2px 22px)">
+<div style="max-width: 620px">
+<span style="color: #C9A45C; font-size: 14px; font-weight: 700">تشكيلة الشتاء</span>
+<h2 style="margin: 8px 0 12px; font-family: 'Almarai', sans-serif; font-size: 40px; color: #F7F3EA">الشال · الجاكيت · الفروة</h2>
+<p style="margin: 0; color: #D8D1C2; font-size: 16px; line-height: 1.8">دفء يليق بأناقتك. ولطلبك الأول جرّب كود الخصم التجريبي <b style="color: #C9A45C">RAQI10</b>.</p>
+</div>
+<button onClick="{{pickWinter}}" style="background: #C9A45C; color: #141414; border: 0; border-radius: 999px; padding: 16px 32px; font-weight: 700; font-size: 16px">تسوق الشتوي</button>
+</div>
+</section>
+
+<sc-if value="{{hasDesarSpot}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="desar-h" style="max-width: 1320px; margin: 0 auto; padding: 16px 20px 8px">
+<div class="desar-spot" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #141414; border-radius: 20px; overflow: hidden; color: #F7F3EA">
+<img src="./assets/desar-banner.jpg" alt="شماغ دسار الأبيض" loading="lazy" style="width: 100%; height: 100%; min-height: 320px; max-height: 520px; object-fit: cover; object-position: center top; display: block">
+<div style="padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
+<img src="./assets/logos/desar.png" alt="شعار دسار 1999" style="height: 72px; width: auto; align-self: flex-start; filter: invert(1) brightness(1.1)">
+<h2 id="desar-h" style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 30px; line-height: 1.4">الشماغ الذي يليق بمقامك</h2>
+<p style="margin: 0; font-size: 15px; color: #CFC6B4; line-height: 1.9">تشكيلة دسار من الأشمغة الحمراء والبيضاء: شبابي، ملكي، الشيوخ 2026، والأبيض — قريباً في المتجر.</p>
+<button onClick="{{pickDesar}}" style="align-self: flex-start; background: #C9A45C; color: #141414; border: 0; border-radius: 999px; padding: 0 26px; min-height: 48px; font-size: 15px; font-weight: 800">{{desarLabel}}</button>
+</div>
+</div>
+</section>
+</sc-if>
+
+<section id="brands" aria-labelledby="brands-h" style="max-width: 1320px; margin: 0 auto; padding: 16px 20px 48px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; border-bottom: 1px solid #E2D9C5; padding-bottom: 12px">
+<div>
+<h2 id="brands-h" style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 28px">تسوق حسب العلامة التجارية</h2>
+<p style="margin: 6px 0 0; font-size: 14px; color: #6B655A">{{brandCountText}}</p>
+</div>
+<sc-if value="{{brandMore}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{toggleBrands}}" aria-expanded="{{brandsExpanded}}" style="border: 1px solid #141414; background: transparent; border-radius: 999px; padding: 0 20px; min-height: 44px; font-size: 14px; font-weight: 700">{{brandMoreLabel}}</button>
+</sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px">
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="4">
+<button onClick="{{b.pick}}" class="brand-tile" aria-pressed="{{b.active}}" style="background: #FFFFFF; border: 1px solid {{b.border}}; border-radius: 16px; padding: 18px 14px; min-height: 148px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #141414">
+<span style="height: 64px; width: 100%; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{b.hasLogo}}" hint-placeholder-val="{{ false }}"><img src="{{b.logo}}" alt="شعار {{b.name}}" style="max-height: 64px; max-width: 150px; object-fit: contain; display: block"></sc-if>
+<sc-if value="{{b.noLogo}}" hint-placeholder-val="{{ true }}"><span dir="auto" style="font-size: 21px; font-weight: 800; letter-spacing: 2px; color: #141414; border-bottom: 2px solid #C9A45C; padding-bottom: 6px">{{b.name}}</span></sc-if>
+</span>
+<sc-if value="{{b.hasLogo}}" hint-placeholder-val="{{ false }}"><span dir="auto" style="font-size: 14px; font-weight: 700; letter-spacing: 1px">{{b.name}}</span></sc-if>
+<span style="font-size: 13px; color: {{b.countColor}}">{{b.countText}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #EFE8DA; padding: 56px 20px">
+<div style="max-width: 1320px; margin: 0 auto">
+<h2 style="margin: 0 0 6px; font-family: 'Almarai', sans-serif; font-size: 30px; text-align: center">آراء العملاء</h2>
+<sc-if value="{{noReviews}}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 560px; margin: 18px auto 0; background: #FFFFFF; border-radius: 18px; padding: 26px 22px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<span aria-hidden="true" style="color: #C9A45C; letter-spacing: 3px; font-size: 18px">★★★★★</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.9; color: #3A3630">لا توجد تقييمات منشورة بعد. جرّبت منتجاتنا؟ يسعدنا أن تشاركنا رأيك.</p>
+<a href="{{reviewLink}}" target="_blank" rel="noopener" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 0 22px; min-height: 46px; display: inline-flex; align-items: center; font-weight: 700; font-size: 14px; text-decoration: none">شاركنا رأيك عبر واتساب</a>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+<figure style="margin: 0; background: #FFFFFF; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="color: #B08A3E; letter-spacing: 2px">★★★★★</span>
+<blockquote style="margin: 0; font-size: 15px; line-height: 1.8; color: #3A3630">{{r.text}}</blockquote>
+<figcaption style="font-size: 13px; color: #6B655A">{{r.by}}</figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border-top: 1px solid #E2D9C5; border-bottom: 1px solid #E2D9C5; padding: 28px 20px">
+<div style="max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
+<div style="display: flex; gap: 12px; align-items: center">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A5C24" stroke-width="1.5" aria-hidden="true"><path d="M3 7h11v9H3z"></path><path d="M14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.6"></circle><circle cx="17" cy="17.5" r="1.6"></circle></svg>
+<div><div style="font-weight: 700; font-size: 15px">{{shipTitle}}</div><div style="font-size: 13px; color: #6B655A">{{shipText}}</div></div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A5C24" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18"></path></svg>
+<div><div style="font-weight: 700; font-size: 15px">الطلب عبر واتساب</div><div style="font-size: 13px; color: #6B655A">نؤكد طلبك ونتفق معك على الدفع والتوصيل</div></div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A5C24" stroke-width="1.5" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path></svg>
+<div><div style="font-weight: 700; font-size: 15px">خدمة العملاء</div><div style="font-size: 13px; color: #6B655A">واتساب <span dir="ltr">{{waDisplay}}</span></div></div>
+</div>
+<div style="display: flex; gap: 12px; align-items: center">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A5C24" stroke-width="1.5" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"></path><path d="M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5.3L4 15"></path><path d="M4 20v-5h5"></path></svg>
+<div><div style="font-weight: 700; font-size: 15px">استبدال واسترجاع</div><div style="font-size: 13px; color: #6B655A">{{returnText}}</div></div>
+</div>
+</div>
+</section>
+
+<footer style="background: #141414; color: #D8D1C2; padding: 48px 20px 24px">
+<div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding-bottom: 32px; border-bottom: 1px solid #2E2B27">
+<div style="display: flex; align-items: center; gap: 14px">
+<img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="شعار الرجل الراقي" style="width: 72px; height: 72px; border-radius: 36px; display: block">
+<div>
+<div style="font-family: 'Almarai', sans-serif; font-size: 22px; color: #F7F3EA">اشترك في النشرة البريدية</div>
+<div style="font-size: 14px">جديد التشكيلات والعروض أولاً بأول</div>
+</div>
+</div>
+<sc-if value="{{subscribed}}" hint-placeholder-val="{{ false }}">
+<div style="font-weight: 700; color: #C9A45C; font-size: 15px">تم الاشتراك بنجاح، شكراً لك.</div>
+</sc-if>
+<sc-if value="{{notSubscribed}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; flex: 1 1 360px; max-width: 520px">
+<label for="em" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">البريد الإلكتروني</label>
+<input id="em" type="email" value="{{email}}" onChange="{{onEmail}}" placeholder="بريدك الإلكتروني" style="flex: 1 1 220px; min-height: 50px; border: 0; border-radius: 999px; padding: 0 20px; font-size: 15px; background: #F7F3EA">
+<button onClick="{{subscribe}}" style="background: #C9A45C; color: #141414; border: 0; border-radius: 999px; padding: 0 28px; min-height: 50px; font-size: 15px; font-weight: 700">اشترك</button>
+</div>
+</sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 28px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<strong style="color: #F7F3EA">الرجل الراقي</strong>
+<a href="#top" style="color: #D8D1C2">من نحن</a>
+<a href="#top" style="color: #D8D1C2">الشروط والأحكام</a>
+<a href="#top" style="color: #D8D1C2">سياسة الخصوصية</a>
+<a href="#top" style="color: #D8D1C2">تواصل معنا</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<strong style="color: #F7F3EA">مساعدة التسوق</strong>
+<a href="#top" style="color: #D8D1C2">سياسة الاستبدال والاسترجاع</a>
+<a href="#top" style="color: #D8D1C2">الشحن والتوصيل</a>
+<a href="#top" style="color: #D8D1C2">الأسئلة الشائعة</a>
+<a href="#top" style="color: #D8D1C2">البحث المتقدم</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<strong style="color: #F7F3EA">حسابي</strong>
+<a href="Account.dc.html" style="color: #D8D1C2">حسابي</a>
+<a href="Account.dc.html" style="color: #D8D1C2">طلباتي وتتبع الشحنة</a>
+<a href="Account.dc.html" style="color: #D8D1C2">المفضلة</a>
+<a href="Account.dc.html" style="color: #D8D1C2">دفتر العناوين</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<strong style="color: #F7F3EA">تواصل معنا</strong>
+<span>واتساب: <a href="{{waLink}}" target="_blank" rel="noopener" dir="ltr" style="color: #D8D1C2">{{waDisplay}}</a></span>
+<sc-if value="{{hasEmail}}" hint-placeholder-val="{{ false }}"><span>البريد: <a href="mailto:{{storeEmail}}" dir="ltr" style="color: #D8D1C2">{{storeEmail}}</a></span></sc-if>
+<sc-if value="{{hasAddress}}" hint-placeholder-val="{{ false }}"><span>{{storeAddress}}</span></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #2E2B27; font-size: 13px; color: #9C9586">
+<span>© 2026 الرجل الراقي — The Elegant Man</span>
+<span style="display: flex; align-items: center; gap: 6px"><button onClick="{{langToggle}}" style="background: transparent; border: 1px solid #4A463F; border-radius: 8px; color: #D8D1C2; padding: 4px 10px; font-size: 13px; min-height: 32px">English</button><span>السعودية · ر.س</span></span>
+<sc-if value="{{hasLegal}}" hint-placeholder-val="{{ false }}"><span>{{legalText}}</span></sc-if>
+</div>
+</div>
+</footer>
+
+<a href="{{waLink}}" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" style="position: fixed; bottom: 22px; right: 22px; width: 56px; height: 56px; border-radius: 28px; background: #1F7A4A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(0,0,0,.25); z-index: 20">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"></path></svg>
+</a>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #141414; color: #F7F3EA; padding: 14px 22px; border-radius: 999px; font-size: 14px; z-index: 60; border: 1px solid #C9A45C">{{toastText}}</div>
+</sc-if>
+
+
+<sc-if value="{{viewOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 57; display: flex; align-items: center; justify-content: center; padding: 16px">
+<button onClick="{{closeView}}" aria-label="إغلاق التفاصيل" style="position: absolute; inset: 0; border: 0; background: rgba(20,20,20,.55)"></button>
+<div role="dialog" aria-modal="true" aria-label="{{viewName}}" class="qv" style="position: relative; width: 860px; max-width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; background: #F7F3EA; border-radius: 20px; border: 1px solid #C9A45C; display: flex; flex-wrap: wrap">
+<button onClick="{{closeView}}" aria-label="إغلاق" style="position: absolute; top: 10px; left: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,.92); font-size: 22px; cursor: pointer">×</button>
+<div style="flex: 1 1 340px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: {{viewBg}}">
+<sc-if value="{{viewHasMain}}" hint-placeholder-val="{{ false }}"><img src="{{viewMain}}" alt="{{viewName}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></sc-if>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{viewImgs}}" as="t" hint-placeholder-count="0"><button onClick="{{t.pick}}" aria-label="{{t.label}}" style="{{t.style}}"><img src="{{t.src}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button></sc-for>
+</div>
+</div>
+<div style="flex: 1 1 320px; padding: 24px 22px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; color: #6B655A"><sc-if value="{{viewHasBrand}}" hint-placeholder-val="{{ false }}"><b dir="auto" style="color: #7A5C24; letter-spacing: 1px">{{viewBrand}}</b> · </sc-if>{{viewCat}}</span>
+<h2 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 24px; line-height: 1.4">{{viewName}}</h2>
+<sc-if value="{{viewSoon}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #6B655A">{{viewTag}}</span><span style="font-size: 16px; font-weight: 700; color: #7A5C24">قريباً · السعر عند التوفر</span></sc-if>
+<sc-if value="{{viewHasPrice}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 26px; font-weight: 700">{{viewPrice}} ر.س</span><sc-if value="{{viewHasOld}}" hint-placeholder-val="{{ false }}"><span style="font-size: 16px; color: #6B655A; text-decoration: line-through">{{viewOld}} ر.س</span></sc-if></div></sc-if>
+<sc-if value="{{viewHasSizes}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 14px; font-weight: 700">المقاس</div>
+<div role="group" aria-label="المقاس" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{viewSizes}}" as="z" hint-placeholder-count="6"><button onClick="{{z.pick}}" aria-pressed="{{z.pressed}}" style="{{z.style}}">{{z.z}}</button></sc-for>
+</div>
+</sc-if>
+<span role="status" style="font-size: 13px; color: #9B2C2C; min-height: 18px">{{viewMsg}}</span>
+<button onClick="{{viewAdd}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #141414; color: #F7F3EA; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">{{viewAddLabel}}</button>
+<button onClick="{{viewFav}}" style="min-height: 46px; border: 1px solid #C9A45C; border-radius: 999px; background: transparent; color: #141414; font-size: 14px; font-family: inherit; cursor: pointer">{{viewFavLabel}}</button>
+<sc-if value="{{viewFull}}" hint-placeholder-val="{{ false }}"><a href="Product.dc.html" style="font-size: 13px; color: #7A5C24; text-align: center">الصفحة الكاملة للمنتج</a></sc-if>
+<div style="font-size: 12px; color: #6B655A; line-height: 1.8; border-top: 1px solid #E2D9C5; padding-top: 10px">الطلب والتأكيد عبر واتساب · لا يُدفع أي مبلغ قبل تأكيد الطلب</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sizeOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 58; display: flex; align-items: center; justify-content: center; padding: 16px">
+<button onClick="{{closeSize}}" aria-label="إغلاق اختيار المقاس" style="position: absolute; inset: 0; border: 0; background: rgba(20,20,20,.55)"></button>
+<div role="dialog" aria-modal="true" aria-label="اختر المقاس" style="position: relative; width: 380px; max-width: 100%; background: #F7F3EA; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px; border: 1px solid #C9A45C">
+<div style="display: flex; gap: 12px; align-items: center">
+<sc-if value="{{sizeHasImg}}" hint-placeholder-val="{{ false }}"><img src="{{sizeImg}}" alt="" style="width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #FFFFFF; flex: none"></sc-if>
+<div style="flex: 1; min-width: 0"><div style="font-weight: 700; font-size: 15px; line-height: 1.5">{{sizeTitle}}</div><div style="font-size: 14px; color: #7A5C24; font-weight: 700">{{sizePrice}} ر.س</div></div>
+<button onClick="{{closeSize}}" aria-label="إغلاق" style="width: 40px; height: 40px; border: 0; background: transparent; font-size: 22px; flex: none">×</button>
+</div>
+<div style="font-size: 14px; font-weight: 700">اختر المقاس</div>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px">
+<sc-for list="{{sizeOpts}}" as="o" hint-placeholder-count="6">
+<button onClick="{{o.pick}}" style="min-height: 52px; border-radius: 12px; border: 1px solid #C9A45C; background: #FFFFFF; font-size: 18px; font-weight: 700; color: #141414; font-family: inherit">{{o.z}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: row-reverse">
+<button onClick="{{closeMenu}}" aria-label="إغلاق القائمة" style="flex: 1; border: 0; background: rgba(20,20,20,.5)"></button>
+<nav aria-label="قائمة التصنيفات" style="width: 320px; max-width: 86vw; height: 100vh; background: #141414; color: #F7F3EA; display: flex; flex-direction: column; box-shadow: 0 0 40px rgba(0,0,0,.35)">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; border-bottom: 1px solid #2E2B27">
+<div style="display: flex; align-items: center; gap: 10px">
+<img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 40px; height: 40px; border-radius: 20px; display: block">
+<span style="font-family: 'Almarai', sans-serif; font-size: 22px; color: #C9A45C; font-weight: 700">الرئيسية</span>
+</div>
+<button onClick="{{closeMenu}}" aria-label="إغلاق" style="width: 44px; height: 44px; border: 0; background: transparent; color: #F7F3EA; font-size: 24px">×</button>
+</div>
+<div style="flex: 1; overflow-y: auto; padding: 8px 10px; display: flex; flex-direction: column">
+<button onClick="{{menuAll}}" style="display: flex; align-items: center; justify-content: space-between; text-align: right; background: transparent; border: 0; border-bottom: 1px solid #2E2B27; color: #C9A45C; font-size: 16px; font-weight: 700; min-height: 54px; padding: 0 10px">كل المنتجات<span aria-hidden="true">‹</span></button>
+<sc-for list="{{menuCats}}" as="c" hint-placeholder-count="12">
+<button onClick="{{c.pick}}" style="display: flex; align-items: center; justify-content: space-between; text-align: right; background: transparent; border: 0; border-bottom: 1px solid #2E2B27; color: #F7F3EA; font-size: 16px; font-weight: 500; min-height: 54px; padding: 0 10px">{{c.name}}<span aria-hidden="true" style="color: #C9A45C">‹</span></button>
+</sc-for>
+</div>
+</nav>
+</div>
+</sc-if>
+
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 50; display: flex">
+<button onClick="{{closeCart}}" aria-label="إغلاق السلة" style="flex: 1; border: 0; background: rgba(20,20,20,.5)"></button>
+<aside aria-label="سلة المشتريات" style="width: 420px; max-width: 92vw; background: #F7F3EA; height: 100vh; display: flex; flex-direction: column; box-shadow: 0 0 40px rgba(0,0,0,.3)">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; border-bottom: 1px solid #E2D9C5">
+<h2 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 24px">سلة المشتريات</h2>
+<button onClick="{{closeCart}}" aria-label="إغلاق" style="width: 44px; height: 44px; border: 0; background: transparent; font-size: 22px">×</button>
+</div>
+<div style="flex: 1; overflow-y: auto; padding: 16px 22px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ true }}">
+<div style="text-align: center; color: #6B655A; padding: 48px 0; font-size: 15px">سلتك فارغة حالياً</div>
+</sc-if>
+<sc-for list="{{cartItems}}" as="ci" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; background: #FFFFFF; border-radius: 14px; padding: 12px">
+<div style="width: 72px; height: 72px; border-radius: 10px; background: {{ci.bg}}; flex: none"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 700; font-size: 14px">{{ci.name}}</div>
+<sc-if value="{{ci.hasOpts}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #6B655A">{{ci.opts}}</div></sc-if>
+<div style="font-size: 13px; color: #6B655A">{{ci.price}} ر.س</div>
+<div style="display: flex; align-items: center; gap: 8px">
+<button onClick="{{ci.dec}}" aria-label="إنقاص" style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid #CFC5AE; background: #FFFFFF; font-size: 16px">−</button>
+<span style="min-width: 20px; text-align: center; font-weight: 700">{{ci.qty}}</span>
+<button onClick="{{ci.inc}}" aria-label="زيادة" style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid #CFC5AE; background: #FFFFFF; font-size: 16px">+</button>
+<button onClick="{{ci.remove}}" style="margin-inline-start: auto; border: 0; background: transparent; color: #9B2C2C; font-size: 13px; min-height: 34px">حذف</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="padding: 18px 22px; border-top: 1px solid #E2D9C5; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div style="display: flex; gap: 8px">
+<label for="cp" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">كود الخصم</label>
+<input id="cp" value="{{coupon}}" onChange="{{onCoupon}}" placeholder="كود الخصم" style="flex: 1; min-width: 0; min-height: 44px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF">
+<button onClick="{{applyCoupon}}" style="border: 1px solid #141414; background: transparent; border-radius: 10px; padding: 0 16px; min-height: 44px; font-size: 14px">تطبيق</button>
+</div>
+<sc-if value="{{couponMsg}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; color: #7A5C24">{{couponMsg}}</div>
+</sc-if>
+<div style="display: flex; justify-content: space-between"><span>المجموع الفرعي</span><span>{{subtotal}} ر.س</span></div>
+<div style="display: flex; justify-content: space-between"><span>الخصم</span><span>− {{discount}} ر.س</span></div>
+<div style="display: flex; justify-content: space-between"><span>الشحن</span><span>{{shipping}} ر.س</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; padding-top: 6px; border-top: 1px dashed #CFC5AE"><span>الإجمالي</span><span>{{total}} ر.س</span></div>
+<sc-if value="{{cartHasItems}}" hint-placeholder-val="{{ true }}">
+<a href="Checkout.dc.html" style="margin-top: 6px; background: #141414; color: #F7F3EA; border-radius: 999px; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path></svg>إتمام الطلب عبر واتساب</a>
+<div style="font-size: 12px; color: #6B655A; text-align: center">يُتفق على الدفع والتوصيل في محادثة واتساب بعد تأكيد الطلب</div>
+</sc-if>
+</div>
+</aside>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"heroVideo":{"editor":"text","default":"./assets/1ced766736025d9aa5af58409c62b9df.mp4","section":"البانر الرئيسي"},"$preview":{"width":1440,"height":5300}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const R = window.RaqiStore;
+    const savedCoupon = R.getCoupon();
+    this.state = { cart: R.getCart(), favs: {}, query: '', cat: null, brand: null, brandsExpanded: false, rev: 0, slide: 0, offs: {}, cartOpen: false, menuOpen: false, coupon: savedCoupon, couponOk: R.couponPct(savedCoupon) > 0, couponMsg: '', toast: '', sizeFor: null, view: null, viewSize: '', viewImg: 0, viewMsg: '', email: '', subscribed: false };
+  }
+  data() {
+    const red = 'repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)';
+    const white = 'repeating-linear-gradient(0deg,rgba(210,205,195,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#D2CDC3 0 6px,#FFFFFF 6px 14px)';
+    return [
+      { id: 40, name: 'شماغ دسار شبابي', cat: 'شماغ أحمر', k: ['red', 'classic'], price: null, old: null, soon: true, tagline: 'الشماغ الذي يليق بمقامك', f: ['new'], bg: red, img: './assets/desar-shababi.jpg' },
+      { id: 41, name: 'شماغ دسار ملكي', cat: 'شماغ أحمر', k: ['red', 'classic'], price: null, old: null, soon: true, tagline: 'الشماغ الذي يليق بمقامك', f: ['new', 'feat'], bg: red, img: './assets/desar-malaki.jpg' },
+      { id: 42, name: 'شماغ دسار الشيوخ 2026', cat: 'شماغ أحمر', k: ['red', 'classic'], price: null, old: null, soon: true, tagline: 'الشماغ الذي يليق بمقامك', f: ['new'], bg: red, img: './assets/desar-shuyookh.jpg' },
+      { id: 43, name: 'شماغ دسار أبيض', cat: 'شماغ أبيض', k: ['white', 'classic'], price: null, old: null, soon: true, tagline: 'الشماغ الذي يليق بمقامك', f: ['new'], bg: white, img: './assets/desar-white.jpg' },
+      { id: 50, name: 'حذاء شرقي فلورا كريمي بنعل بني', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/florra-cream-brown.jpg' },
+      { id: 51, name: 'حذاء شرقي فلورا بيج', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/florra-beige.jpg' },
+      { id: 52, name: 'حذاء شرقي فلورا رمادي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/florra-grey.jpg' },
+      { id: 53, name: 'حذاء شرقي فلورا كريمي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/florra-cream.jpg' },
+      { id: 54, name: 'حذاء رسمي أسود', cat: 'الأحذية', k: ['shoes', 'formal'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#2B2B2B,#141414)', img: './assets/loafer-black.jpg' },
+      { id: 55, name: 'حذاء شرقي بنقشة التمساح', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#5C4330,#2E2118)', img: './assets/sandal-croc.jpg' },
+      { id: 56, name: 'صندل بأشرطة متقاطعة بني فاتح', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/sandal-cross-tan.jpg' },
+      { id: 57, name: 'حذاء شرقي الفانوس رمادي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/alfanoos-grey.jpg' },
+      { id: 58, name: 'صندل بأشرطة متقاطعة رمادي فاتح', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/sandal-cross-grey.jpg' },
+      { id: 59, name: 'صندل بأشرطة متقاطعة أسود', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#2B2B2B,#141414)', img: './assets/sandal-cross-black.jpg' },
+      { id: 66, name: 'حذاء شرقي الفانوس بيج مثقّب', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/alfanoos-beige.jpg' },
+      { id: 60, name: 'حذاء شرقي فلورا كاكي بنعل مريح', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/florra-khaki.jpg' },
+      { id: 61, name: 'حذاء شرقي فلورا أسود بنعل مريح', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: 'linear-gradient(160deg,#2B2B2B,#141414)', img: './assets/florra-black.jpg' },
+      { id: 62, name: 'حذاء شرقي فلورا أسود بنعل بني', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#2B2B2B,#141414)', img: './assets/florra-black-brown.jpg' },
+      { id: 63, name: 'حذاء شرقي فلورا كحلي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: 'linear-gradient(160deg,#2E3A55,#141B2B)', img: './assets/florra-navy.jpg' },
+      { id: 64, name: 'حذاء شرقي أبيض بنعل بني', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/eastern-white.jpg' },
+      { id: 65, name: 'حذاء شرقي رمادي فاتح', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)', img: './assets/eastern-lightgrey.jpg' },
+      { id: 67, name: 'حذاء شرقي دازل عسلي منقوش', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: '#F2EEE8', img: './assets/dazzle-brown.jpg' },
+      { id: 68, name: 'حذاء شرقي دازل رمادي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/dazzle-grey.jpg', img2: './assets/dazzle-grey-worn.jpg' },
+      { id: 69, name: 'حذاء شرقي كحلي بخياطة عسلية', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/eastern-navy-tan.jpg' },
+      { id: 70, name: 'حذاء شرقي بيج بخياطة زيتية', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/eastern-cream-olive.jpg', img2: './assets/eastern-cream-olive-worn.jpg' },
+      { id: 71, name: 'حذاء شرقي عسلي بخياطة كحلية', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/eastern-tan-navy.jpg' },
+      { id: 72, name: 'حذاء شرقي أسود بنعل رمادي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/eastern-black-grey.jpg' },
+      { id: 73, name: 'حذاء شرقي كحلي بنعل بيج', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/eastern-navy-cream.jpg', img2: './assets/eastern-navy-cream-worn.jpg' },
+      { id: 74, name: 'حذاء شرقي رمادي بنعل أسود', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/eastern-grey-black.jpg', img2: './assets/eastern-grey-black-worn.jpg' },
+      { id: 75, name: 'حذاء شرقي مطرز أخضر زيتي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: '#F2EEE8', img: './assets/eastern-green-embroidered.jpg', img2: './assets/eastern-green-embroidered-worn.jpg' },
+      { id: 76, name: 'حذاء شرقي مطرز بيج', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/emb-beige.jpg', img2: './assets/emb-beige-worn.jpg' },
+      { id: 77, name: 'حذاء شرقي مطرز أسود', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new', 'feat'], bg: '#F2EEE8', img: './assets/emb-black.jpg', img2: './assets/emb-black-worn.jpg' },
+      { id: 78, name: 'حذاء شرقي مطرز بني', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/emb-brown.jpg', img2: './assets/emb-brown-worn.jpg' },
+      { id: 79, name: 'حذاء شرقي مطرز كحلي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/emb-navy.jpg', img2: './assets/emb-navy-worn.jpg' },
+      { id: 80, name: 'حذاء شرقي شمواه أسود', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/suede-black.jpg', img2: './assets/suede-black-worn.jpg' },
+      { id: 81, name: 'حذاء شرقي شمواه كحلي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/suede-navy.jpg', img2: './assets/suede-navy-worn.jpg' },
+      { id: 82, name: 'حذاء شرقي شمواه عسلي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/suede-tan.jpg' },
+      { id: 83, name: 'نعال مريح زيتي', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/slide-olive.jpg' },
+      { id: 84, name: 'نعال أبيض بإبزيم', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/slide-white-buckle.jpg' },
+      { id: 85, name: 'نعال فلورا زيتي رمادي بإبزيم', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/florra-slide-olivegrey.jpg' },
+      { id: 86, name: 'نعال فلورا زيتي بنعل عسلي', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/florra-slide-olive-tan.jpg' },
+      { id: 88, name: 'نعال فلورا زيتي بإبزيم بارز', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/florra-slide-khaki.jpg' },
+      { id: 90, name: 'نعال فلورا بيج بإبزيم ذهبي', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/florra-slide-beige-gold.jpg' },
+      { id: 92, name: 'نعال فلورا بيج بأشرطة متقاطعة', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/florra-slide-beige-cross.jpg' },
+      { id: 87, name: 'نعال بيج بنقشة الزهور', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/slide-beige-floral.jpg' },
+      { id: 89, name: 'نعال بني رمادي بإبزيم', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/slide-taupe-buckle.jpg' },
+      { id: 91, name: 'صندل بأشرطة متقاطعة بيج', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/cross-beige-crest.jpg' },
+      { id: 93, name: 'صندل بأشرطة متقاطعة زيتي', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/cross-olive-crest.jpg' },
+      { id: 96, name: 'حذاء موكاسين أسود بحزام معدني', cat: 'الأحذية', k: ['shoes', 'formal'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2F2F2', img: './assets/moc-black-strap.jpg', img2: './assets/moc-black-strap-worn.jpg' },
+      { id: 97, name: 'حذاء موكاسين رمادي بحزام معدني', cat: 'الأحذية', k: ['shoes', 'formal'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2F2F2', img: './assets/moc-grey.jpg', img2: './assets/moc-grey-worn.jpg' },
+      { id: 98, name: 'حذاء موكاسين عسلي بحزام معدني', cat: 'الأحذية', k: ['shoes', 'formal'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2F2F2', img: './assets/moc-tan.jpg', img2: './assets/moc-tan-worn.jpg' },
+      { id: 99, name: 'حذاء موكاسين أسود بشعار معدني', cat: 'الأحذية', k: ['shoes', 'formal'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2F2F2', img: './assets/moc-black-shield.jpg' },
+      { id: 100, name: 'حذاء موكاسين أسود بحلية معدنية', cat: 'الأحذية', k: ['shoes', 'formal'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2F2F2', img: './assets/moc-black-trim.jpg', img2: './assets/moc-black-trim-worn.jpg' },
+      { id: 95, name: 'حذاء رسمي أسود بنقشة جلد التمساح', cat: 'الأحذية', k: ['shoes', 'formal'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2F2F2', img: './assets/loafer-croc-black.jpg', img2: './assets/loafer-croc-black-mood.jpg' },
+      { id: 94, name: 'صندل بأشرطة متقاطعة أسود بشعار ذهبي', cat: 'الأحذية', k: ['shoes', 'sport'], price: null, old: null, soon: true, tagline: 'فخامة تُرى… وراحة تُحس', f: ['new'], bg: '#F2EEE8', img: './assets/cross-black-goldcrest.jpg' },
+      { id: 30, name: 'شماغ ماريو فالنتينو أحمر', cat: 'شماغ أحمر', k: ['red', 'classic'], price: null, old: null, soon: true, f: ['new', 'feat'], bg: red, img: './assets/mv-red-3.jpg' },
+      { id: 31, name: 'شماغ ماريو فالنتينو أبيض', cat: 'شماغ أبيض', k: ['white', 'classic'], price: null, old: null, soon: true, f: ['new', 'feat'], bg: white, img: './assets/mv-white-1.jpg' },
+      { id: 1, name: 'شماغ ماي فير أحمر', cat: 'شماغ أحمر', k: ['red', 'classic'], price: 189, old: 229, f: ['new', 'best', 'feat'], bg: red, img: './assets/b518089758d970d4bee6cdb4e5dd009f.jpg' },
+      { id: 21, name: 'شماغ جون لين أحمر', cat: 'شماغ أحمر', k: ['red', 'classic'], price: 215, old: 215, f: ['new', 'feat'], bg: red, img: './assets/3613c29f70f68fd6d7a772b3a1dadc75.png' },
+      { id: 22, name: 'شماغ أحمر كلاسيكي', cat: 'شماغ أحمر', k: ['red', 'classic'], price: 165, old: 190, f: ['best'], bg: red, img: './assets/fa6555ae8ac749fea5901187f7a28f0b.jpg' },
+      { id: 2, name: 'شماغ أحمر صوف شتوي', cat: 'شماغ أحمر', k: ['red', 'winter'], price: 249, old: 249, f: ['season'], bg: 'repeating-linear-gradient(0deg,rgba(110,22,22,.85) 0 8px,transparent 8px 18px),repeating-linear-gradient(90deg,#6E1616 0 8px,#E8DFCF 8px 18px)' },
+      { id: 14, name: 'شماغ أبيض', cat: 'شماغ أبيض', k: ['white', 'classic'], price: 179, old: 179, f: ['new', 'feat'], bg: white },
+      { id: 3, name: 'غترة بيضاء سويسرية', cat: 'غترة بيضاء', k: ['ghutra', 'classic', 'formal'], price: 145, old: 170, f: ['best', 'feat'], bg: 'repeating-linear-gradient(45deg,#FFFFFF 0 12px,#F1ECE2 12px 24px)' },
+      { id: 4, name: 'ثوب رسمي كلاسيكي', cat: 'رسمي', k: ['formal', 'classic'], price: 320, old: 320, f: ['new', 'feat'], bg: 'linear-gradient(180deg,#F4EFE6,#E3DACA)' },
+      { id: 19, name: 'طقم سبورت قطني', cat: 'سبورت', k: ['sport'], price: 210, old: 240, f: ['new'], bg: 'linear-gradient(160deg,#3A4A5C,#1C2530)' },
+      { id: 20, name: 'ثوب شرقي مطرز', cat: 'شرقي', k: ['eastern'], price: 360, old: 360, f: ['feat'], bg: 'linear-gradient(180deg,#E9E1D0 0 70%,#C9A45C 70% 73%,#E9E1D0 73%)' },
+      { id: 15, name: 'شال شتوي', cat: 'الشتوي', k: ['winter'], price: 160, old: 185, f: ['season'], bg: 'repeating-linear-gradient(90deg,#4A3B2C 0 18px,#5E4C39 18px 36px)' },
+      { id: 16, name: 'جاكيت شتوي', cat: 'الشتوي', k: ['winter'], price: 340, old: 340, f: ['season', 'new'], bg: 'linear-gradient(160deg,#2C3440,#141A22)' },
+      { id: 6, name: 'فروة مطرزة بالذهبي', cat: 'الشتوي', k: ['winter'], price: 690, old: 690, f: ['season', 'feat'], bg: 'linear-gradient(160deg,#5A4632,#3A2C1F)' },
+      { id: 17, name: 'حذاء كاجول', cat: 'الأحذية', k: ['shoes'], price: 260, old: 260, f: ['new'], bg: 'linear-gradient(160deg,#C8B9A2,#8C7A62)' },
+      { id: 8, name: 'حذاء شرقي', cat: 'الأحذية', k: ['shoes', 'eastern'], price: 280, old: 280, f: ['feat'], bg: 'linear-gradient(160deg,#5C4330,#2E2118)' },
+      { id: 18, name: 'حذاء خليجي', cat: 'الأحذية', k: ['shoes', 'classic'], price: 240, old: 275, f: ['best'], bg: 'linear-gradient(160deg,#3B2A1E,#1E150F)' },
+      { id: 7, name: 'عطر عود فاخر 100 مل', cat: 'العطور والإكسسوارات', k: ['perfume'], price: 420, old: 480, f: ['best', 'feat'], bg: 'radial-gradient(circle at 50% 40%,#C9A45C 0 18%,#2A2116 19% 100%)' },
+      { id: 9, name: 'محفظة جلد طبيعي', cat: 'العطور والإكسسوارات', k: ['perfume'], price: 165, old: 195, f: ['best'], bg: 'linear-gradient(160deg,#2B2B2B,#141414)' },
+      { id: 11, name: 'طقم هدية الراقي', cat: 'أطقم الهدايا', k: ['gifts'], price: 590, old: 690, f: ['feat', 'best'], bg: 'linear-gradient(90deg,#141414 0 46%,#C9A45C 46% 54%,#141414 54%)' },
+      { id: 13, name: 'طقم ملابس داخلية قطن', cat: 'ملابس داخلية', k: ['under'], price: 99, old: 120, f: ['best'], bg: 'linear-gradient(180deg,#FFFFFF,#ECE6DA)' }
+    ];
+  }
+  componentDidMount() {
+    try { const v = document.querySelector('.hv'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+    // تحديث فوري عند تعديل العلامات أو السلة من صفحة أخرى (لوحة الإدارة، صفحة المنتج)
+    this._unsub = window.RaqiStore.subscribe(() => this.setState({ cart: window.RaqiStore.getCart(), rev: this.state.rev + 1 }));
+  }
+  componentWillUnmount() { if (this._unsub) this._unsub(); }
+  saveCart(cart) {
+    this.setState({ cart });
+    window.RaqiStore.setCart(cart);
+  }
+  flash(t) {
+    this.setState({ toast: t });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: '' }), 1800);
+  }
+  inquire(p) {
+    const url = window.RaqiStore.waUrl('السلام عليكم، أرغب بالاستفسار عن «' + p.name + '» (قريباً): ' + (p.sizes && p.sizes.length ? 'السعر وموعد التوفر — المقاسات ' + p.sizes[0] + ' إلى ' + p.sizes[p.sizes.length - 1] + '.' : 'السعر والمقاسات وموعد التوفر.'));
+    try { window.open(url, '_blank', 'noopener'); } catch (e) {}
+    this.flash('سيصلك الرد عبر واتساب عن موعد توفر «' + p.name + '»');
+  }
+  add(p, size) {
+    if (p.soon) { this.inquire(p); return; }
+    if (p.sizes && p.sizes.length && !size) { this.setState({ sizeFor: p }); return; }
+    const key = window.RaqiStore.lineKey(p.id, size || '');
+    const prev = this.state.cart[key];
+    this.saveCart({ ...this.state.cart, [key]: { id: p.id, name: p.name, price: p.price, qty: (prev ? prev.qty : 0) + 1, size: size || '', color: '' } });
+    this.setState({ sizeFor: null });
+    this.flash('أُضيف «' + p.name + '»' + (size ? ' مقاس ' + size : '') + ' إلى السلة');
+  }
+  setQty(key, q) {
+    const cart = { ...this.state.cart };
+    if (q <= 0) delete cart[key]; else cart[key] = { ...cart[key], qty: q };
+    this.saveCart(cart);
+  }
+  renderVals() {
+    const s = this.state;
+    const R = window.RaqiStore;
+    const prices = R.getPrices();
+    const P = this.data().map((p) => R.applyPrice(p, prices)).map((p) => p.k.includes('shoes') ? { ...p, sizes: R.SHOE_SIZES } : p);
+    const allBrands = R.getBrands();
+    const links = R.getLinks();
+    const visibleBrands = allBrands.filter((b) => b.visible !== false);
+    const brandName = (p) => { const b = R.brandOf(p.id, allBrands, links); return b ? b.name : ''; };
+    const brandProducts = (id) => P.filter((p) => links[String(p.id)] === id);
+    const catDefs = [['red', 'شماغ أحمر'], ['white', 'شماغ أبيض'], ['ghutra', 'غترة بيضاء'], ['winter', 'الشتوي'], ['formal', 'رسمي'], ['sport', 'سبورت'], ['eastern', 'شرقي'], ['shoes', 'الأحذية'], ['perfume', 'العطور والإكسسوارات'], ['gifts', 'أطقم الهدايا'], ['under', 'ملابس داخلية'], ['offers', 'عروض خاصة']];
+    const inCat = (p, k) => k === 'offers' ? !p.soon && p.old > p.price : p.k.includes(k);
+    const toResults = () => setTimeout(() => { try { const el = document.getElementById('results'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
+    const pick = (k) => () => { this.setState({ cat: k, brand: null }); toResults(); };
+    const pickBrand = (id) => () => { this.setState({ brand: id, cat: null, menuOpen: false }); toResults(); };
+    const card = (p) => ({
+      ...p,
+      brand: brandName(p),
+      hasOff: !p.soon && p.old > p.price,
+      off: Math.round((1 - p.price / p.old) * 100),
+      heartFill: s.favs[p.id] ? '#C9A45C' : 'none',
+      fav: () => {
+        const favs = { ...this.state.favs };
+        if (favs[p.id]) delete favs[p.id]; else favs[p.id] = true;
+        this.setState({ favs });
+        this.flash(favs[p.id] ? 'أُضيف إلى المفضلة' : 'أُزيل من المفضلة');
+      },
+      add: () => this.add(p),
+      details: () => this.setState({ view: p.id, viewSize: '', viewImg: 0, viewMsg: '' })
+    });
+    const railDefs = [['new', 'أحدث المنتجات', (p) => p.f.includes('new')], ['feat', 'المنتجات المميزة', (p) => p.f.includes('feat')], ['classic', 'تصاميم كلاسيكية', (p) => p.k.includes('classic')], ['best', 'الأكثر مبيعاً', (p) => p.f.includes('best')], ['season', 'المنتجات الموسمية', (p) => p.f.includes('season')]];
+    const per = 5;
+    const rails = railDefs.map(([k, title, fn]) => {
+      const all = P.filter(fn);
+      const o = s.offs[k] || 0;
+      const items = [];
+      for (let i = 0; i < Math.min(per, all.length); i++) items.push(card(all[(o + i) % all.length]));
+      const move = (d) => () => this.setState({ offs: { ...this.state.offs, [k]: (o + d + all.length) % all.length } });
+      return { title, items, prev: move(-1), next: move(1) };
+    });
+    const slides = [
+      { kicker: 'مجموعة 2027', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'red', dark: true },
+      { kicker: 'تشكيلة الشتاء', title: 'دفء بأناقة', text: 'الشال والجاكيت والفروة، بخامات فاخرة لأيام الشتاء.', act: 'winter', dark: true },
+      { kicker: 'الشماغ الأحمر والأبيض', title: 'كسرة تدوم', text: 'نقشات كلاسيكية وأقمشة تحافظ على شكلها طوال اليوم.', act: 'red', dark: false,
+        art: './assets/shemagh-red-model.jpg', artAlt: 'رجل يرتدي شماغاً أحمر وثوباً أبيض', artPos: 'center 20%', artBg: '#F4EFE6', artFade: 'linear-gradient(270deg, rgba(244,239,230,1) 48%, rgba(244,239,230,0) 70%)' },
+      { kicker: 'دسار 1999', title: 'الشماغ الذي يليق بمقامك', text: 'تشكيلة دسار من الأشمغة الحمراء والبيضاء — قريباً في المتجر.', brand: 'desar', dark: true,
+        art: './assets/desar-red.jpg', artAlt: 'إعلان شماغ دسار الأبيض', artPos: 'center top', artBg: 'linear-gradient(135deg, #8E1238, #3B0818)', artFade: 'linear-gradient(270deg, rgba(59,8,24,1) 48%, rgba(59,8,24,0) 70%)' }
+    ];
+    const sl = slides[s.slide];
+    const go = (i) => this.setState({ slide: (i + slides.length) % slides.length });
+    // شريط العلامات: العلامات الظاهرة والمفعّلة للشريط، بترتيب لوحة الإدارة.
+    // كل نصف يحوي القائمة مكررة حتى يملأ الشاشات العريضة، والنصفان متطابقان لتكون نقطة إعادة الحركة غير مرئية.
+    const tickerBrands = visibleBrands.filter((b) => b.ticker !== false);
+    const reps = tickerBrands.length ? Math.max(1, Math.ceil(12 / tickerBrands.length)) : 0;
+    const half = [];
+    for (let r = 0; r < reps; r++) tickerBrands.forEach((b) => half.push({ name: b.name, label: 'عرض منتجات ' + b.name, pick: pickBrand(b.id), cls: r === 0 ? 'bq-item' : 'bq-item bq-rep' }));
+    const tickerHalves = [{ hidden: 'false', tab: '0', items: half }, { hidden: 'true', tab: '-1', items: half }];
+    const tilesAll = visibleBrands.map((b) => {
+      const n = brandProducts(b.id).length;
+      return { name: b.name, logo: b.logo || '', hasLogo: !!b.logo, noLogo: !b.logo, active: s.brand === b.id ? 'true' : 'false', border: s.brand === b.id ? '#C9A45C' : '#E2D9C5', countText: n ? n + ' منتج' : 'لا توجد منتجات حالياً', countColor: n ? '#7A5C24' : '#9C9586', pick: pickBrand(b.id) };
+    });
+    const brandLimit = 8;
+    const activeBrand = s.brand ? allBrands.find((b) => b.id === s.brand) : null;
+    const q = s.query.trim();
+    const matches = q ? P.filter((p) => (p.name + ' ' + p.cat + ' ' + brandName(p)).toLowerCase().includes(q.toLowerCase())).slice(0, 5) : [];
+    const cartItems = Object.keys(s.cart).filter((key) => s.cart[key] && s.cart[key].qty > 0).map((key) => {
+      const line = s.cart[key];
+      const p = P.find((x) => x.id === Number(line.id)) || {};
+      const qty = line.qty;
+      const opts = [line.size ? 'المقاس: ' + line.size : '', line.color ? 'اللون: ' + line.color : ''].filter(Boolean).join(' · ');
+      return { name: p.name || line.name, price: p.price || line.price, bg: p.bg || '#1B1A18', qty, opts, hasOpts: !!opts, inc: () => this.setQty(key, qty + 1), dec: () => this.setQty(key, qty - 1), remove: () => this.setQty(key, 0) };
+    });
+    const subtotal = cartItems.reduce((a, c) => a + c.price * c.qty, 0);
+    const discount = s.couponOk ? Math.round(subtotal * 0.1) : 0;
+    const shipping = subtotal > 0 ? 25 : 0;
+    const catList = s.brand ? brandProducts(s.brand) : s.cat ? P.filter((p) => inCat(p, s.cat)) : [];
+    return {
+      heroVideo: this.props.heroVideo || './assets/1ced766736025d9aa5af58409c62b9df.mp4',
+      langToggle: () => this.flash('النسخة الإنجليزية تُفعَّل عند تشغيل المتجر'),
+      query: s.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      showSuggest: q.length > 0,
+      suggestions: matches.map((p) => ({ ...p, priceText: p.soon ? 'قريباً' : p.price + ' ر.س', addLabel: p.soon ? 'استفسر' : 'أضف', add: () => { this.add(p); this.setState({ query: '' }); } })),
+      noResults: q.length > 0 && matches.length === 0,
+      favCount: Object.keys(s.favs).length,
+      cartCount: cartItems.reduce((a, c) => a + c.qty, 0),
+      openCart: () => this.setState({ cartOpen: true }),
+      closeCart: () => this.setState({ cartOpen: false }),
+      cartOpen: s.cartOpen,
+      menuOpen: s.menuOpen,
+      openMenu: () => this.setState({ menuOpen: true }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      menuCats: catDefs.map(([k, n]) => ({ name: n, pick: () => { this.setState({ menuOpen: false }); pick(k)(); } })),
+      menuAll: () => { this.setState({ menuOpen: false, cat: null }); setTimeout(() => { try { const el = document.getElementById('rails'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60); },
+      tickerCats: [...catDefs, ...catDefs].map(([k, n]) => ({ name: n, pick: pick(k) })),
+      hasTicker: tickerBrands.length > 0,
+      tickerHalves,
+      tickerDur: Math.max(28, half.length * 3.4) + 's',
+      catTiles: catDefs.map(([k, n]) => {
+        const first = P.find((p) => inCat(p, k));
+        return { name: n, bg: first ? first.bg : '#1B1A18', img: first && first.img ? first.img : '', hasImg: !!(first && first.img), pick: pick(k) };
+      }),
+      hasCat: !!s.cat || !!activeBrand,
+      clearCat: () => this.setState({ cat: null, brand: null }),
+      catTitle: activeBrand ? 'منتجات ' + activeBrand.name : (catDefs.find((c) => c[0] === s.cat) || ['', ''])[1],
+      catEmpty: !!activeBrand && catList.length === 0,
+      catCount: catList.length,
+      catList: catList.map(card),
+      rails,
+      slide2: s.slide === 1, slide3: s.slide === 2,
+      hasSlideArt: !!sl.art, slideArt: sl.art || '', slideArtAlt: sl.artAlt || '', slideArtPos: sl.artPos || 'center', slideArtBg: sl.artBg || 'transparent', slideArtFade: sl.artFade || 'none',
+      slideKicker: sl.kicker, slideTitle: sl.title, slideText: sl.text,
+      slideKickerColor: sl.dark ? '#C9A45C' : '#7A5C24',
+      slideTitleColor: sl.dark ? '#F7F3EA' : '#141414',
+      slideTextColor: sl.dark ? '#D8D1C2' : '#3A3630',
+      slideAction: sl.brand ? pickBrand(sl.brand) : pick(sl.act),
+      prevSlide: () => go(s.slide - 1),
+      nextSlide: () => go(s.slide + 1),
+      dots: slides.map((_, i) => ({ label: 'الشريحة ' + (i + 1), w: i === s.slide ? '28px' : '10px', bg: i === s.slide ? '#C9A45C' : 'rgba(247,243,234,.6)', pick: () => go(i) })),
+      pickWinter: pick('winter'),
+      hasDesarSpot: visibleBrands.some((b) => b.id === 'desar'),
+      pickDesar: pickBrand('desar'),
+      desarLabel: 'تسوق تشكيلة دسار (' + brandProducts('desar').length + ')',
+      brands: s.brandsExpanded ? tilesAll : tilesAll.slice(0, brandLimit),
+      brandMore: tilesAll.length > brandLimit,
+      brandsExpanded: s.brandsExpanded ? 'true' : 'false',
+      brandMoreLabel: s.brandsExpanded ? 'عرض أقل' : 'تصفح جميع الماركات (' + tilesAll.length + ')',
+      toggleBrands: () => this.setState({ brandsExpanded: !s.brandsExpanded }),
+      brandCountText: tilesAll.length ? 'اختر علامة لعرض منتجاتها' : 'تُضاف العلامات التجارية من لوحة الإدارة',
+      ...(() => {
+        const st = R.getSettings();
+        const legal = [st.cr && 'السجل التجاري: ' + st.cr, st.vat && 'الرقم الضريبي: ' + st.vat, st.maroof && 'توثيق المتجر: ' + st.maroof].filter(Boolean);
+        return {
+          shipTitle: st.freeShipOver ? 'شحن مجاني' : 'التوصيل',
+          shipText: st.freeShipOver ? 'للطلبات فوق ' + st.freeShipOver + ' ر.س' : 'تكلفة الشحن تظهر قبل إتمام الطلب',
+          returnText: st.returnDays ? 'خلال ' + st.returnDays + ' يوماً' : 'حسب سياسة المتجر — استفسر عبر واتساب',
+          hasEmail: !!st.email, storeEmail: st.email || '', hasAddress: !!st.address, storeAddress: st.address || '',
+          hasLegal: legal.length > 0, legalText: legal.join(' · ')
+        };
+      })(),
+      waLink: R.waUrl('السلام عليكم، لدي استفسار عن منتجات متجر الرجل الراقي'),
+      waDisplay: R.hasStoreNumber() ? '+' + R.waNumber(R.getSettings().whatsapp) : '[رقم الواتساب]',
+      reviews: [], // تُعبأ من التقييمات المعتمدة عند ربط المتجر بالخادم: { text, by }
+      noReviews: true,
+      reviewLink: R.waUrl('السلام عليكم، أود مشاركة رأيي في منتجات متجر الرجل الراقي:'),
+      email: s.email,
+      onEmail: (e) => this.setState({ email: e.target.value }),
+      subscribe: () => { if (/.+@.+\..+/.test(s.email)) this.setState({ subscribed: true }); else this.flash('أدخل بريداً إلكترونياً صحيحاً'); },
+      subscribed: s.subscribed,
+      notSubscribed: !s.subscribed,
+      ...(() => {
+        const v = s.view != null ? P.find((x) => x.id === s.view) : null;
+        if (!v) return { viewOpen: false, viewName: '', viewImgs: [], viewMain: '', viewHasMain: false, viewBg: '', viewBrand: '', viewHasBrand: false, viewCat: '', viewTag: '', viewSoon: false, viewHasPrice: false, viewPrice: '', viewOld: '', viewHasOld: false, viewSizes: [], viewHasSizes: false, viewAddLabel: '', viewAdd: () => {}, viewMsg: '', viewFull: false, viewFavLabel: '', viewFav: () => {}, closeView: () => {} };
+        const imgs = [v.img, v.img2].filter(Boolean);
+        const b = R.brandOf(v.id, allBrands, links);
+        const close = () => this.setState({ view: null, viewMsg: '' });
+        return {
+          viewOpen: true, viewName: v.name, viewBg: v.bg,
+          viewMain: imgs[s.viewImg] || imgs[0] || '', viewHasMain: imgs.length > 0,
+          viewImgs: imgs.length > 1 ? imgs.map((src, i) => ({ src, pick: () => this.setState({ viewImg: i }), label: 'الصورة ' + (i + 1), style: 'width: 64px; height: 64px; border-radius: 10px; overflow: hidden; padding: 0; background: #FFFFFF; cursor: pointer; border: 2px solid ' + (i === (s.viewImg || 0) ? '#C9A45C' : '#E2D9C5') })) : [],
+          viewBrand: b ? b.name : '', viewHasBrand: !!b, viewCat: v.cat, viewTag: v.tagline || '',
+          viewSoon: !!v.soon, viewHasPrice: !v.soon, viewPrice: v.price, viewOld: v.old, viewHasOld: !v.soon && v.old > v.price,
+          viewHasSizes: !!(v.sizes && v.sizes.length),
+          viewSizes: (v.sizes || []).map((z) => ({ z, pick: () => this.setState({ viewSize: z, viewMsg: '' }), pressed: String(z === s.viewSize), style: 'min-width: 52px; min-height: 46px; border-radius: 10px; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer; border: ' + (z === s.viewSize ? '2px solid #141414' : '1px solid #C9A45C') + '; background: ' + (z === s.viewSize ? '#141414' : '#FFFFFF') + '; color: ' + (z === s.viewSize ? '#F7F3EA' : '#141414') })),
+          viewAddLabel: v.soon ? 'استفسر عبر واتساب' : 'إضافة إلى السلة',
+          viewAdd: () => {
+            if (v.soon) { this.inquire(v); return; }
+            if (v.sizes && v.sizes.length && !s.viewSize) { this.setState({ viewMsg: 'اختر المقاس أولاً' }); return; }
+            this.add(v, s.viewSize || undefined); close();
+          },
+          viewMsg: s.viewMsg, viewFull: v.id === 1,
+          viewFavLabel: s.favs[v.id] ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
+          viewFav: () => { const favs = { ...this.state.favs }; if (favs[v.id]) delete favs[v.id]; else favs[v.id] = true; this.setState({ favs }); },
+          closeView: close
+        };
+      })(),
+      sizeOpen: !!s.sizeFor,
+      sizeTitle: s.sizeFor ? s.sizeFor.name : '',
+      sizeImg: s.sizeFor && s.sizeFor.img ? s.sizeFor.img : '', sizeHasImg: !!(s.sizeFor && s.sizeFor.img),
+      sizePrice: s.sizeFor ? s.sizeFor.price : '',
+      sizeOpts: s.sizeFor ? (s.sizeFor.sizes || []).map((z) => ({ z, pick: () => this.add(s.sizeFor, z) })) : [],
+      closeSize: () => this.setState({ sizeFor: null }),
+      toast: !!s.toast,
+      toastText: s.toast,
+      cartItems,
+      cartEmpty: cartItems.length === 0,
+      cartHasItems: cartItems.length > 0,
+      coupon: s.coupon,
+      onCoupon: (e) => this.setState({ coupon: e.target.value }),
+      applyCoupon: () => {
+        const ok = R.couponPct(s.coupon) > 0;
+        R.setCoupon(ok ? s.coupon.trim().toUpperCase() : '');
+        this.setState({ couponOk: ok, couponMsg: ok ? 'تم تطبيق خصم 10%' : 'الكود غير صالح' });
+      },
+      couponMsg: s.couponMsg,
+      subtotal, discount, shipping,
+      total: subtotal - discount + shipping
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الرجل الراقي — حسابي</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F3EA;font-family:'Almarai',system-ui,sans-serif;color:#141414}
+a{color:#7A5C24;text-decoration:none}a:hover{color:#141414}
+button,input{font-family:inherit}button{cursor:pointer}
+</style>
+</helmet>
+<div dir="rtl" style="min-height: 100vh; background: #F7F3EA">
+<header style="background: #1B1A18; padding: 16px 20px">
+<div style="max-width: 1200px; margin: 0 auto"><a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Almarai', sans-serif; font-size: 26px; font-weight: 700; color: #C9A45C"><img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 52px; height: 52px; border-radius: 26px; display: block">الرجل الراقي</a></div>
+</header>
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<nav aria-label="قائمة الحساب" style="flex: 1 1 240px; background: #141414; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 4px">
+<div style="color: #F7F3EA; padding: 6px 10px 14px; border-bottom: 1px solid #2E2B27; margin-bottom: 8px">
+<div style="font-weight: 700; font-size: 17px">مرحباً، [اسم العميل]</div>
+<div style="font-size: 13px; color: #BDB6A6">[البريد الإلكتروني]</div>
+</div>
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="6">
+<button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+</sc-for>
+</nav>
+<main style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<h1 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 30px">{{title}}</h1>
+
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{ true }}">
+<div style="border: 1px dashed #CFC5AE; border-radius: 14px; padding: 40px; text-align: center; color: #6B655A; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<span style="font-size: 15px">لا توجد طلبات سابقة بعد</span>
+<a href="Main.dc.html" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 12px 24px; font-weight: 700">ابدأ التسوق</a>
+</div>
+</sc-if>
+
+<sc-if value="{{isTrack}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="tr" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">رقم الطلب</label>
+<input id="tr" value="{{trackNo}}" onChange="{{onTrack}}" placeholder="أدخل رقم الطلب" style="flex: 1 1 240px; min-height: 48px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 14px; font-size: 15px">
+<button onClick="{{doTrack}}" style="min-height: 48px; border: 0; border-radius: 10px; background: #141414; color: #F7F3EA; padding: 0 22px; font-weight: 700">تتبع</button>
+</div>
+<sc-if value="{{trackMsg}}" hint-placeholder-val="{{ false }}">
+<div style="background: #F7F3EA; border-radius: 12px; padding: 14px; font-size: 14px">{{trackMsg}}</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 13px; text-align: center; color: #6B655A">
+<div style="border-top: 3px solid #C9A45C; padding-top: 8px">تم الطلب</div>
+<div style="border-top: 3px solid #E2D9C5; padding-top: 8px">قيد التجهيز</div>
+<div style="border-top: 3px solid #E2D9C5; padding-top: 8px">تم الشحن</div>
+<div style="border-top: 3px solid #E2D9C5; padding-top: 8px">تم التوصيل</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFavs}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #6B655A; font-size: 15px">المنتجات التي تضيفها إلى المفضلة تظهر هنا.</p>
+</sc-if>
+
+<sc-if value="{{isAddr}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{addresses}}" as="a" hint-placeholder-count="1">
+<div style="border: 1px solid #E2D9C5; border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center">
+<span style="font-size: 15px">{{a.text}}</span>
+<button onClick="{{a.remove}}" style="border: 0; background: transparent; color: #9B2C2C; min-height: 44px">حذف</button>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="ad" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">عنوان جديد</label>
+<input id="ad" value="{{newAddr}}" onChange="{{onAddr}}" placeholder="المدينة، الحي، الشارع" style="flex: 1 1 260px; min-height: 48px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 14px; font-size: 15px">
+<button onClick="{{addAddr}}" style="min-height: 48px; border: 0; border-radius: 10px; background: #141414; color: #F7F3EA; padding: 0 22px; font-weight: 700">إضافة عنوان</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isReviews}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #6B655A; font-size: 15px">يمكنك تقييم المنتجات بعد استلام طلبك. تظهر هنا المنتجات المتاحة للتقييم.</p>
+</sc-if>
+
+<sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">الاسم<input style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">رقم الجوال<input style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">البريد الإلكتروني<input type="email" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+</div>
+<button onClick="{{saveProfile}}" style="align-self: flex-start; min-height: 48px; border: 0; border-radius: 999px; background: #141414; color: #F7F3EA; padding: 0 28px; font-weight: 700">حفظ التغييرات</button>
+<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><div role="status" style="color: #2F6B3A; font-size: 14px">تم حفظ البيانات</div></sc-if>
+</sc-if>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { tab: 'orders', trackNo: '', trackMsg: '', addrs: ['الرياض، حي الملقا، [اسم الشارع]'], newAddr: '', saved: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const defs = [['orders', 'الطلبات السابقة'], ['track', 'تتبع الشحنات'], ['favs', 'المنتجات المفضلة'], ['addr', 'عناوين التوصيل'], ['reviews', 'تقييم المنتجات'], ['profile', 'بيانات الحساب']];
+    return {
+      menu: defs.map(([k, l]) => ({ label: l, pick: () => this.setState({ tab: k }), style: 'text-align: right; border: 0; border-radius: 10px; min-height: 44px; padding: 0 12px; font-size: 15px; background: ' + (k === s.tab ? '#C9A45C' : 'transparent') + '; color: ' + (k === s.tab ? '#141414' : '#F7F3EA') })),
+      title: (defs.find((d) => d[0] === s.tab) || defs[0])[1],
+      isOrders: s.tab === 'orders', isTrack: s.tab === 'track', isFavs: s.tab === 'favs', isAddr: s.tab === 'addr', isReviews: s.tab === 'reviews', isProfile: s.tab === 'profile',
+      trackNo: s.trackNo,
+      onTrack: (e) => this.setState({ trackNo: e.target.value }),
+      doTrack: () => this.setState({ trackMsg: s.trackNo.trim() ? 'الطلب ' + s.trackNo.trim() + ': تم الطلب، بانتظار التجهيز.' : 'أدخل رقم الطلب أولاً.' }),
+      trackMsg: s.trackMsg,
+      addresses: s.addrs.map((t, i) => ({ text: t, remove: () => this.setState({ addrs: s.addrs.filter((_, j) => j !== i) }) })),
+      newAddr: s.newAddr,
+      onAddr: (e) => this.setState({ newAddr: e.target.value }),
+      addAddr: () => { if (s.newAddr.trim()) this.setState({ addrs: [...s.addrs, s.newAddr.trim()], newAddr: '' }); },
+      saveProfile: () => this.setState({ saved: true }),
+      saved: s.saved
+    };
+  }
+}
+</script>
+</body>
+</html>
