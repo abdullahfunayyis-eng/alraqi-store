@@ -102,6 +102,26 @@
     } catch (e) {}
   })();
 
+  // كتالوج المتجر المنشور (products.json): المنتجات والعلامات والإعدادات كما حفظها المدير من admin.html.
+  // يُقرأ قبل رسم الصفحة حتى يرى كل زائر الأسعار نفسها. إن تعذّر تحميله تعمل الصفحة بالبيانات المضمّنة.
+  var catalog = null;
+  (function loadCatalog() {
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', 'products.json?t=' + Date.now(), false);
+      x.send(null);
+      if (x.status >= 200 && x.status < 300 || (x.status === 0 && x.responseText)) {
+        var j = JSON.parse(x.responseText);
+        if (j && Array.isArray(j.products)) catalog = j;
+      }
+    } catch (e) { catalog = null; }
+  })();
+  function catalogLinks() {
+    var m = {};
+    catalog.products.forEach(function (p) { if (p.brand) m[String(p.id)] = p.brand; });
+    return m;
+  }
+
   /** يحوّل رقم الجوال السعودي إلى الصيغة الدولية المطلوبة لرابط واتساب (أرقام فقط). */
   function waNumber(raw) {
     var d = String(raw || '').replace(/[^\d]/g, '');
@@ -117,11 +137,13 @@
   window.RaqiStore = {
     CATALOG: CATALOG,
     SHOE_SIZES: SHOE_SIZES,
+    /** منتجات products.json إن وُجد، وإلا null فتستخدم الصفحة بياناتها المضمّنة. */
+    catalogProducts: function () { return catalog ? clone(catalog.products) : null; },
     subscribe: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; },
 
-    getBrands: function () { var b = read(K.brands, null); return Array.isArray(b) ? b : clone(DEFAULT_BRANDS); },
+    getBrands: function () { var b = read(K.brands, null); return Array.isArray(b) ? b : catalog && Array.isArray(catalog.brands) ? clone(catalog.brands) : clone(DEFAULT_BRANDS); },
     setBrands: function (list) { return write(K.brands, list); },
-    getLinks: function () { var l = read(K.links, null); return l && typeof l === 'object' ? l : clone(DEFAULT_LINKS); },
+    getLinks: function () { var l = read(K.links, null); return l && typeof l === 'object' ? l : catalog ? catalogLinks() : clone(DEFAULT_LINKS); },
     setLinks: function (map) { return write(K.links, map); },
     brandOf: function (productId, brands, links) {
       var id = (links || this.getLinks())[String(productId)];
@@ -149,7 +171,7 @@
       return r;
     },
 
-    getSettings: function () { var s = read(K.settings, null); var o = clone(DEFAULT_SETTINGS); if (s) for (var k in s) o[k] = s[k]; return o; },
+    getSettings: function () { var s = read(K.settings, null); var o = clone(DEFAULT_SETTINGS); var c = catalog && catalog.settings; if (c) for (var q in c) o[q] = c[q]; if (s) for (var k in s) o[k] = s[k]; return o; },
     setSettings: function (s) { return write(K.settings, s); },
     waNumber: waNumber,
     /** رابط فتح محادثة مع المتجر. بدون رقم محفوظ يفتح واتساب ليختار العميل جهة الاتصال. */

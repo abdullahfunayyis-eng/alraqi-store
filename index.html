@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>الرجل الراقي — الرئيسية</title>
-<meta name="claude:search" content="متجر إلكتروني عربي للأزياء الرجالية: أشمغة وغتر وأحذية شرقية ورسمية وعطور. يتصفح الزائر المنتجات حسب التصنيف أو العلامة التجارية، ويختار المقاس، ويضيف إلى السلة ويرسل طلبه عبر واتساب. تصميم أسود وذهبي وعاجي مع شريط علامات متحرك.">
+<meta name="claude:search" content="متجر إلكتروني عربي للأزياء الرجالية: أشمغة وغتر وأحذية شرقية ورسمية وعطور. يتصفح الزائر المنتجات حسب التصنيف أو العلامة التجارية، ويختار المقاس، ويضيف إلى السلة ويرسل طلبه عبر واتساب.">
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
@@ -507,6 +507,8 @@ class Component extends DCLogic {
     this.state = { cart: R.getCart(), favs: {}, query: '', cat: null, brand: null, brandsExpanded: false, rev: 0, slide: 0, offs: {}, cartOpen: false, menuOpen: false, coupon: savedCoupon, couponOk: R.couponPct(savedCoupon) > 0, couponMsg: '', toast: '', sizeFor: null, view: null, viewSize: '', viewImg: 0, viewMsg: '', email: '', subscribed: false };
   }
   data() {
+    const live = window.RaqiStore.catalogProducts();
+    if (live) return live.map((p) => ({ ...p, k: p.k || [], f: p.f || [], bg: p.bg || '#F2EEE8', soon: !(Number(p.price) > 0), price: Number(p.price) > 0 ? Number(p.price) : null, old: Number(p.old) > 0 ? Number(p.old) : null }));
     const red = 'repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)';
     const white = 'repeating-linear-gradient(0deg,rgba(210,205,195,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#D2CDC3 0 6px,#FFFFFF 6px 14px)';
     return [
@@ -626,7 +628,7 @@ class Component extends DCLogic {
     const s = this.state;
     const R = window.RaqiStore;
     const prices = R.getPrices();
-    const P = this.data().map((p) => R.applyPrice(p, prices)).map((p) => p.k.includes('shoes') ? { ...p, sizes: R.SHOE_SIZES } : p);
+    const P = this.data().map((p) => R.applyPrice(p, prices)).map((p) => Array.isArray(p.sizes) ? (p.sizes.length ? p : { ...p, sizes: undefined }) : p.k.includes('shoes') ? { ...p, sizes: R.SHOE_SIZES } : p);
     const allBrands = R.getBrands();
     const links = R.getLinks();
     const visibleBrands = allBrands.filter((b) => b.visible !== false);
