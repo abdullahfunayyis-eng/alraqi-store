@@ -400,7 +400,7 @@ input{font-family:inherit}
 <span role="status" style="font-size: 13px; color: #9B2C2C; min-height: 18px">{{viewMsg}}</span>
 <button onClick="{{viewAdd}}" style="min-height: 52px; border: 0; border-radius: 999px; background: #141414; color: #F7F3EA; font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer">{{viewAddLabel}}</button>
 <button onClick="{{viewFav}}" style="min-height: 46px; border: 1px solid #C9A45C; border-radius: 999px; background: transparent; color: #141414; font-size: 14px; font-family: inherit; cursor: pointer">{{viewFavLabel}}</button>
-<sc-if value="{{viewFull}}" hint-placeholder-val="{{ false }}"><a href="Product.dc.html" style="font-size: 13px; color: #7A5C24; text-align: center">الصفحة الكاملة للمنتج</a></sc-if>
+<a href="{{viewHref}}" style="display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; color: #7A5C24; text-decoration: underline; text-underline-offset: 3px">صفحة المنتج الكاملة</a>
 <div style="font-size: 12px; color: #6B655A; line-height: 1.8; border-top: 1px solid #E2D9C5; padding-top: 10px">الطلب والتأكيد عبر واتساب · لا يُدفع أي مبلغ قبل تأكيد الطلب</div>
 </div>
 </div>
@@ -648,6 +648,7 @@ class Component extends DCLogic {
       ...p,
       img2: p.img2 || (p.gallery || [])[0] || '',
       photos: R.images(p).length,
+      href: 'Product.dc.html?id=' + p.id,
       brand: brandName(p),
       hasOff: !p.soon && p.old > p.price,
       off: Math.round((1 - p.price / p.old) * 100),
@@ -786,12 +787,12 @@ class Component extends DCLogic {
       notSubscribed: !s.subscribed,
       ...(() => {
         const v = s.view != null ? P.find((x) => x.id === s.view) : null;
-        if (!v) return { viewOpen: false, viewName: '', viewImgs: [], viewMain: '', viewHasMain: false, viewBg: '', viewBrand: '', viewHasBrand: false, viewCat: '', viewTag: '', viewSoon: false, viewHasPrice: false, viewPrice: '', viewOld: '', viewHasOld: false, viewSizes: [], viewHasSizes: false, viewAddLabel: '', viewAdd: () => {}, viewMsg: '', viewFull: false, viewFavLabel: '', viewFav: () => {}, closeView: () => {} };
+        if (!v) return { viewOpen: false, viewHref: '', viewName: '', viewImgs: [], viewMain: '', viewHasMain: false, viewBg: '', viewBrand: '', viewHasBrand: false, viewCat: '', viewTag: '', viewSoon: false, viewHasPrice: false, viewPrice: '', viewOld: '', viewHasOld: false, viewSizes: [], viewHasSizes: false, viewAddLabel: '', viewAdd: () => {}, viewMsg: '', viewFull: false, viewFavLabel: '', viewFav: () => {}, closeView: () => {} };
         const imgs = R.images(v);
         const b = R.brandOf(v.id, allBrands, links);
         const close = () => this.setState({ view: null, viewMsg: '' });
         return {
-          viewOpen: true, viewName: v.name, viewBg: v.bg,
+          viewOpen: true, viewName: v.name, viewBg: v.bg, viewHref: 'Product.dc.html?id=' + v.id,
           viewMain: imgs[s.viewImg] || imgs[0] || '', viewHasMain: imgs.length > 0,
           viewImgs: imgs.length > 1 ? imgs.map((src, i) => ({ src, pick: () => this.setState({ viewImg: i }), label: 'الصورة ' + (i + 1), style: 'width: 64px; height: 64px; border-radius: 10px; overflow: hidden; padding: 0; background: #FFFFFF; cursor: pointer; border: 2px solid ' + (i === (s.viewImg || 0) ? '#C9A45C' : '#E2D9C5') })) : [],
           viewBrand: b ? b.name : '', viewHasBrand: !!b, viewCat: v.cat, viewTag: v.tagline || '',
