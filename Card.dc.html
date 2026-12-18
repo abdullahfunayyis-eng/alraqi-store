@@ -21,7 +21,7 @@ body{margin:0}
 <article dir="rtl" style="font-family: 'Almarai', system-ui, sans-serif; color: #141414; background: #FFFFFF; border: 1px solid #E2D9C5; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-height: 430px; height: 100%; box-sizing: border-box">
 <div class="cm" style="position: relative; aspect-ratio: 1 / 1; width: 100%; flex: none; overflow: hidden; background: {{bg}}">
 <sc-if value="{{hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{img}}" alt="{{name}}" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
-<sc-if value="{{hasImg2}}" hint-placeholder-val="{{ false }}"><img class="cm-alt" src="{{img2}}" alt="" aria-hidden="true" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+<sc-if value="{{hasImg2}}" hint-placeholder-val="{{ false }}"><img class="cm-alt" src="{{img2}}" alt="" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
 <button onClick="{{details}}" aria-label="{{quickLabel}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in"></button>
 <sc-if value="{{multi}}" hint-placeholder-val="{{ false }}">
 <span aria-hidden="true" style="position: absolute; bottom: 10px; right: 10px; background: rgba(20,20,20,.78); color: #F7F3EA; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; pointer-events: none">{{photosText}}</span>
@@ -63,7 +63,7 @@ class Component extends DCLogic {
       img: p.img || '', hasImg: !!p.img, img2: p.img2 || '', hasImg2: !!p.img2,
       soon: !!p.soon, tagline: p.tagline || 'الشماغ الذي يليق بمقامك', hasPrice: !p.soon, addLabel: p.soon ? 'استفسر عبر واتساب' : 'إضافة إلى السلة',
       hasSizes: !!(p.sizes && p.sizes.length), sizesText: p.sizes && p.sizes.length ? 'من ' + p.sizes[0] + ' إلى ' + p.sizes[p.sizes.length - 1] : '',
-      details: p.details || noop, detailsLabel: 'عرض تفاصيل ' + p.name, href: p.href || ('Product.dc.html?id=' + p.id), quickLabel: 'عرض سريع لصور ' + p.name,
+      details: p.details || noop, detailsLabel: 'عرض التفاصيل: ' + p.name, href: p.href || ('Product.dc.html?id=' + p.id), quickLabel: 'عرض سريع لصور ' + p.name,
       multi: (p.photos || 0) > 1, photosText: p.photos === 2 ? 'صورتان' : (p.photos || 0) + ' صور',
       fav: p.fav || noop, add: p.add || noop
     };

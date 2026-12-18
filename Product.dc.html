@@ -34,22 +34,23 @@ button{font-family:inherit;cursor:pointer}
 
 <header style="background: #1B1A18; padding: 16px 20px">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-<a href="index.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Almarai', sans-serif; font-size: 26px; font-weight: 700; color: #C9A45C"><img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 52px; height: 52px; border-radius: 26px; display: block">الرجل الراقي</a>
+<a href="./" style="display: flex; align-items: center; gap: 10px; font-family: 'Almarai', sans-serif; font-size: 26px; font-weight: 700; color: #C9A45C"><img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 52px; height: 52px; border-radius: 26px; display: block">الرجل الراقي</a>
 <a href="Checkout.dc.html" style="background: #C9A45C; color: #141414; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 14px">السلة ({{cartCount}}) · إتمام الطلب عبر واتساب</a>
 </div>
 </header>
+<main id="main">
 
 <sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
 <section style="max-width: 720px; margin: 0 auto; padding: 96px 20px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center">
 <h1 style="margin: 0; font-size: 32px">المنتج غير متوفر</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3630">لم نجد هذا المنتج في المتجر. ربما تغيّر رابطه أو لم يُعرض بعد.</p>
-<a href="index.html" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 14px 28px; font-weight: 700">العودة إلى المتجر</a>
+<a href="./" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 14px 28px; font-weight: 700">العودة إلى المتجر</a>
 </section>
 </sc-if>
 
 <sc-if value="{{found}}" hint-placeholder-val="{{ true }}">
 <nav aria-label="مسار التصفح" style="max-width: 1320px; margin: 0 auto; padding: 18px 20px 0; font-size: 13px; color: #6B655A">
-<a href="index.html">الرئيسية</a> / <span>{{cat}}</span> / <span style="color: #141414">{{name}}</span>
+<a href="./" style="text-decoration: underline; text-underline-offset: 3px">الرئيسية</a> / <span>{{cat}}</span> / <span style="color: #141414">{{name}}</span>
 </nav>
 
 <section style="max-width: 1320px; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-wrap: wrap; gap: 40px">
@@ -149,13 +150,14 @@ button{font-family:inherit;cursor:pointer}
 </section>
 </sc-if>
 </sc-if>
+</main>
 <footer aria-label="روابط المتجر" style="background: #141414; color: #D8D1C2; padding: 28px 20px; margin-top: 40px; font-size: 14px">
-<nav style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center">
-<a href="index.html" style="color: #D8D1C2">الرئيسية</a>
+<nav aria-label="روابط التذييل" style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center">
+<a href="./" style="color: #D8D1C2">الرئيسية</a>
 <a href="about.html" style="color: #D8D1C2">من نحن</a>
 <a href="terms.html" style="color: #D8D1C2">الشروط والأحكام</a>
 <a href="privacy.html" style="color: #D8D1C2">سياسة الخصوصية</a>
-<a href="https://wa.me/966504563984" target="_blank" rel="noopener" style="color: #D8D1C2">تواصل معنا</a>
+<a href="{{footWa}}" target="_blank" rel="noopener" style="color: #D8D1C2">تواصل معنا</a>
 <a href="https://maps.app.goo.gl/aMVrTUkr2pRxQouS6?g_st=ic" target="_blank" rel="noopener" style="color: #D8D1C2">موقع المحل</a>
 </nav>
 <div style="text-align: center; margin-top: 14px; font-size: 13px; color: #8F887A">© الرجل الراقي — Alrajulalraqi</div>
@@ -166,7 +168,7 @@ button{font-family:inherit;cursor:pointer}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { img: 0, zoom: false, size: '', qty: 1, fav: false, added: '', rev: 0 };
+    this.state = { img: 0, zoom: false, size: '', qty: 1, added: '', rev: 0 };
   }
   componentDidMount() {
     this._unsub = window.RaqiStore.subscribe(() => this.setState({ rev: this.state.rev + 1 }));
@@ -208,7 +210,7 @@ class Component extends DCLogic {
     const v = this.product(all);
     if (!v) {
       try { document.title = 'المنتج غير متوفر — الرجل الراقي'; if (!document.querySelector('meta[name="robots"]')) { const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r); } } catch (e) {}
-      return { cartCount, missing: true, found: false };
+      return { cartCount, missing: true, found: false, footWa: R.waUrl('') };
     }
     const brand = R.brandOf(v.id, R.getBrands(), R.getLinks());
     const imgs = R.images(v);
@@ -227,7 +229,7 @@ class Component extends DCLogic {
       this.seo(v, brand, imgs, m.content);
     } catch (e) {}
     return {
-      cartCount, missing: false, found: true,
+      cartCount, missing: false, found: true, footWa: R.waUrl(''),
       name: v.name, cat: v.cat, bg: v.bg || '#F4F1EC',
       kicker: [v.cat, brand && brand.name].filter(Boolean).join(' · '),
       hasImg: imgs.length > 0, mainImg: imgs[cur] || '', mainAlt: v.name + (imgs.length > 1 ? ' — صورة ' + (cur + 1) : ''),
@@ -254,8 +256,7 @@ class Component extends DCLogic {
       },
       inquireUrl: R.waUrl('السلام عليكم، أرغب بالاستفسار عن «' + v.name + '» (رقم ' + v.id + '): السعر' + (sizes.length ? ' والمقاسات المتوفرة' : '') + ' وموعد التوفر.'),
       added: !!s.added, addedText: s.added,
-      heartFill: s.fav ? '#C9A45C' : 'none', favLabel: s.fav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
-      toggleFav: () => this.setState({ fav: !s.fav }),
+      ...(() => { const on = !!R.getFavs()[String(v.id)]; return { heartFill: on ? '#C9A45C' : 'none', favLabel: on ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة', toggleFav: () => msg(R.toggleFav(v.id) ? 'أُضيف إلى المفضلة' : 'أُزيل من المفضلة') }; })(),
       share: () => {
         const url = location.href;
         try { navigator.clipboard.writeText(url).then(() => msg('تم نسخ رابط المنتج'), () => msg('انسخ الرابط من شريط العنوان')); } catch (e) { msg('انسخ الرابط من شريط العنوان'); }

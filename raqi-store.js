@@ -3,7 +3,7 @@
  * تُحفظ في localStorage في هذه النسخة، وتُستبدل بواجهة الخادم عند تشغيل المتجر فعلياً.
  */
 (function () {
-  var K = { brands: 'raqi.brands.v1', links: 'raqi.brandLinks.v1', cart: 'raqi.cart.v1', coupon: 'raqi.coupon.v1', settings: 'raqi.settings.v1', prices: 'raqi.prices.v1' };
+  var K = { brands: 'raqi.brands.v1', links: 'raqi.brandLinks.v1', cart: 'raqi.cart.v1', coupon: 'raqi.coupon.v1', settings: 'raqi.settings.v1', prices: 'raqi.prices.v1', favs: 'raqi.favs.v1', orders: 'raqi.myOrders.v1' };
 
   // العلامات المؤكدة من بيانات المتجر. الشعارات من الملفات التي زوّدنا بها صاحب المتجر (assets/logos)، والبقية تُرفع من لوحة الإدارة.
   var DEFAULT_BRANDS = [
@@ -149,6 +149,9 @@
       if (j && Array.isArray(j.products)) { catalog = j; catalogSource = 'file'; }
     } catch (e) { catalog = null; }
   })();
+  // عند القراءة من قاعدة البيانات تكون هي المرجع الوحيد: تُتجاهل نسخ المتصفح القديمة (من اللوحة القديمة)
+  // للعلامات والروابط والإعدادات والأسعار، حتى لا يرى صاحب المتصفح بيانات قديمة تخالف ما في لوحة الإدارة.
+  function serverIsSource() { return catalogSource === 'supabase'; }
   function catalogLinks() {
     var m = {};
     catalog.products.forEach(function (p) { if (p.brand) m[String(p.id)] = p.brand; });
@@ -192,15 +195,24 @@
     },
     subscribe: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; },
 
-    getBrands: function () { var b = read(K.brands, null); return Array.isArray(b) ? b : catalog && Array.isArray(catalog.brands) ? clone(catalog.brands) : clone(DEFAULT_BRANDS); },
+    getBrands: function () { var b = serverIsSource() ? null : read(K.brands, null); return Array.isArray(b) ? b : catalog && Array.isArray(catalog.brands) ? clone(catalog.brands) : clone(DEFAULT_BRANDS); },
     setBrands: function (list) { return write(K.brands, list); },
-    getLinks: function () { var l = read(K.links, null); return l && typeof l === 'object' ? l : catalog ? catalogLinks() : clone(DEFAULT_LINKS); },
+    getLinks: function () { var l = serverIsSource() ? null : read(K.links, null); return l && typeof l === 'object' ? l : catalog ? catalogLinks() : clone(DEFAULT_LINKS); },
     setLinks: function (map) { return write(K.links, map); },
     brandOf: function (productId, brands, links) {
       var id = (links || this.getLinks())[String(productId)];
       if (!id) return null;
       return (brands || this.getBrands()).filter(function (b) { return b.id === id; })[0] || null;
     },
+
+    /** المفضلة: تُحفظ في هذا المتصفح { معرّف: true }. */
+    getFavs: function () { var f = read(K.favs, {}); return f && typeof f === 'object' && !Array.isArray(f) ? f : {}; },
+    toggleFav: function (id) { var f = this.getFavs(); var k = String(id); if (f[k]) delete f[k]; else f[k] = true; write(K.favs, f); return !!f[k]; },
+    /** أرقام الطلبات المرسلة من هذا المتصفح (للعرض في «حسابي» فقط؛ الحالة الفعلية لدى المتجر). */
+    getMyOrders: function () { var o = read(K.orders, []); return Array.isArray(o) ? o : []; },
+    addMyOrder: function (o) { var l = this.getMyOrders().filter(function (x) { return x.number !== o.number; }); l.unshift(o); return write(K.orders, l.slice(0, 20)); },
+    /** هل للمتجر رقم ضريبي مسجّل؟ (سطر الضريبة لا يظهر بدونه) */
+    hasVat: function () { return !!String(this.getSettings().vat || '').trim(); },
 
     getCart: function () { var c = read(K.cart, {}); return c && typeof c === 'object' ? c : {}; },
     setCart: function (cart) { return write(K.cart, cart); },
@@ -214,10 +226,11 @@
       var sb = supabaseConfig();
       if (!sb) return c === 'RAQI10' ? 10 : 0;
       if (Object.prototype.hasOwnProperty.call(couponCache, c)) return couponCache[c];
-      var pct = 0;
-      try { pct = Number(syncJson('POST', sb.url + '/rest/v1/rpc/check_coupon', sbHeaders(sb), JSON.stringify({ code: c }))) || 0; } catch (e) { pct = 0; }
-      couponCache[c] = pct;
-      return pct;
+      var r;
+      try { r = syncJson('POST', sb.url + '/rest/v1/rpc/check_coupon', sbHeaders(sb), JSON.stringify({ code: c })); } catch (e) { return 0; }
+      if (r == null) return 0; // خطأ اتصال: لا يُحفظ، فيُعاد التحقق في المحاولة التالية
+      couponCache[c] = Number(r) || 0;
+      return couponCache[c];
     },
 
     /** طرق الشحن والدفع المفعّلة من قاعدة البيانات، وإلا القيم الافتراضية. */
@@ -230,7 +243,7 @@
       return l.map(function (m) { return { key: m.key, label: m.label }; });
     },
     /** حد الشحن المجاني (0 = غير مفعّل). القاعدة نفسها في create_order: إذا (المجموع − الخصم) ≥ الحد فالشحن مجاني. */
-    freeShipOver: function () { return Number(String(this.getSettings().freeShipOver || '').replace(/\D/g, '')) || 0; },
+    freeShipOver: function () { var n = parseFloat(String(this.getSettings().freeShipOver || '').replace(/[^\d.]/g, '')); return n > 0 ? n : 0; },
     /** السعر الحالي للمنتج من الكتالوج المنشور (null إن لم يعد متاحاً أو بلا سعر). */
     currentPrice: function (id) {
       if (!catalog) return undefined;
@@ -277,7 +290,7 @@
     },
 
     /** أسعار يحددها المدير لمنتجات «قريباً»: { معرّف: { price, old } }. المنتج بلا سعر محفوظ يبقى «قريباً». */
-    getPrices: function () { var m = read(K.prices, {}); return m && typeof m === 'object' ? m : {}; },
+    getPrices: function () { var m = serverIsSource() ? {} : read(K.prices, {}); return m && typeof m === 'object' ? m : {}; },
     setPrices: function (map) { return write(K.prices, map); },
     applyPrice: function (p, map) {
       var o = (map || this.getPrices())[String(p.id)];
@@ -289,7 +302,7 @@
       return r;
     },
 
-    getSettings: function () { var s = read(K.settings, null); var o = clone(DEFAULT_SETTINGS); var c = catalog && catalog.settings; if (c) for (var q in c) o[q] = c[q]; if (s) for (var k in s) o[k] = s[k]; return o; },
+    getSettings: function () { var s = serverIsSource() ? null : read(K.settings, null); var o = clone(DEFAULT_SETTINGS); var c = catalog && catalog.settings; if (c) for (var q in c) o[q] = c[q]; if (s) for (var k in s) o[k] = s[k]; return o; },
     setSettings: function (s) { return write(K.settings, s); },
     waNumber: waNumber,
     /** رابط فتح محادثة مع المتجر. بدون رقم محفوظ يفتح واتساب ليختار العميل جهة الاتصال. */

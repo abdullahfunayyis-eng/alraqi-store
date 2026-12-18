@@ -24,10 +24,11 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <div dir="rtl" style="min-height: 100vh; background: #F7F3EA">
 <header style="background: #1B1A18; padding: 16px 20px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px">
-<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Almarai', sans-serif; font-size: 26px; font-weight: 700; color: #C9A45C"><img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 52px; height: 52px; border-radius: 26px; display: block">الرجل الراقي</a>
+<a href="./" style="display: flex; align-items: center; gap: 10px; font-family: 'Almarai', sans-serif; font-size: 26px; font-weight: 700; color: #C9A45C"><img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 52px; height: 52px; border-radius: 26px; display: block">الرجل الراقي</a>
 <span style="color: #D8D1C2; font-size: 13px">الطلب والتأكيد عبر واتساب</span>
 </div>
 </header>
+<main id="main">
 
 <sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 72px">
@@ -37,7 +38,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <div style="background: #FFFFFF; border-radius: 18px; padding: 40px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; margin-bottom: 24px">
 <div style="font-size: 17px; font-weight: 700">سلتك فارغة</div>
 <div style="font-size: 14px; color: #6B655A">أضف منتجات من المتجر ثم عُد لإتمام الطلب.</div>
-<a href="Main.dc.html" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 13px 26px; font-weight: 700">العودة إلى المتجر</a>
+<a href="./" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 13px 26px; font-weight: 700">العودة إلى المتجر</a>
 </div>
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
@@ -46,15 +47,15 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <section style="background: #FFFFFF; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 20px">1. بيانات العميل والتوصيل</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">الاسم الكامل<input value="{{name}}" onChange="{{onName}}" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">رقم الجوال<input value="{{phone}}" onChange="{{onPhone}}" placeholder="05XXXXXXXX" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">الاسم الكامل<input type="text" autocomplete="name" value="{{name}}" onChange="{{onName}}" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">رقم الجوال<input type="tel" inputmode="tel" autocomplete="tel" dir="ltr" value="{{phone}}" onChange="{{onPhone}}" placeholder="05XXXXXXXX" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">المدينة
 <select value="{{city}}" onChange="{{onCity}}" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px; background: #FFFFFF">
 <option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>المدينة المنورة</option><option>الدمام</option><option>الخبر</option><option>أبها</option><option>تبوك</option>
 </select></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">الحي والشارع<input value="{{street}}" onChange="{{onStreet}}" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">العنوان الوطني المختصر (اختياري)<input value="{{nat}}" onChange="{{onNat}}" placeholder="ABCD1234" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">ملاحظات (اختياري)<input value="{{note}}" onChange="{{onNote}}" placeholder="مثال: وقت التوصيل المناسب" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">الحي والشارع<input type="text" autocomplete="address-line1" value="{{street}}" onChange="{{onStreet}}" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">العنوان الوطني المختصر (اختياري)<input type="text" dir="ltr" value="{{nat}}" onChange="{{onNat}}" placeholder="ABCD1234" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">ملاحظات (اختياري)<input type="text" value="{{note}}" onChange="{{onNote}}" placeholder="مثال: وقت التوصيل المناسب" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
 </div>
 </section>
 
@@ -93,7 +94,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <sc-if value="{{showFreeLeft}}" hint-placeholder-val="{{ false }}">
 <div style="color: #BDB6A6; font-size: 13px">أضف {{freeLeft}} ر.س للحصول على شحن مجاني</div>
 </sc-if>
-<div style="display: flex; justify-content: space-between; color: #BDB6A6; font-size: 13px"><span>شامل ضريبة القيمة المضافة 15%</span><span>{{vat}} ر.س</span></div>
+<sc-if value="{{hasVat}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; color: #BDB6A6; font-size: 13px"><span>شامل ضريبة القيمة المضافة 15%</span><span>{{vat}} ر.س</span></div></sc-if>
 <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; border-top: 1px dashed #4A463F; padding-top: 12px"><span>الإجمالي</span><span>{{total}} ر.س</span></div>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
 <div role="alert" style="background: #3A1E1E; color: #F2C6C6; border-radius: 10px; padding: 10px 12px; font-size: 13px">{{err}}</div>
@@ -124,19 +125,19 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <p style="margin: 0; font-size: 14px; color: #7A5C24; background: #FBF6EA; border: 1px solid #E2D9C5; border-radius: 12px; padding: 10px 16px">حالة الدفع: لم يتم الدفع بعد</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
 <a href="{{waHref}}" target="_blank" rel="noopener" style="background: #1F7A4A; color: #FFFFFF; border-radius: 999px; padding: 14px 26px; font-weight: 700">فتح محادثة واتساب</a>
-<a href="Main.dc.html" style="border: 1px solid #141414; color: #141414; border-radius: 999px; padding: 13px 26px; font-weight: 700">متابعة التسوق</a>
+<a href="./" style="border: 1px solid #141414; color: #141414; border-radius: 999px; padding: 13px 26px; font-weight: 700">متابعة التسوق</a>
 </div>
 <p style="margin: 0; font-size: 13px; color: #6B655A">إذا لم تُفتح المحادثة تلقائياً، اضغط «فتح محادثة واتساب».</p>
 </div>
-</div>
 </sc-if>
+</main>
 <footer aria-label="روابط المتجر" style="background: #141414; color: #D8D1C2; padding: 28px 20px; margin-top: 40px; font-size: 14px">
-<nav style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center">
+<nav aria-label="روابط التذييل" style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center">
 <a href="index.html" style="color: #D8D1C2">الرئيسية</a>
 <a href="about.html" style="color: #D8D1C2">من نحن</a>
 <a href="terms.html" style="color: #D8D1C2">الشروط والأحكام</a>
 <a href="privacy.html" style="color: #D8D1C2">سياسة الخصوصية</a>
-<a href="https://wa.me/966504563984" target="_blank" rel="noopener" style="color: #D8D1C2">تواصل معنا</a>
+<a href="{{contactHref}}" target="_blank" rel="noopener" style="color: #D8D1C2">تواصل معنا</a>
 <a href="https://maps.app.goo.gl/aMVrTUkr2pRxQouS6?g_st=ic" target="_blank" rel="noopener" style="color: #D8D1C2">موقع المحل</a>
 </nav>
 <div style="text-align: center; margin-top: 14px; font-size: 13px; color: #8F887A">© الرجل الراقي — Alrajulalraqi</div>
@@ -189,7 +190,7 @@ class Component extends DCLogic {
       subtotal, shipFee, total, discount, couponCode,
       showFreeLeft: freeOver > 0 && !freeShip && ok.length > 0, freeShip,
       freeLeft: Math.max(0, freeOver - (subtotal - discount)),
-      vat: Math.round(total * 15 / 115),
+      vat: Math.round(total * 15 / 115), hasVat: R.hasVat(),
       err: s.err,
       showContact: !!s.err && s.server,
       contactHref: contact,
@@ -226,6 +227,7 @@ class Component extends DCLogic {
             const href = R.waUrl(text);
             // الطلب مسجَّل على الخادم بحالة «بانتظار التأكيد»، فتُفرَّغ السلة لتجنب تكراره.
             R.setCart({}); R.setCoupon('');
+            R.addMyOrder({ number: o.number, total: Number(o.total), at: new Date().toISOString() });
             this.setState({ busy: false, done: true, server: true, err: '', orderNo: o.number, waHref: href });
             try { window.open(href, '_blank', 'noopener'); } catch (e) {}
           })

@@ -8,6 +8,8 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
+<script src="./js/config.js"></script>
+<script src="./raqi-store.js"></script>
 </head>
 <body>
 <x-dc>
@@ -21,13 +23,13 @@ button,input{font-family:inherit}button{cursor:pointer}
 </helmet>
 <div dir="rtl" style="min-height: 100vh; background: #F7F3EA">
 <header style="background: #1B1A18; padding: 16px 20px">
-<div style="max-width: 1200px; margin: 0 auto"><a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Almarai', sans-serif; font-size: 26px; font-weight: 700; color: #C9A45C"><img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 52px; height: 52px; border-radius: 26px; display: block">الرجل الراقي</a></div>
+<div style="max-width: 1200px; margin: 0 auto"><a href="./" style="display: flex; align-items: center; gap: 10px; font-family: 'Almarai', sans-serif; font-size: 26px; font-weight: 700; color: #C9A45C"><img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="" style="width: 52px; height: 52px; border-radius: 26px; display: block">الرجل الراقي</a></div>
 </header>
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
 <nav aria-label="قائمة الحساب" style="flex: 1 1 240px; background: #141414; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 4px">
 <div style="color: #F7F3EA; padding: 6px 10px 14px; border-bottom: 1px solid #2E2B27; margin-bottom: 8px">
-<div style="font-weight: 700; font-size: 17px">مرحباً، [اسم العميل]</div>
-<div style="font-size: 13px; color: #BDB6A6">[البريد الإلكتروني]</div>
+<div style="font-weight: 700; font-size: 17px">حسابي في هذا الجهاز</div>
+<div style="font-size: 13px; color: #BDB6A6">طلباتك ومفضلتك محفوظة في متصفحك فقط</div>
 </div>
 <sc-for list="{{menu}}" as="m" hint-placeholder-count="6">
 <button onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
@@ -37,69 +39,62 @@ button,input{font-family:inherit}button{cursor:pointer}
 <h1 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 30px">{{title}}</h1>
 
 <sc-if value="{{isOrders}}" hint-placeholder-val="{{ true }}">
-<div style="border: 1px dashed #CFC5AE; border-radius: 14px; padding: 40px; text-align: center; color: #6B655A; display: flex; flex-direction: column; gap: 12px; align-items: center">
-<span style="font-size: 15px">لا توجد طلبات سابقة بعد</span>
-<a href="Main.dc.html" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 12px 24px; font-weight: 700">ابدأ التسوق</a>
+<sc-if value="{{hasOrders}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #6B655A; font-size: 14px">الطلبات المرسلة من هذا الجهاز. للاستفسار عن حالة طلب تواصل معنا عبر واتساب برقم الطلب.</p>
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="2">
+<div style="border: 1px solid #E2D9C5; border-radius: 14px; padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 4px"><b dir="ltr" style="font-size: 16px; text-align: right">{{o.number}}</b><span style="font-size: 13px; color: #6B655A">{{o.date}} — {{o.total}}</span></div>
+<a href="{{o.ask}}" target="_blank" rel="noopener" style="border: 1px solid #141414; color: #141414; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 14px">استفسر عن الطلب</a>
 </div>
+</sc-for>
+</sc-if>
+<sc-if value="{{noOrders}}" hint-placeholder-val="{{ true }}">
+<div style="border: 1px dashed #CFC5AE; border-radius: 14px; padding: 40px; text-align: center; color: #6B655A; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<span style="font-size: 15px">لا توجد طلبات مرسلة من هذا الجهاز بعد</span>
+<a href="./" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 12px 24px; font-weight: 700">ابدأ التسوق</a>
+</div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{isTrack}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #6B655A; font-size: 14px">أدخل رقم طلبك وسنفتح لك محادثة واتساب مع المتجر لمعرفة حالته.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <label for="tr" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">رقم الطلب</label>
-<input id="tr" value="{{trackNo}}" onChange="{{onTrack}}" placeholder="أدخل رقم الطلب" style="flex: 1 1 240px; min-height: 48px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 14px; font-size: 15px">
-<button onClick="{{doTrack}}" style="min-height: 48px; border: 0; border-radius: 10px; background: #141414; color: #F7F3EA; padding: 0 22px; font-weight: 700">تتبع</button>
+<input id="tr" type="text" dir="ltr" autocomplete="off" value="{{trackNo}}" onChange="{{onTrack}}" placeholder="RQ-…" style="flex: 1 1 240px; min-height: 48px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 14px; font-size: 15px">
+<button onClick="{{doTrack}}" style="min-height: 48px; border: 0; border-radius: 10px; background: #141414; color: #F7F3EA; padding: 0 22px; font-weight: 700">اسأل عن الطلب</button>
 </div>
 <sc-if value="{{trackMsg}}" hint-placeholder-val="{{ false }}">
-<div style="background: #F7F3EA; border-radius: 12px; padding: 14px; font-size: 14px">{{trackMsg}}</div>
+<div role="status" style="background: #F7F3EA; border-radius: 12px; padding: 14px; font-size: 14px">{{trackMsg}}</div>
 </sc-if>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 13px; text-align: center; color: #6B655A">
-<div style="border-top: 3px solid #C9A45C; padding-top: 8px">تم الطلب</div>
-<div style="border-top: 3px solid #E2D9C5; padding-top: 8px">قيد التجهيز</div>
-<div style="border-top: 3px solid #E2D9C5; padding-top: 8px">تم الشحن</div>
-<div style="border-top: 3px solid #E2D9C5; padding-top: 8px">تم التوصيل</div>
-</div>
 </sc-if>
 
 <sc-if value="{{isFavs}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; color: #6B655A; font-size: 15px">المنتجات التي تضيفها إلى المفضلة تظهر هنا.</p>
-</sc-if>
-
-<sc-if value="{{isAddr}}" hint-placeholder-val="{{ false }}">
-<sc-for list="{{addresses}}" as="a" hint-placeholder-count="1">
-<div style="border: 1px solid #E2D9C5; border-radius: 14px; padding: 16px; display: flex; justify-content: space-between; gap: 12px; align-items: center">
-<span style="font-size: 15px">{{a.text}}</span>
-<button onClick="{{a.remove}}" style="border: 0; background: transparent; color: #9B2C2C; min-height: 44px">حذف</button>
+<sc-if value="{{hasFavs}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px">
+<sc-for list="{{favs}}" as="f" hint-placeholder-count="3">
+<div style="border: 1px solid #E2D9C5; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<a href="{{f.href}}" style="color: #141414; display: flex; flex-direction: column"><img src="{{f.img}}" alt="{{f.name}}" loading="lazy" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #F7F3EA"><span style="padding: 10px 10px 4px; font-size: 14px; font-weight: 700">{{f.name}}</span><span style="padding: 0 10px 10px; font-size: 13px; color: #7A5C24">{{f.price}}</span></a>
+<button onClick="{{f.remove}}" style="border: 0; border-top: 1px solid #E2D9C5; background: transparent; color: #9B2C2C; min-height: 44px; font-size: 13px">إزالة من المفضلة</button>
 </div>
 </sc-for>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<label for="ad" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">عنوان جديد</label>
-<input id="ad" value="{{newAddr}}" onChange="{{onAddr}}" placeholder="المدينة، الحي، الشارع" style="flex: 1 1 260px; min-height: 48px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 14px; font-size: 15px">
-<button onClick="{{addAddr}}" style="min-height: 48px; border: 0; border-radius: 10px; background: #141414; color: #F7F3EA; padding: 0 22px; font-weight: 700">إضافة عنوان</button>
 </div>
 </sc-if>
-
-<sc-if value="{{isReviews}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; color: #6B655A; font-size: 15px">يمكنك تقييم المنتجات بعد استلام طلبك. تظهر هنا المنتجات المتاحة للتقييم.</p>
-</sc-if>
-
-<sc-if value="{{isProfile}}" hint-placeholder-val="{{ false }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">الاسم<input style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">رقم الجوال<input style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">البريد الإلكتروني<input type="email" style="min-height: 46px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 15px"></label>
+<sc-if value="{{noFavs}}" hint-placeholder-val="{{ true }}">
+<div style="border: 1px dashed #CFC5AE; border-radius: 14px; padding: 40px; text-align: center; color: #6B655A; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<span style="font-size: 15px">لم تُضف أي منتج إلى المفضلة بعد. اضغط على القلب في أي منتج لحفظه هنا.</span>
+<a href="./#rails" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 12px 24px; font-weight: 700">تصفّح المنتجات</a>
 </div>
-<button onClick="{{saveProfile}}" style="align-self: flex-start; min-height: 48px; border: 0; border-radius: 999px; background: #141414; color: #F7F3EA; padding: 0 28px; font-weight: 700">حفظ التغييرات</button>
-<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><div role="status" style="color: #2F6B3A; font-size: 14px">تم حفظ البيانات</div></sc-if>
+</sc-if>
 </sc-if>
 </main>
 </div>
 <footer aria-label="روابط المتجر" style="background: #141414; color: #D8D1C2; padding: 28px 20px; margin-top: 40px; font-size: 14px">
-<nav style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center">
-<a href="index.html" style="color: #D8D1C2">الرئيسية</a>
+<nav aria-label="روابط التذييل" style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center">
+<a href="./" style="color: #D8D1C2">الرئيسية</a>
 <a href="about.html" style="color: #D8D1C2">من نحن</a>
 <a href="terms.html" style="color: #D8D1C2">الشروط والأحكام</a>
 <a href="privacy.html" style="color: #D8D1C2">سياسة الخصوصية</a>
-<a href="https://wa.me/966504563984" target="_blank" rel="noopener" style="color: #D8D1C2">تواصل معنا</a>
+<a href="{{footWa}}" target="_blank" rel="noopener" style="color: #D8D1C2">تواصل معنا</a>
 <a href="https://maps.app.goo.gl/aMVrTUkr2pRxQouS6?g_st=ic" target="_blank" rel="noopener" style="color: #D8D1C2">موقع المحل</a>
 </nav>
 <div style="text-align: center; margin-top: 14px; font-size: 13px; color: #8F887A">© الرجل الراقي — Alrajulalraqi</div>
@@ -110,25 +105,51 @@ button,input{font-family:inherit}button{cursor:pointer}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { tab: 'orders', trackNo: '', trackMsg: '', addrs: ['الرياض، حي الملقا، [اسم الشارع]'], newAddr: '', saved: false };
+    const h = (location.hash || '').replace('#', '');
+    this.state = { tab: ['orders', 'track', 'favs'].includes(h) ? h : 'orders', trackNo: '', trackMsg: '', rev: 0 };
   }
+  componentDidMount() {
+    this._unsub = window.RaqiStore.subscribe(() => this.setState({ rev: this.state.rev + 1 }));
+    this._hash = () => { const h = location.hash.replace('#', ''); if (['orders', 'track', 'favs'].includes(h)) this.setState({ tab: h }); };
+    window.addEventListener('hashchange', this._hash);
+  }
+  componentWillUnmount() { if (this._unsub) this._unsub(); window.removeEventListener('hashchange', this._hash); }
   renderVals() {
     const s = this.state;
-    const defs = [['orders', 'الطلبات السابقة'], ['track', 'تتبع الشحنات'], ['favs', 'المنتجات المفضلة'], ['addr', 'عناوين التوصيل'], ['reviews', 'تقييم المنتجات'], ['profile', 'بيانات الحساب']];
+    const R = window.RaqiStore;
+    const money = (n) => Number(n).toLocaleString('ar-SA-u-nu-latn', { maximumFractionDigits: 2 }) + ' ر.س';
+    const defs = [['orders', 'طلباتي'], ['track', 'تتبع الطلب'], ['favs', 'المفضلة']];
+    const orders = R.getMyOrders().map((o) => ({
+      number: o.number,
+      date: (() => { try { return new Date(o.at).toLocaleDateString('ar-SA-u-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return ''; } })(),
+      total: Number(o.total) > 0 ? money(o.total) : '',
+      ask: R.waUrl('السلام عليكم، أرغب بالاستفسار عن حالة طلبي رقم ' + o.number)
+    }));
+    const favIds = Object.keys(R.getFavs());
+    const prices = R.getPrices();
+    const cat = R.catalogProducts() || [];
+    const favs = favIds.map((id) => cat.find((p) => String(p.id) === id)).filter(Boolean).map((p) => {
+      const v = R.applyPrice({ ...p, price: Number(p.price) > 0 ? Number(p.price) : null }, prices);
+      return { name: v.name, img: (R.images(v)[0] || ''), href: 'Product.dc.html?id=' + v.id, price: v.price ? money(v.price) : 'قريباً', remove: () => R.toggleFav(v.id) };
+    });
     return {
-      menu: defs.map(([k, l]) => ({ label: l, pick: () => this.setState({ tab: k }), style: 'text-align: right; border: 0; border-radius: 10px; min-height: 44px; padding: 0 12px; font-size: 15px; background: ' + (k === s.tab ? '#C9A45C' : 'transparent') + '; color: ' + (k === s.tab ? '#141414' : '#F7F3EA') })),
+      menu: defs.map(([k, l]) => ({ label: l, pick: () => { this.setState({ tab: k, trackMsg: '' }); try { history.replaceState(null, '', '#' + k); } catch (e) {} }, style: 'text-align: right; border: 0; border-radius: 10px; min-height: 44px; padding: 0 12px; font-size: 15px; background: ' + (k === s.tab ? '#C9A45C' : 'transparent') + '; color: ' + (k === s.tab ? '#141414' : '#F7F3EA') })),
       title: (defs.find((d) => d[0] === s.tab) || defs[0])[1],
-      isOrders: s.tab === 'orders', isTrack: s.tab === 'track', isFavs: s.tab === 'favs', isAddr: s.tab === 'addr', isReviews: s.tab === 'reviews', isProfile: s.tab === 'profile',
+      isOrders: s.tab === 'orders', isTrack: s.tab === 'track', isFavs: s.tab === 'favs',
+      orders, hasOrders: orders.length > 0, noOrders: orders.length === 0,
+      favs, hasFavs: favs.length > 0, noFavs: favs.length === 0,
       trackNo: s.trackNo,
       onTrack: (e) => this.setState({ trackNo: e.target.value }),
-      doTrack: () => this.setState({ trackMsg: s.trackNo.trim() ? 'الطلب ' + s.trackNo.trim() + ': تم الطلب، بانتظار التجهيز.' : 'أدخل رقم الطلب أولاً.' }),
+      doTrack: () => {
+        const n = s.trackNo.trim();
+        if (!n) return this.setState({ trackMsg: 'أدخل رقم الطلب أولاً.' });
+        if (!R.hasStoreNumber()) return this.setState({ trackMsg: 'رقم واتساب المتجر غير متوفر حالياً.' });
+        const w = window.open(R.waUrl('السلام عليكم، أرغب بالاستفسار عن حالة طلبي رقم ' + n), '_blank');
+        if (w) { try { w.opener = null; } catch (e) {} }
+        this.setState({ trackMsg: w ? 'فُتحت محادثة واتساب مع المتجر، وسيردّ عليك فريقنا بحالة الطلب.' : 'لم تُفتح نافذة واتساب، اسمح بالنوافذ المنبثقة ثم أعد المحاولة.' });
+      },
       trackMsg: s.trackMsg,
-      addresses: s.addrs.map((t, i) => ({ text: t, remove: () => this.setState({ addrs: s.addrs.filter((_, j) => j !== i) }) })),
-      newAddr: s.newAddr,
-      onAddr: (e) => this.setState({ newAddr: e.target.value }),
-      addAddr: () => { if (s.newAddr.trim()) this.setState({ addrs: [...s.addrs, s.newAddr.trim()], newAddr: '' }); },
-      saveProfile: () => this.setState({ saved: true }),
-      saved: s.saved
+      footWa: R.waUrl('')
     };
   }
 }

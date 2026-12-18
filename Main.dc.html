@@ -92,7 +92,7 @@ input{font-family:inherit}
 
 <header style="background: #1B1A18; color: #F7F3EA; padding: 14px 16px">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
-<a href="#top" onClick="{{clearCat}}" aria-label="الرجل الراقي — الرئيسية" style="display: flex; align-items: center; gap: 10px; color: #F7F3EA">
+<a href="#top" onClick="{{clearCat}}" style="display: flex; align-items: center; gap: 10px; color: #F7F3EA">
 <img src="./assets/832ddca91a3364898443b2caa6bb0e55.png" alt="شعار الرجل الراقي" style="width: 54px; height: 54px; border-radius: 27px; display: block">
 <span style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-family: 'Almarai', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.1; color: #C9A45C">الرجل الراقي</span>
@@ -103,11 +103,11 @@ input{font-family:inherit}
 <a href="Account.dc.html" aria-label="حسابي" style="display: flex; align-items: center; justify-content: center; color: #F7F3EA; width: 44px; height: 44px">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>
 </a>
-<button aria-label="المفضلة" style="position: relative; background: transparent; border: 0; color: #F7F3EA; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
+<a href="Account.dc.html#favs" aria-label="المفضلة: {{favCount}}" style="position: relative; background: transparent; border: 0; color: #F7F3EA; text-decoration: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
 <span style="position: absolute; top: 2px; left: 2px; background: #C9A45C; color: #141414; font-size: 11px; font-weight: 700; min-width: 18px; height: 18px; border-radius: 9px; display: flex; align-items: center; justify-content: center">{{favCount}}</span>
-</button>
-<button onClick="{{openCart}}" aria-label="سلة المشتريات" style="position: relative; background: transparent; border: 1px solid #C9A45C; color: #C9A45C; width: 46px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center">
+</a>
+<button onClick="{{openCart}}" aria-label="سلة المشتريات: {{cartCount}}" style="position: relative; background: transparent; border: 1px solid #C9A45C; color: #C9A45C; width: 46px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
 <span style="position: absolute; top: -4px; left: -4px; background: #F7F3EA; color: #141414; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 1px solid #141414">{{cartCount}}</span>
 </button>
@@ -120,7 +120,7 @@ input{font-family:inherit}
 <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">ابحث عن منتج</label>
 <div style="display: flex; align-items: center; background: #F7F3EA; border-radius: 999px; padding: 0 18px; height: 48px; gap: 10px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B655A" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-<input id="q" value="{{query}}" onChange="{{onQuery}}" placeholder="ابحث عن شماغ، غترة، فروة، حذاء…" style="flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; outline: none; color: #141414">
+<input id="q" type="search" enterkeyhint="search" value="{{query}}" onChange="{{onQuery}}" placeholder="ابحث عن شماغ، غترة، فروة، حذاء…" style="flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; outline: none; color: #141414">
 </div>
 <sc-if value="{{showSuggest}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; top: 56px; inset-inline: 0; background: #FFFFFF; color: #141414; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.18); padding: 8px; z-index: 30">
@@ -142,6 +142,7 @@ input{font-family:inherit}
 </div>
 </div>
 </header>
+<main id="main">
 
 <sc-if value="{{hasTicker}}" hint-placeholder-val="{{ true }}">
 <section aria-label="العلامات التجارية" class="bq">
@@ -295,7 +296,7 @@ input{font-family:inherit}
 <div style="max-width: 560px; margin: 18px auto 0; background: #FFFFFF; border-radius: 18px; padding: 26px 22px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center">
 <span aria-hidden="true" style="color: #C9A45C; letter-spacing: 3px; font-size: 18px">★★★★★</span>
 <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3630; font-weight: 700">جرّبت منتجاتنا؟ يسعدنا أن تشاركنا رأيك</p>
-<a href="https://maps.app.goo.gl/aMVrTUkr2pRxQouS6?g_st=ic" target="_blank" rel="noopener" aria-label="قيّمنا على خرائط Google (يفتح في نافذة جديدة)" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 0 22px 0 26px; padding-inline-start: 9px; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; text-decoration: none"><img src="./assets/google-maps.png" alt="" width="30" height="30" style="width: 30px; height: 30px; border-radius: 15px; background: #FFFFFF; display: block; flex: none"><span>قيّمنا على Google Maps</span></a>
+<a href="https://maps.app.goo.gl/aMVrTUkr2pRxQouS6?g_st=ic" target="_blank" rel="noopener" aria-label="قيّمنا على Google Maps (يفتح في نافذة جديدة)" style="background: #141414; color: #F7F3EA; border-radius: 999px; padding: 0 22px 0 26px; padding-inline-start: 9px; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; text-decoration: none"><img src="./assets/google-maps.png" alt="" width="30" height="30" style="width: 30px; height: 30px; border-radius: 15px; background: #FFFFFF; display: block; flex: none"><span>قيّمنا على Google Maps</span></a>
 </div>
 </sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
@@ -331,6 +332,7 @@ input{font-family:inherit}
 </div>
 </section>
 
+</main>
 <footer style="background: #141414; color: #D8D1C2; padding: 48px 20px 24px">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; padding-bottom: 32px; border-bottom: 1px solid #2E2B27">
@@ -379,7 +381,7 @@ input{font-family:inherit}
 <span>واتساب: <a href="{{waLink}}" target="_blank" rel="noopener" dir="ltr" style="color: #D8D1C2">{{waDisplay}}</a></span>
 <sc-if value="{{hasEmail}}" hint-placeholder-val="{{ false }}"><span>البريد: <a href="mailto:{{storeEmail}}" dir="ltr" style="color: #D8D1C2">{{storeEmail}}</a></span></sc-if>
 <sc-if value="{{hasAddress}}" hint-placeholder-val="{{ false }}"><span>{{storeAddress}}</span></sc-if>
-<a href="https://maps.app.goo.gl/aMVrTUkr2pRxQouS6?g_st=ic" target="_blank" rel="noopener" aria-label="موقع المحل على خرائط Google (يفتح في نافذة جديدة)" style="color: #D8D1C2; display: inline-flex; align-items: center; gap: 8px"><img src="./assets/google-maps.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF; display: block; flex: none">موقع المحل على الخريطة</a>
+<a href="https://maps.app.goo.gl/aMVrTUkr2pRxQouS6?g_st=ic" target="_blank" rel="noopener" aria-label="موقع المحل على الخريطة (يفتح في نافذة جديدة)" style="color: #D8D1C2; display: inline-flex; align-items: center; gap: 8px"><img src="./assets/google-maps.png" alt="" width="22" height="22" style="width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF; display: block; flex: none">موقع المحل على الخريطة</a>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid #2E2B27; font-size: 13px; color: #9C9586">
@@ -505,7 +507,7 @@ input{font-family:inherit}
 <div style="padding: 18px 22px; border-top: 1px solid #E2D9C5; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
 <div style="display: flex; gap: 8px">
 <label for="cp" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">كود الخصم</label>
-<input id="cp" value="{{coupon}}" onChange="{{onCoupon}}" placeholder="كود الخصم" style="flex: 1; min-width: 0; min-height: 44px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF">
+<input id="cp" type="text" autocapitalize="characters" value="{{coupon}}" onChange="{{onCoupon}}" placeholder="كود الخصم" style="flex: 1; min-width: 0; min-height: 44px; border: 1px solid #CFC5AE; border-radius: 10px; padding: 0 12px; font-size: 14px; background: #FFFFFF">
 <button onClick="{{applyCoupon}}" style="border: 1px solid #141414; background: transparent; border-radius: 10px; padding: 0 16px; min-height: 44px; font-size: 14px">تطبيق</button>
 </div>
 <sc-if value="{{couponMsg}}" hint-placeholder-val="{{ false }}">
@@ -532,7 +534,7 @@ class Component extends DCLogic {
     super(p);
     const R = window.RaqiStore;
     const savedCoupon = R.getCoupon();
-    this.state = { cart: R.getCart(), favs: {}, query: '', cat: null, brand: null, brandsExpanded: false, rev: 0, slide: 0, offs: {}, cartOpen: false, menuOpen: false, coupon: savedCoupon, couponOk: R.couponPct(savedCoupon) > 0, couponMsg: '', toast: '', sizeFor: null, view: null, viewSize: '', viewImg: 0, viewMsg: '', email: '', subscribed: false };
+    this.state = { cart: R.getCart(), query: '', cat: null, brand: null, brandsExpanded: false, rev: 0, slide: 0, offs: {}, cartOpen: false, menuOpen: false, coupon: savedCoupon, couponOk: R.couponPct(savedCoupon) > 0, couponMsg: '', toast: '', sizeFor: null, view: null, viewSize: '', viewImg: 0, viewMsg: '', email: '', subscribed: false };
   }
   data() {
     const live = window.RaqiStore.catalogProducts();
@@ -619,7 +621,7 @@ class Component extends DCLogic {
     ];
   }
   componentDidMount() {
-    try { const v = document.querySelector('.hv'); if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+    try { const v = document.querySelector('.hv'); if (v) { v.muted = true; if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) v.pause(); else { const p = v.play(); if (p && p.catch) p.catch(() => {}); } } } catch (e) {}
     // تحديث فوري عند تعديل العلامات أو السلة من صفحة أخرى (لوحة الإدارة، صفحة المنتج)
     this._unsub = window.RaqiStore.subscribe(() => this.setState({ cart: window.RaqiStore.getCart(), rev: this.state.rev + 1 }));
   }
@@ -653,7 +655,7 @@ class Component extends DCLogic {
     this.saveCart(cart);
   }
   renderVals() {
-    const s = this.state;
+    const s = { ...this.state, favs: window.RaqiStore.getFavs() };
     const R = window.RaqiStore;
     const prices = R.getPrices();
     const P = this.data().filter(R.isPublic).map((p) => R.applyPrice(p, prices)).map((p) => Array.isArray(p.sizes) ? (p.sizes.length ? p : { ...p, sizes: undefined }) : p.k.includes('shoes') ? { ...p, sizes: R.SHOE_SIZES } : p);
@@ -679,12 +681,7 @@ class Component extends DCLogic {
       hasOff: !p.soon && p.old > p.price,
       off: Math.round((1 - p.price / p.old) * 100),
       heartFill: s.favs[p.id] ? '#C9A45C' : 'none',
-      fav: () => {
-        const favs = { ...this.state.favs };
-        if (favs[p.id]) delete favs[p.id]; else favs[p.id] = true;
-        this.setState({ favs });
-        this.flash(favs[p.id] ? 'أُضيف إلى المفضلة' : 'أُزيل من المفضلة');
-      },
+      fav: () => this.flash(R.toggleFav(p.id) ? 'أُضيف إلى المفضلة' : 'أُزيل من المفضلة'),
       add: () => this.add(p),
       details: () => this.setState({ view: p.id, viewSize: '', viewImg: 0, viewMsg: '' })
     });
@@ -719,7 +716,7 @@ class Component extends DCLogic {
     const tickerHalves = [{ hidden: 'false', tab: '0', items: half }, { hidden: 'true', tab: '-1', items: half }];
     const tilesAll = visibleBrands.map((b) => {
       const n = brandProducts(b.id).length;
-      return { name: b.name, logo: b.logo || '', hasLogo: !!b.logo, noLogo: !b.logo, active: s.brand === b.id ? 'true' : 'false', border: s.brand === b.id ? '#C9A45C' : '#E2D9C5', countText: n ? n + ' منتج' : 'لا توجد منتجات حالياً', countColor: n ? '#7A5C24' : '#9C9586', pick: pickBrand(b.id) };
+      return { name: b.name, logo: b.logo || '', hasLogo: !!b.logo, noLogo: !b.logo, active: s.brand === b.id ? 'true' : 'false', border: s.brand === b.id ? '#C9A45C' : '#E2D9C5', countText: n ? n + ' منتج' : 'لا توجد منتجات حالياً', countColor: n ? '#7A5C24' : '#6B655A', pick: pickBrand(b.id) };
     });
     const brandLimit = 8;
     const activeBrand = s.brand ? allBrands.find((b) => b.id === s.brand) : null;
@@ -836,7 +833,7 @@ class Component extends DCLogic {
           },
           viewMsg: s.viewMsg, viewFull: v.id === 1,
           viewFavLabel: s.favs[v.id] ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
-          viewFav: () => { const favs = { ...this.state.favs }; if (favs[v.id]) delete favs[v.id]; else favs[v.id] = true; this.setState({ favs }); },
+          viewFav: () => this.flash(R.toggleFav(v.id) ? 'أُضيف إلى المفضلة' : 'أُزيل من المفضلة'),
           closeView: close
         };
       })(),
@@ -854,9 +851,10 @@ class Component extends DCLogic {
       coupon: s.coupon,
       onCoupon: (e) => this.setState({ coupon: e.target.value }),
       applyCoupon: () => {
-        const ok = R.couponPct(s.coupon) > 0;
+        const pct = R.couponPct(s.coupon);
+        const ok = pct > 0;
         R.setCoupon(ok ? s.coupon.trim().toUpperCase() : '');
-        this.setState({ couponOk: ok, couponMsg: ok ? 'تم تطبيق خصم 10%' : 'الكود غير صالح' });
+        this.setState({ couponOk: ok, couponMsg: ok ? 'تم تطبيق خصم ' + pct + '%' : 'الكود غير صالح' });
       },
       couponMsg: s.couponMsg,
       subtotal, discount, shipping,
