@@ -69,7 +69,16 @@ input{font-family:inherit}
 @media (max-width: 760px) { .desar-spot { grid-template-columns: 1fr !important; } .desar-spot > img { max-height: 380px !important; } }
 .hero-art { position: absolute; top: 0; left: 0; width: 52%; height: 100%; object-fit: cover; display: block; }
 .hero-art-fade { position: absolute; inset: 0; }
-@media (max-width: 760px) { .hero-art { width: 100%; opacity: .45; } }
+/* الجوال: الصورة كاملة الألوان في الأعلى والنص تحتها، دون طبقة لون فوق الصورة */
+@media (max-width: 760px) {
+#top { height: auto !important; padding-top: min(100vw, 460px); }
+#top .hv { inset: auto; top: 0; left: 0; width: 100%; height: min(100vw, 460px); aspect-ratio: auto; }
+#top .hero-art { width: 100%; height: min(100vw, 460px); opacity: 1; }
+#top .hero-art-fade, #top .hero-ov { display: none; }
+#top .hero-body { height: auto !important; padding: 24px 20px 60px !important; }
+#top .hero-h1 { font-size: 36px !important; }
+#top .hero-nav { top: calc(min(100vw, 460px) / 2) !important; width: 42px !important; height: 42px !important; background: rgba(247,243,234,.85) !important; }
+}
 </style>
 </helmet>
 <div dir="rtl" style="min-height: 100vh; background: #F7F3EA; position: relative">
@@ -151,7 +160,7 @@ input{font-family:inherit}
 
 <section id="top" aria-label="العروض الرئيسية" style="position: relative; height: 520px; background: #1B1A18; overflow: hidden">
 <video class="hv" src="{{heroVideo}}" poster="./assets/2e915c17fb298a0d0bfd7fdbd6612288.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="فيديو عرض الشماغ"></video>
-<div style="position: absolute; inset: 0; background: linear-gradient(270deg, rgba(20,20,20,.94) 0%, rgba(20,20,20,.75) 45%, rgba(20,20,20,0) 72%)"></div>
+<div class="hero-ov" style="position: absolute; inset: 0; background: linear-gradient(270deg, rgba(20,20,20,.94) 0%, rgba(20,20,20,.75) 45%, rgba(20,20,20,0) 72%)"></div>
 <sc-if value="{{slide2}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #2E241A, #141414); background-image: repeating-linear-gradient(135deg, rgba(201,164,92,.08) 0 2px, transparent 2px 26px)"></div>
 </sc-if>
@@ -163,18 +172,18 @@ input{font-family:inherit}
 <img class="hero-art" src="{{slideArt}}" alt="{{slideArtAlt}}" style="object-position: {{slideArtPos}}">
 <div class="hero-art-fade" style="background: {{slideArtFade}}"></div>
 </sc-if>
-<div style="position: relative; height: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center">
+<div class="hero-body" style="position: relative; height: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center">
 <div style="max-width: 560px; display: flex; flex-direction: column; gap: 20px">
 <span style="color: {{slideKickerColor}}; font-size: 14px; letter-spacing: 2px; font-weight: 700">{{slideKicker}}</span>
-<h1 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 60px; line-height: 1.15; color: {{slideTitleColor}}; font-weight: 700">{{slideTitle}}</h1>
+<h1 class="hero-h1" style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 60px; line-height: 1.15; color: {{slideTitleColor}}; font-weight: 700">{{slideTitle}}</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.8; color: {{slideTextColor}}">{{slideText}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <button onClick="{{slideAction}}" style="background: #C9A45C; color: #141414; border: 0; padding: 15px 32px; border-radius: 999px; font-weight: 700; font-size: 16px">تسوق الآن</button>
 </div>
 </div>
 </div>
-<button onClick="{{prevSlide}}" aria-label="الشريحة السابقة" style="position: absolute; top: 50%; right: 16px; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 24px; border: 0; background: rgba(247,243,234,.9); color: #141414; font-size: 22px">›</button>
-<button onClick="{{nextSlide}}" aria-label="الشريحة التالية" style="position: absolute; top: 50%; left: 16px; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 24px; border: 0; background: rgba(247,243,234,.9); color: #141414; font-size: 22px">‹</button>
+<button class="hero-nav" onClick="{{prevSlide}}" aria-label="الشريحة السابقة" style="position: absolute; top: 50%; right: 16px; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 24px; border: 0; background: rgba(247,243,234,.9); color: #141414; font-size: 22px">›</button>
+<button class="hero-nav" onClick="{{nextSlide}}" aria-label="الشريحة التالية" style="position: absolute; top: 50%; left: 16px; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 24px; border: 0; background: rgba(247,243,234,.9); color: #141414; font-size: 22px">‹</button>
 <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px">
 <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
 <button onClick="{{d.pick}}" aria-label="{{d.label}}" style="width: {{d.w}}; height: 10px; border-radius: 5px; border: 0; background: {{d.bg}}; padding: 0"></button>
