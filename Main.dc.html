@@ -175,6 +175,7 @@ input{font-family:inherit}
 </sc-if>
 
 <section id="top" class="{{heroClass}}" aria-label="العروض الرئيسية" style="position: relative; height: 520px; background: #1B1A18; overflow: hidden">
+<video class="hv" src="{{heroVideo}}" poster="./assets/2e915c17fb298a0d0bfd7fdbd6612288.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="فيديو عرض الشماغ"></video>
 <div class="hero-ov" style="position: absolute; inset: 0; background: linear-gradient(270deg, rgba(20,20,20,.94) 0%, rgba(20,20,20,.75) 45%, rgba(20,20,20,0) 72%)"></div>
 <sc-if value="{{slide2}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #2E241A, #141414); background-image: repeating-linear-gradient(135deg, rgba(201,164,92,.08) 0 2px, transparent 2px 26px)"></div>
@@ -711,9 +712,10 @@ class Component extends DCLogic {
       return { title, items, prev: move(-1), next: move(1) };
     }).filter((r) => r.items.length > 0);
     const slidesAll = [
-      { kicker: '', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'white', dark: false,
-        art: './assets/desar-white-banner.jpg', artAlt: 'إعلان شماغ دسار الأبيض من الرجل الراقي', artPos: 'center', artFit: 'contain', artBg: '#E6DCD3', artFade: 'none', wide: true },
+      { kicker: '', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'red', dark: true },
       { kicker: 'تشكيلة الشتاء', title: 'دفء بأناقة', text: 'الشال والجاكيت والفروة، بخامات فاخرة لأيام الشتاء.', act: 'winter', dark: true },
+      { kicker: 'الشماغ الأحمر والأبيض', title: 'كسرة تدوم', text: 'نقشات كلاسيكية وأقمشة تحافظ على شكلها طوال اليوم.', act: 'white', dark: false,
+        art: './assets/desar-white-banner.jpg', artAlt: 'إعلان شماغ دسار الأبيض من الرجل الراقي', artPos: 'center', artFit: 'contain', artBg: '#E6DCD3', artFade: 'none', wide: true },
       { kicker: 'دسار 1999', title: 'الشماغ الذي يليق بمقامك', text: 'تشكيلة دسار من الأشمغة الحمراء والبيضاء — قريباً في المتجر.', brand: 'desar', dark: true,
         art: './assets/desar-red.jpg', artAlt: 'إعلان شماغ دسار الأبيض', artPos: 'center top', artBg: 'linear-gradient(135deg, #8E1238, #3B0818)', artFade: 'linear-gradient(270deg, rgba(59,8,24,1) 48%, rgba(59,8,24,0) 70%)' }
     ];
