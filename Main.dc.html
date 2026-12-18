@@ -131,12 +131,12 @@ input{font-family:inherit}
 </nav>
 <div style="order: 3; flex: 1 1 100%; position: relative; min-width: 0">
 <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">ابحث عن منتج</label>
-<div style="display: flex; align-items: center; background: #F7F3EA; border-radius: 999px; padding: 0 14px; height: 38px; gap: 8px">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B655A" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
-<input id="q" type="search" enterkeyhint="search" value="{{query}}" onChange="{{onQuery}}" placeholder="ابحث عن شماغ، غترة، فروة، حذاء…" style="flex: 1; min-width: 0; border: 0; background: transparent; font-size: 14px; outline: none; color: #141414">
+<div style="display: flex; align-items: center; background: #F7F3EA; border-radius: 999px; padding: 0 12px; height: 32px; gap: 7px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B655A" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input id="q" type="search" enterkeyhint="search" value="{{query}}" onChange="{{onQuery}}" placeholder="ابحث عن شماغ، غترة، فروة، حذاء…" style="flex: 1; min-width: 0; border: 0; background: transparent; font-size: 13px; outline: none; color: #141414">
 </div>
 <sc-if value="{{showSuggest}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; top: 46px; inset-inline: 0; background: #FFFFFF; color: #141414; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.18); padding: 8px; z-index: 30">
+<div style="position: absolute; top: 40px; inset-inline: 0; background: #FFFFFF; color: #141414; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.18); padding: 8px; z-index: 30">
 <sc-for list="{{suggestions}}" as="s" hint-placeholder-count="3">
 <div style="display: flex; align-items: center; gap: 12px; padding: 8px 10px">
 <div style="width: 44px; height: 44px; border-radius: 8px; background: {{s.bg}}; flex: none"></div>
