@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /admin.html
+Disallow: /Checkout.dc.html
+Disallow: /Account.dc.html
+Disallow: /supabase/
+Disallow: /migration/
+Disallow: /scripts/
+Disallow: /tests/
+
+Sitemap: https://alrajul-alraqi.netlify.app/sitemap.xml

@@ -10,5 +10,7 @@
  */
 window.RAQI_CONFIG = {
   supabaseUrl: 'https://kxqtgcnbzwqepicjjjoh.supabase.co',
-  supabaseAnonKey: 'sb_publishable_vRrayvuwFxmDkx6WclLveg_xUCcfjwf'   // المفتاح العام فقط: Publishable key (sb_publishable_...) أو anon القديم
+  supabaseAnonKey: 'sb_publishable_vRrayvuwFxmDkx6WclLveg_xUCcfjwf',   // المفتاح العام فقط: Publishable key (sb_publishable_...) أو anon القديم
+  // نطاق الموقع الرسمي: يُستخدم في الروابط الأساسية (canonical) وبيانات جوجل المنظّمة. غيّره هنا وفي scripts/build-sitemap.mjs إن تغيّر النطاق.
+  siteUrl: 'https://alrajul-alraqi.netlify.app'
 };

@@ -2,7 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>الرجل الراقي — الرئيسية</title>
+<title>الرجل الراقي — شماغ وأحذية وأناقة رجالية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="متجر الرجل الراقي للأناقة الرجالية: شماغ وغتر، أحذية شرقية ورسمية وكاجوال، وإكسسوارات من علامات مختارة. اطلب بسهولة ويصلك أينما كنت في المملكة.">
+<link rel="canonical" href="https://alrajul-alraqi.netlify.app/">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="./assets/832ddca91a3364898443b2caa6bb0e55.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="الرجل الراقي">
+<meta property="og:title" content="الرجل الراقي — أناقة تليق بك">
+<meta property="og:description" content="متجر الرجل الراقي للأناقة الرجالية: شماغ وغتر، أحذية شرقية ورسمية وكاجوال، وإكسسوارات من علامات مختارة. اطلب بسهولة ويصلك أينما كنت في المملكة.">
+<meta property="og:url" content="https://alrajul-alraqi.netlify.app/">
+<meta property="og:image" content="https://alrajul-alraqi.netlify.app/assets/832ddca91a3364898443b2caa6bb0e55.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "OnlineStore", "@id": "https://alrajul-alraqi.netlify.app/#store", "name": "الرجل الراقي", "alternateName": "Alrajulalraqi", "url": "https://alrajul-alraqi.netlify.app/", "logo": "https://alrajul-alraqi.netlify.app/assets/832ddca91a3364898443b2caa6bb0e55.png", "image": "https://alrajul-alraqi.netlify.app/assets/832ddca91a3364898443b2caa6bb0e55.png", "description": "متجر إلكتروني للأناقة الرجالية: أشمغة وغتر وأحذية شرقية ورسمية وإكسسوارات من علامات تجارية مختارة.", "telephone": "+966504563984", "email": "Alrajulalraqi@gmail.com", "currenciesAccepted": "SAR", "areaServed": {"@type": "Country", "name": "SA"}}, {"@type": "WebSite", "@id": "https://alrajul-alraqi.netlify.app/#website", "url": "https://alrajul-alraqi.netlify.app/", "name": "الرجل الراقي", "inLanguage": "ar", "publisher": {"@id": "https://alrajul-alraqi.netlify.app/#store"}}]}</script>
 <meta name="claude:search" content="متجر إلكتروني عربي للأزياء الرجالية: أشمغة وغتر وأحذية شرقية ورسمية وعطور. يتصفح الزائر المنتجات حسب التصنيف أو العلامة التجارية، ويختار المقاس، ويضيف إلى السلة ويرسل طلبه عبر واتساب.">
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -173,7 +187,7 @@ input{font-family:inherit}
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 12px">
 <sc-for list="{{catTiles}}" as="c" hint-placeholder-count="12">
 <button onClick="{{c.pick}}" style="background: transparent; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 10px">
-<span style="width: 104px; height: 104px; border-radius: 52px; background: {{c.bg}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px #E2D9C5; display: block; overflow: hidden"><sc-if value="{{c.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if></span>
+<span style="width: 104px; height: 104px; border-radius: 52px; background: {{c.bg}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 1px #E2D9C5; display: block; overflow: hidden"><sc-if value="{{c.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt="" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if></span>
 <span style="font-weight: 700; font-size: 14px; color: #141414">{{c.name}}</span>
 </button>
 </sc-for>
