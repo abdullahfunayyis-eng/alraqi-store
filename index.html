@@ -188,7 +188,7 @@ input{font-family:inherit}
 </sc-if>
 <div class="hero-body" style="position: relative; height: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center">
 <div style="max-width: 560px; display: flex; flex-direction: column; gap: 20px">
-<span style="color: {{slideKickerColor}}; font-size: 14px; letter-spacing: 2px; font-weight: 700">{{slideKicker}}</span>
+<sc-if value="{{hasKicker}}" hint-placeholder-val="{{ true }}"><span style="color: {{slideKickerColor}}; font-size: 14px; letter-spacing: 2px; font-weight: 700">{{slideKicker}}</span></sc-if>
 <h1 class="hero-h1" style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 60px; line-height: 1.15; color: {{slideTitleColor}}; font-weight: 700">{{slideTitle}}</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.8; color: {{slideTextColor}}">{{slideText}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
@@ -710,7 +710,7 @@ class Component extends DCLogic {
       return { title, items, prev: move(-1), next: move(1) };
     }).filter((r) => r.items.length > 0);
     const slidesAll = [
-      { kicker: 'مجموعة 2027', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'red', dark: true },
+      { kicker: '', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'red', dark: true },
       { kicker: 'تشكيلة الشتاء', title: 'دفء بأناقة', text: 'الشال والجاكيت والفروة، بخامات فاخرة لأيام الشتاء.', act: 'winter', dark: true },
       { kicker: 'الشماغ الأحمر والأبيض', title: 'كسرة تدوم', text: 'نقشات كلاسيكية وأقمشة تحافظ على شكلها طوال اليوم.', act: 'red', dark: false,
         art: './assets/shemagh-red-model.jpg', artAlt: 'رجل يرتدي شماغاً أحمر وثوباً أبيض', artPos: 'center 20%', artBg: '#F4EFE6', artFade: 'linear-gradient(270deg, rgba(244,239,230,1) 48%, rgba(244,239,230,0) 70%)' },
@@ -785,7 +785,7 @@ class Component extends DCLogic {
       rails,
       slide2: sl.n === 1, slide3: sl.n === 2,
       hasSlideArt: !!sl.art, slideArt: sl.art || '', slideArtAlt: sl.artAlt || '', slideArtPos: sl.artPos || 'center', slideArtBg: sl.artBg || 'transparent', slideArtFade: sl.artFade || 'none',
-      slideKicker: sl.kicker, slideTitle: sl.title, slideText: sl.text,
+      slideKicker: sl.kicker, hasKicker: !!sl.kicker, slideTitle: sl.title, slideText: sl.text,
       slideKickerColor: sl.dark ? '#C9A45C' : '#7A5C24',
       slideTitleColor: sl.dark ? '#F7F3EA' : '#141414',
       slideTextColor: sl.dark ? '#D8D1C2' : '#3A3630',
