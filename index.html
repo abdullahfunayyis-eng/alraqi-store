@@ -79,6 +79,16 @@ input{font-family:inherit}
 #top .hero-h1 { font-size: 36px !important; }
 #top .hero-nav { top: calc(min(100vw, 460px) / 2) !important; width: 42px !important; height: 42px !important; background: rgba(247,243,234,.85) !important; }
 }
+/* شريط العبارة المتحرك تحت شريط التصنيفات */
+@keyframes raqiSlogan{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}
+.sl{overflow:hidden;direction:ltr;background:linear-gradient(90deg,#B8924A,#D9B873 50%,#B8924A);border-bottom:1px solid #8E6F33}
+.sl-track{display:flex;width:max-content;animation:raqiSlogan 38s linear infinite;will-change:transform}
+.sl:hover .sl-track{animation-play-state:paused}
+.sl-half{display:flex;flex:none}
+.sl-item{display:flex;align-items:center;gap:26px;padding:0 26px 0 0;direction:rtl;white-space:nowrap;color:#141414;font-family:'Almarai',system-ui,sans-serif;font-size:15px;font-weight:700;line-height:38px}
+.sl-sep{font-size:9px;color:#141414;opacity:.7}
+@media(max-width:640px){.sl-item{font-size:13px;line-height:34px;gap:20px;padding-right:20px}.sl-track{animation-duration:30s}}
+@media(prefers-reduced-motion:reduce){.sl-track{animation:none;width:auto;justify-content:center}.sl-half[aria-hidden="true"],.sl-half .sl-item+.sl-item{display:none}.sl-item{white-space:normal;text-align:center;line-height:1.6;padding:8px 16px}.sl-sep{display:none}}
 </style>
 </helmet>
 <div dir="rtl" style="min-height: 100vh; background: #F7F3EA; position: relative">
@@ -90,6 +100,9 @@ input{font-family:inherit}
 </sc-for>
 </div>
 </nav>
+<div class="sl" role="note" aria-label="الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.">
+<div class="sl-track"><div class="sl-half"><span class="sl-item" aria-hidden="true">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span><span class="sl-item" aria-hidden="true">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span><span class="sl-item" aria-hidden="true">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span><span class="sl-item" aria-hidden="true">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span></div><div class="sl-half" aria-hidden="true"><span class="sl-item">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span><span class="sl-item">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span><span class="sl-item">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span><span class="sl-item">الرجل الراقي.. ليس مجرد اسم، بل هوية تعكس ذوقًا، وحضورًا يصنع الفرق.<span class="sl-sep" aria-hidden="true">◆</span></span></div></div>
+</div>
 
 <header style="background: #1B1A18; color: #F7F3EA; padding: 14px 16px">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
