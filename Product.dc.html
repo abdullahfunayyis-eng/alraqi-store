@@ -55,7 +55,7 @@ button{font-family:inherit;cursor:pointer}
 
 <section style="max-width: 1320px; margin: 0 auto; padding: 24px 20px 48px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<button onClick="{{toggleZoom}}" aria-label="{{zoomLabel}}" style="border: 0; padding: 0; border-radius: 22px; overflow: hidden; height: 560px; max-height: 80vw; background: {{bg}}; position: relative; cursor: zoom-in">
+<button onClick="{{toggleZoom}}" style="border: 0; padding: 0; border-radius: 22px; overflow: hidden; height: 560px; max-height: 80vw; background: {{bg}}; position: relative; cursor: zoom-in">
 <sc-if value="{{hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{mainImg}}" alt="{{mainAlt}}" style="width: 100%; height: 100%; object-fit: {{fit}}; background: #FFFFFF; display: block; transform: scale({{zoomScale}}); transition: transform .3s"></sc-if>
 <sc-if value="{{multi}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: 14px; right: 14px; background: rgba(20,20,20,.78); color: #F7F3EA; border-radius: 999px; padding: 6px 12px; font-size: 13px">{{counter}}</span></sc-if>
 <span style="position: absolute; bottom: 14px; left: 14px; background: rgba(255,255,255,.92); color: #141414; border-radius: 999px; padding: 8px 14px; font-size: 13px">{{zoomLabel}}</span>
