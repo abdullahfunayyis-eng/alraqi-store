@@ -64,6 +64,9 @@
 
   // رقم واتساب الأعمال للمتجر. يمكن تغييره من لوحة الإدارة ← إعدادات واتساب.
   // بقية بيانات المتجر (البريد، العنوان، السجل التجاري...) تُعبأ من لوحة الإدارة، ولا يظهر في الواجهة إلا ما عُبّئ منها.
+  var DEFAULT_SHIPPING = [{ key: 'std', label: 'شحن عادي (3–5 أيام عمل)', fee: 25 }, { key: 'fast', label: 'شحن سريع (1–2 يوم عمل)', fee: 45 }, { key: 'pickup', label: 'استلام من المتجر / يُتفق عليه', fee: 0 }];
+  var DEFAULT_PAYMENTS = [{ key: 'transfer', label: 'تحويل بنكي' }, { key: 'cod', label: 'الدفع عند الاستلام' }, { key: 'link', label: 'رابط دفع إلكتروني' }, { key: 'agree', label: 'يُتفق عليها' }];
+  var couponCache = {};
   var DEFAULT_SETTINGS = { whatsapp: '966504563984', email: '', address: '', cr: '', vat: '', maroof: '', freeShipOver: '', returnDays: '' };
 
   function read(key, fallback) {
@@ -204,7 +207,74 @@
     lineKey: function (id, size, color) { return [id, size || '', color || ''].join('|'); },
     getCoupon: function () { return read(K.coupon, ''); },
     setCoupon: function (code) { return write(K.coupon, code || ''); },
-    couponPct: function (code) { return String(code || '').trim().toUpperCase() === 'RAQI10' ? 10 : 0; },
+    /** نسبة خصم الكوبون. مع Supabase: من الخادم (check_coupon) مع ذاكرة مؤقتة. بدونه: RAQI10 فقط كما كان. */
+    couponPct: function (code) {
+      var c = String(code || '').trim().toUpperCase();
+      if (!c) return 0;
+      var sb = supabaseConfig();
+      if (!sb) return c === 'RAQI10' ? 10 : 0;
+      if (Object.prototype.hasOwnProperty.call(couponCache, c)) return couponCache[c];
+      var pct = 0;
+      try { pct = Number(syncJson('POST', sb.url + '/rest/v1/rpc/check_coupon', sbHeaders(sb), JSON.stringify({ code: c }))) || 0; } catch (e) { pct = 0; }
+      couponCache[c] = pct;
+      return pct;
+    },
+
+    /** طرق الشحن والدفع المفعّلة من قاعدة البيانات، وإلا القيم الافتراضية. */
+    shippingMethods: function () {
+      var l = catalog && Array.isArray(catalog.shipping) && catalog.shipping.length ? catalog.shipping : DEFAULT_SHIPPING;
+      return l.map(function (m) { return { key: m.key, label: m.label, fee: Number(m.fee) || 0 }; });
+    },
+    paymentMethods: function () {
+      var l = catalog && Array.isArray(catalog.payments) && catalog.payments.length ? catalog.payments : DEFAULT_PAYMENTS;
+      return l.map(function (m) { return { key: m.key, label: m.label }; });
+    },
+    /** حد الشحن المجاني (0 = غير مفعّل). القاعدة نفسها في create_order: إذا (المجموع − الخصم) ≥ الحد فالشحن مجاني. */
+    freeShipOver: function () { return Number(String(this.getSettings().freeShipOver || '').replace(/\D/g, '')) || 0; },
+    /** السعر الحالي للمنتج من الكتالوج المنشور (null إن لم يعد متاحاً أو بلا سعر). */
+    currentPrice: function (id) {
+      if (!catalog) return undefined;
+      var p = catalog.products.filter(function (x) { return Number(x.id) === Number(id) && isPublic(x); })[0];
+      return p && p.price != null && Number(p.price) > 0 ? Number(p.price) : null;
+    },
+    /** هل يُسجَّل الطلب على الخادم (Supabase مضبوط)؟ */
+    serverOrders: function () { return !!supabaseConfig(); },
+    /**
+     * يسجّل الطلب على الخادم ويعيد رقمه الفريد والمبالغ المحسوبة هناك.
+     * payload: { name, phone, city, street, nat, note, ship, pay, coupon, items: [{ id, size, qty }] }
+     */
+    createOrder: function (payload) {
+      var sb = supabaseConfig();
+      if (!sb) return Promise.reject(new Error('no_server'));
+      return fetch(sb.url + '/rest/v1/rpc/create_order', { method: 'POST', headers: sbHeaders(sb), body: JSON.stringify({ payload: payload }) })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (r.ok && j && j.number) return j;
+            var e = new Error((j && j.message) || ('http_' + r.status)); e.code = (j && j.message) || ''; throw e;
+          });
+        });
+    },
+    /** رسالة عربية لرمز خطأ الخادم. */
+    orderError: function (e) {
+      var m = String((e && (e.code || e.message)) || '');
+      var k = m.split(':')[0];
+      var map = {
+        invalid_name: 'اكتب الاسم الكامل (حرفان على الأقل).',
+        invalid_phone: 'رقم الجوال غير صحيح. اكتبه بصيغة 05XXXXXXXX.',
+        invalid_city: 'اختر المدينة.',
+        field_too_long: 'أحد الحقول أطول من المسموح. اختصر العنوان أو الملاحظات.',
+        too_many_orders: 'أُرسلت عدة طلبات من هذا الرقم خلال دقائق. انتظر قليلاً ثم أعد المحاولة، أو تواصل معنا عبر واتساب.',
+        invalid_shipping: 'طريقة الشحن المختارة غير متاحة الآن. اختر طريقة أخرى.',
+        invalid_payment: 'طريقة الدفع المختارة غير متاحة الآن. اختر طريقة أخرى.',
+        invalid_items: 'السلة فارغة أو فيها عدد كبير من المنتجات.',
+        product_unavailable: 'أحد المنتجات في سلتك لم يعد متاحاً. احذفه من السلة ثم أعد المحاولة.',
+        product_not_priced: 'أحد المنتجات في سلتك لم يُحدَّد سعره بعد. احذفه من السلة أو استفسر عنه عبر واتساب.',
+        invalid_qty: 'الكمية غير مقبولة (من 1 إلى 20 لكل منتج).',
+        invalid_size: 'اختر مقاساً صحيحاً لكل منتج في السلة.',
+        invalid_coupon: 'الكوبون غير صالح. أزله من السلة ثم أعد المحاولة.'
+      };
+      return map[k] || 'تعذّر تسجيل الطلب الآن بسبب مشكلة في الاتصال. حاول مرة أخرى، أو تواصل معنا عبر واتساب.';
+    },
 
     /** أسعار يحددها المدير لمنتجات «قريباً»: { معرّف: { price, old } }. المنتج بلا سعر محفوظ يبقى «قريباً». */
     getPrices: function () { var m = read(K.prices, {}); return m && typeof m === 'object' ? m : {}; },
@@ -233,7 +303,7 @@
     orderMessage: function (o) {
       var L = [];
       L.push('السلام عليكم، أرغب بتأكيد طلب من متجر الرجل الراقي');
-      L.push('رقم الطلب المرجعي: ' + o.ref);
+      L.push((o.server ? 'رقم الطلب: ' : 'رقم الطلب المرجعي: ') + o.ref);
       L.push('');
       L.push('المنتجات:');
       o.items.forEach(function (i, n) {
@@ -245,7 +315,7 @@
       L.push('المجموع الفرعي: ' + o.subtotal + ' ر.س');
       if (o.discount) L.push('الخصم (' + o.coupon + '): −' + o.discount + ' ر.س');
       L.push('الشحن (' + o.shipLabel + '): ' + o.shipFee + ' ر.س');
-      L.push('الإجمالي التقديري: ' + o.total + ' ر.س');
+      L.push((o.server ? 'الإجمالي: ' : 'الإجمالي التقديري: ') + o.total + ' ر.س');
       L.push('');
       L.push('بيانات العميل:');
       L.push('الاسم: ' + o.name);

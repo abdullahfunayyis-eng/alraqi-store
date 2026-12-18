@@ -710,8 +710,11 @@ class Component extends DCLogic {
       return { name: p.name || line.name, price: p.price || line.price, bg: p.bg || '#1B1A18', qty, opts, hasOpts: !!opts, inc: () => this.setQty(key, qty + 1), dec: () => this.setQty(key, qty - 1), remove: () => this.setQty(key, 0) };
     });
     const subtotal = cartItems.reduce((a, c) => a + c.price * c.qty, 0);
-    const discount = s.couponOk ? Math.round(subtotal * 0.1) : 0;
-    const shipping = subtotal > 0 ? 25 : 0;
+    const discount = s.couponOk ? Math.round(subtotal * R.couponPct(s.coupon) / 100) : 0;
+    // نفس قاعدة الخادم: رسوم أول طريقة شحن مفعّلة، ومجاني إذا (المجموع − الخصم) ≥ الحد المضبوط.
+    const shipBase = (R.shippingMethods()[0] || { fee: 0 }).fee;
+    const freeOver = R.freeShipOver();
+    const shipping = subtotal > 0 && !(freeOver > 0 && subtotal - discount >= freeOver) ? shipBase : 0;
     const catList = s.brand ? brandProducts(s.brand) : s.cat ? P.filter((p) => inCat(p, s.cat)) : [];
     return {
       heroVideo: this.props.heroVideo || './assets/1ced766736025d9aa5af58409c62b9df.mp4',

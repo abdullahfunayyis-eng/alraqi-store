@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الرجل الراقي — إتمام الطلب</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -85,12 +86,21 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <div style="display: flex; justify-content: space-between"><span>الخصم ({{couponCode}})</span><span>− {{discount}} ر.س</span></div>
 </sc-if>
 <div style="display: flex; justify-content: space-between"><span>الشحن</span><span>{{shipFee}} ر.س</span></div>
+<sc-if value="{{freeShip}}" hint-placeholder-val="{{ false }}">
+<div style="color: #9FD3B4; font-size: 13px">شحن مجاني لطلبك</div>
+</sc-if>
+<sc-if value="{{showFreeLeft}}" hint-placeholder-val="{{ false }}">
+<div style="color: #BDB6A6; font-size: 13px">أضف {{freeLeft}} ر.س للحصول على شحن مجاني</div>
+</sc-if>
 <div style="display: flex; justify-content: space-between; color: #BDB6A6; font-size: 13px"><span>شامل ضريبة القيمة المضافة 15%</span><span>{{vat}} ر.س</span></div>
 <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; border-top: 1px dashed #4A463F; padding-top: 12px"><span>الإجمالي</span><span>{{total}} ر.س</span></div>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
 <div role="alert" style="background: #3A1E1E; color: #F2C6C6; border-radius: 10px; padding: 10px 12px; font-size: 13px">{{err}}</div>
 </sc-if>
-<button onClick="{{place}}" style="margin-top: 8px; min-height: 54px; border: 0; border-radius: 999px; background: #1F7A4A; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"></path></svg>إتمام الطلب عبر واتساب</button>
+<sc-if value="{{showContact}}" hint-placeholder-val="{{ false }}">
+<a href="{{contactHref}}" target="_blank" rel="noopener" style="display: block; text-align: center; color: #C9A45C; font-size: 13px; text-decoration: underline">تواصل مع المتجر عبر واتساب</a>
+</sc-if>
+<button onClick="{{place}}" style="margin-top: 8px; min-height: 54px; border: 0; border-radius: 999px; background: #1F7A4A; color: #FFFFFF; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"></path></svg>{{placeLabel}}</button>
 <div style="font-size: 12px; color: #BDB6A6; line-height: 1.7; text-align: center">لن يتم خصم أي مبلغ. الدفع بعد تأكيد الطلب من المتجر.</div>
 </aside>
 </div>
@@ -102,8 +112,14 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <div style="width: 80px; height: 80px; border-radius: 40px; background: #141414; display: flex; align-items: center; justify-content: center">
 <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
 </div>
+<sc-if value="{{serverDone}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 34px">تم تسجيل طلبك</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3630">رقم طلبك <b dir="ltr">{{orderNo}}</b>. الطلب الآن <b>بانتظار تأكيد المتجر</b>. أرسل رسالة واتساب الجاهزة ليتواصل معك فريقنا لتأكيد الطلب والاتفاق على الدفع والتوصيل.</p>
+</sc-if>
+<sc-if value="{{localDone}}" hint-placeholder-val="{{ false }}">
 <h1 style="margin: 0; font-family: 'Almarai', sans-serif; font-size: 34px">تم تجهيز طلبك للإرسال عبر واتساب</h1>
 <p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3630">الرقم المرجعي <b dir="ltr">{{orderNo}}</b>. أرسل الرسالة في محادثة واتساب ليؤكد فريقنا الطلب ويتفق معك على الدفع والتوصيل.</p>
+</sc-if>
 <p style="margin: 0; font-size: 14px; color: #7A5C24; background: #FBF6EA; border: 1px solid #E2D9C5; border-radius: 12px; padding: 10px 16px">حالة الدفع: لم يتم الدفع بعد</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
 <a href="{{waHref}}" target="_blank" rel="noopener" style="background: #1F7A4A; color: #FFFFFF; border-radius: 999px; padding: 14px 26px; font-weight: 700">فتح محادثة واتساب</a>
@@ -119,7 +135,9 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 class Component extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { name: '', phone: '', city: 'الرياض', street: '', nat: '', note: '', ship: 'std', pay: 'transfer', done: false, err: '', orderNo: '', waHref: '', rev: 0 };
+    const R = window.RaqiStore;
+    const ships = R.shippingMethods(), pays = R.paymentMethods();
+    this.state = { name: '', phone: '', city: 'الرياض', street: '', nat: '', note: '', ship: (ships[0] || {}).key || 'std', pay: (pays[0] || {}).key || 'transfer', done: false, busy: false, err: '', orderNo: '', waHref: '', server: false, rev: 0 };
   }
   componentDidMount() { this._unsub = window.RaqiStore.subscribe(() => this.setState({ rev: this.state.rev + 1 })); }
   componentWillUnmount() { if (this._unsub) this._unsub(); }
@@ -127,48 +145,79 @@ class Component extends DCLogic {
     const s = this.state;
     const R = window.RaqiStore;
     const cart = R.getCart();
-    const items = Object.keys(cart).map((k) => cart[k]).filter((l) => l && l.qty > 0);
-    const shipDefs = [['std', 'شحن عادي (3–5 أيام عمل)', 25], ['fast', 'شحن سريع (1–2 يوم عمل)', 45], ['pickup', 'استلام من المتجر / يُتفق عليه', 0]];
-    const payDefs = [['transfer', 'تحويل بنكي'], ['cod', 'الدفع عند الاستلام'], ['link', 'رابط دفع إلكتروني'], ['agree', 'يُتفق عليها']];
+    // السعر يُحدَّث من الكتالوج المنشور (الخادم يحسب الإجمالي النهائي من قاعدة البيانات على أي حال).
+    const items = Object.keys(cart).map((k) => cart[k]).filter((l) => l && l.qty > 0).map((l) => {
+      const cur = R.currentPrice(l.id);
+      return cur === undefined ? { ...l, ok: true } : { ...l, price: cur == null ? l.price : cur, ok: cur != null };
+    });
+    const unavailable = items.filter((i) => !i.ok);
+    const ok = items.filter((i) => i.ok);
+    const shipDefs = R.shippingMethods();
+    const payDefs = R.paymentMethods();
     const opt = (on) => 'display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 12px; font-size: 15px; text-align: right; color: #141414; border: ' + (on ? '2px solid #C9A45C' : '1px solid #CFC5AE') + '; background: ' + (on ? '#FBF6EA' : '#FFFFFF');
-    const subtotal = items.reduce((a, i) => a + i.price * i.qty, 0);
+    const subtotal = ok.reduce((a, i) => a + i.price * i.qty, 0);
     const couponCode = R.getCoupon();
     const discount = Math.round(subtotal * R.couponPct(couponCode) / 100);
-    const shipDef = shipDefs.find((d) => d[0] === s.ship) || shipDefs[0];
-    const shipFee = items.length ? shipDef[2] : 0;
+    const shipDef = shipDefs.find((d) => d.key === s.ship) || shipDefs[0] || { key: '', label: '', fee: 0 };
+    const freeOver = R.freeShipOver();
+    const freeShip = freeOver > 0 && subtotal - discount >= freeOver;
+    const shipFee = ok.length && !freeShip ? shipDef.fee : 0;
     const total = subtotal - discount + shipFee;
     const set = (k) => (e) => this.setState({ [k]: e.target.value });
-    const optsOf = (i) => [i.size ? 'المقاس: ' + i.size : '', i.color ? 'اللون: ' + i.color : ''].filter(Boolean).join(' · ');
+    const optsOf = (i) => [i.size ? 'المقاس: ' + i.size : '', i.color ? 'اللون: ' + i.color : '', i.ok ? '' : 'غير متاح حالياً — احذفه من السلة'].filter(Boolean).join(' · ');
+    const contact = R.waUrl('السلام عليكم، لدي استفسار عن طلب من متجر الرجل الراقي.');
     return {
       notDone: !s.done, done: s.done,
       empty: items.length === 0,
       name: s.name, phone: s.phone, city: s.city, street: s.street, nat: s.nat, note: s.note,
       onName: set('name'), onPhone: set('phone'), onCity: set('city'), onStreet: set('street'), onNat: set('nat'), onNote: set('note'),
-      ships: shipDefs.map(([k, l, f]) => ({ label: l, fee: f, style: opt(k === s.ship), pick: () => this.setState({ ship: k }) })),
-      pays: payDefs.map(([k, l]) => ({ label: l, style: opt(k === s.pay) + '; justify-content: center; font-weight: 700', pick: () => this.setState({ pay: k }) })),
+      ships: shipDefs.map((d) => ({ label: d.label, fee: d.fee, style: opt(d.key === s.ship), pick: () => this.setState({ ship: d.key }) })),
+      pays: payDefs.map((d) => ({ label: d.label, style: opt(d.key === s.pay) + '; justify-content: center; font-weight: 700', pick: () => this.setState({ pay: d.key }) })),
       items: items.map((i) => { const o = optsOf(i); return { name: i.name, qty: i.qty, sum: i.price * i.qty, opts: o, hasOpts: !!o }; }),
       subtotal, shipFee, total, discount, couponCode,
+      showFreeLeft: freeOver > 0 && !freeShip && ok.length > 0, freeShip,
+      freeLeft: Math.max(0, freeOver - (subtotal - discount)),
       vat: Math.round(total * 15 / 115),
       err: s.err,
+      showContact: !!s.err && s.server,
+      contactHref: contact,
+      placeLabel: s.busy ? 'جارٍ تسجيل الطلب…' : 'إتمام الطلب عبر واتساب',
       orderNo: s.orderNo,
       waHref: s.waHref,
+      serverDone: s.done && s.server,
+      localDone: s.done && !s.server,
       place: () => {
+        if (s.busy) return;
         if (!items.length) { this.setState({ err: 'السلة فارغة. أضف منتجات أولاً.' }); return; }
-        const phone = s.phone.trim().replace(/\s+/g, '');
-        if (!s.name.trim() || !/^05\d{8}$/.test(phone) || !s.city) {
+        if (unavailable.length) { this.setState({ err: 'في سلتك منتجات لم تعد متاحة أو لم يُحدَّد سعرها. احذفها ثم أعد المحاولة.' }); return; }
+        const phone = s.phone.trim().replace(/[\s-]+/g, '');
+        if (s.name.trim().length < 2 || !/^(05\d{8}|5\d{8}|\+?9665\d{8})$/.test(phone) || !s.city) {
           this.setState({ err: 'أكمل الاسم ورقم جوال صحيح (05XXXXXXXX) والمدينة.' });
           return;
         }
-        const ref = 'RQ-' + String(Date.now()).slice(-6);
-        const text = R.orderMessage({
-          ref, items, subtotal, discount, coupon: couponCode, shipLabel: shipDef[1], shipFee, total,
-          name: s.name.trim(), phone, city: s.city, street: s.street.trim(), nat: s.nat.trim(), note: s.note.trim(),
-          payLabel: (payDefs.find((d) => d[0] === s.pay) || payDefs[0])[1]
-        });
-        const href = R.waUrl(text);
-        // السلة تبقى محفوظة حتى يؤكد المتجر الطلب؛ لا يُعرض أن الدفع تم.
-        this.setState({ done: true, err: '', orderNo: ref, waHref: href });
-        try { window.open(href, '_blank', 'noopener'); } catch (e) {}
+        const base = { name: s.name.trim(), phone, city: s.city, street: s.street.trim(), nat: s.nat.trim(), note: s.note.trim() };
+        if (!R.serverOrders()) {
+          // بدون خادم (احتياطي): رقم مرجعي محلي فقط، والطلب لا يُسجَّل في أي مكان.
+          const ref = 'RQ-' + String(Date.now()).slice(-6);
+          const text = R.orderMessage({ ...base, ref, items: ok, subtotal, discount, coupon: couponCode, shipLabel: shipDef.label, shipFee, total, payLabel: (payDefs.find((d) => d.key === s.pay) || payDefs[0]).label });
+          const href = R.waUrl(text);
+          this.setState({ done: true, server: false, err: '', orderNo: ref, waHref: href });
+          try { window.open(href, '_blank', 'noopener'); } catch (e) {}
+          return;
+        }
+        this.setState({ busy: true, err: '' });
+        R.createOrder({ ...base, ship: shipDef.key, pay: s.pay, coupon: couponCode || '', items: ok.map((i) => ({ id: i.id, size: i.size || '', qty: i.qty })) })
+          .then((o) => {
+            // الأرقام كلها من الخادم: رقم الطلب والأسعار والخصم والشحن والإجمالي.
+            const lines = (o.items || []).map((l, n) => ({ name: l.name, size: l.size, color: (ok[n] && ok[n].color) || '', qty: l.qty, price: Number(l.price) }));
+            const text = R.orderMessage({ ...base, server: true, ref: o.number, items: lines, subtotal: Number(o.subtotal), discount: Number(o.discount), coupon: o.coupon, shipLabel: o.ship_label, shipFee: Number(o.ship_fee), total: Number(o.total), payLabel: o.pay_label });
+            const href = R.waUrl(text);
+            // الطلب مسجَّل على الخادم بحالة «بانتظار التأكيد»، فتُفرَّغ السلة لتجنب تكراره.
+            R.setCart({}); R.setCoupon('');
+            this.setState({ busy: false, done: true, server: true, err: '', orderNo: o.number, waHref: href });
+            try { window.open(href, '_blank', 'noopener'); } catch (e) {}
+          })
+          .catch((e) => this.setState({ busy: false, server: true, err: R.orderError(e) }));
       }
     };
   }
