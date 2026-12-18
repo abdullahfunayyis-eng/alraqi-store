@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "updated": "2026-12-17T21:18:10.399Z",
  "settings": {
   "whatsapp": "966504563984",
@@ -102,6 +102,20 @@
    "logo": "",
    "ticker": true,
    "visible": true
+  },
+  {
+   "id": "dooc",
+   "name": "DOOC",
+   "logo": "",
+   "ticker": true,
+   "visible": true
+  },
+  {
+   "id": "tags",
+   "name": "TAGS",
+   "logo": "",
+   "ticker": true,
+   "visible": true
   }
  ],
  "products": [
@@ -122,7 +136,9 @@
     "new"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)",
-   "img": "./assets/desar-shababi.jpg"
+   "img": "./assets/desar-shababi.jpg",
+   "status": "active",
+   "slug": "شماغ-دسار-شبابي-40"
   },
   {
    "id": 41,
@@ -142,7 +158,9 @@
     "feat"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)",
-   "img": "./assets/desar-malaki.jpg"
+   "img": "./assets/desar-malaki.jpg",
+   "status": "active",
+   "slug": "شماغ-دسار-ملكي-41"
   },
   {
    "id": 42,
@@ -161,7 +179,9 @@
     "new"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)",
-   "img": "./assets/desar-shuyookh.jpg"
+   "img": "./assets/desar-shuyookh.jpg",
+   "status": "active",
+   "slug": "شماغ-دسار-الشيوخ-2026-42"
   },
   {
    "id": 43,
@@ -180,13 +200,16 @@
     "new"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(210,205,195,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#D2CDC3 0 6px,#FFFFFF 6px 14px)",
-   "img": "./assets/desar-white.jpg"
+   "img": "./assets/desar-white.jpg",
+   "status": "active",
+   "slug": "شماغ-دسار-أبيض-43"
   },
   {
    "id": 50,
    "name": "حذاء شرقي فلورا كريمي بنعل بني",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -208,13 +231,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-كريمي-بنعل-بني-50"
   },
   {
    "id": 51,
    "name": "حذاء شرقي فلورا بيج",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -235,13 +261,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-بيج-51"
   },
   {
    "id": 52,
    "name": "حذاء شرقي فلورا رمادي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -263,13 +292,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-رمادي-52"
   },
   {
    "id": 53,
    "name": "حذاء شرقي فلورا كريمي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -290,7 +322,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-كريمي-53"
   },
   {
    "id": 54,
@@ -317,17 +351,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-رسمي-أسود-54"
   },
   {
    "id": 55,
    "name": "حذاء شرقي بنقشة التمساح",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -344,7 +381,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-بنقشة-التمساح-55"
   },
   {
    "id": 56,
@@ -371,13 +410,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "صندل-بأشرطة-متقاطعة-بني-فاتح-56"
   },
   {
    "id": 57,
    "name": "حذاء شرقي الفانوس رمادي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -399,7 +441,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-الفانوس-رمادي-57"
   },
   {
    "id": 58,
@@ -426,7 +470,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "صندل-بأشرطة-متقاطعة-رمادي-فاتح-58"
   },
   {
    "id": 59,
@@ -453,13 +499,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "صندل-بأشرطة-متقاطعة-أسود-59"
   },
   {
    "id": 66,
    "name": "حذاء شرقي الفانوس بيج مثقّب",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -480,13 +529,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-الفانوس-بيج-مثق-ب-66"
   },
   {
    "id": 60,
    "name": "حذاء شرقي فلورا كاكي بنعل مريح",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -507,13 +559,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-كاكي-بنعل-مريح-60"
   },
   {
    "id": 61,
    "name": "حذاء شرقي فلورا أسود بنعل مريح",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -535,13 +590,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-أسود-بنعل-مريح-61"
   },
   {
    "id": 62,
    "name": "حذاء شرقي فلورا أسود بنعل بني",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -562,13 +620,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-أسود-بنعل-بني-62"
   },
   {
    "id": 63,
    "name": "حذاء شرقي فلورا كحلي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -590,17 +651,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-فلورا-كحلي-63"
   },
   {
    "id": 64,
    "name": "حذاء شرقي أبيض بنعل بني",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -617,17 +681,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-أبيض-بنعل-بني-64"
   },
   {
    "id": 65,
    "name": "حذاء شرقي رمادي فاتح",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -644,13 +711,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-رمادي-فاتح-65"
   },
   {
    "id": 67,
    "name": "حذاء شرقي دازل عسلي منقوش",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -672,13 +742,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "gallery": [
+    "./assets/v2/p67-1.jpg",
+    "./assets/v2/p67-2.jpg"
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-دازل-عسلي-منقوش-67"
   },
   {
    "id": 68,
    "name": "حذاء شرقي دازل رمادي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
@@ -700,17 +777,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-دازل-رمادي-68"
   },
   {
    "id": 69,
    "name": "حذاء شرقي كحلي بخياطة عسلية",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -727,17 +807,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-كحلي-بخياطة-عسلية-69"
   },
   {
    "id": 70,
    "name": "حذاء شرقي بيج بخياطة زيتية",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -755,17 +838,23 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "gallery": [
+    "./assets/v2/p70-2.jpg"
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-بيج-بخياطة-زيتية-70"
   },
   {
    "id": 71,
    "name": "حذاء شرقي عسلي بخياطة كحلية",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -782,17 +871,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-عسلي-بخياطة-كحلية-71"
   },
   {
    "id": 72,
    "name": "حذاء شرقي أسود بنعل رمادي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -809,17 +901,23 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "gallery": [
+    "./assets/v2/p72-1.jpg"
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-أسود-بنعل-رمادي-72"
   },
   {
    "id": 73,
    "name": "حذاء شرقي كحلي بنعل بيج",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -828,8 +926,8 @@
     "new"
    ],
    "bg": "#F2EEE8",
-   "img": "./assets/eastern-navy-cream.jpg",
-   "img2": "./assets/eastern-navy-cream-worn.jpg",
+   "img": "./assets/eastern-navy-cream-worn.jpg",
+   "img2": "./assets/eastern-grey-black.jpg",
    "sizes": [
     "40",
     "41",
@@ -837,17 +935,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-كحلي-بنعل-بيج-73"
   },
   {
    "id": 74,
    "name": "حذاء شرقي رمادي بنعل أسود",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -856,8 +957,8 @@
     "new"
    ],
    "bg": "#F2EEE8",
-   "img": "./assets/eastern-grey-black.jpg",
-   "img2": "./assets/eastern-grey-black-worn.jpg",
+   "img": "./assets/eastern-grey-black-worn.jpg",
+   "img2": "./assets/v2/p74-1.jpg",
    "sizes": [
     "40",
     "41",
@@ -865,17 +966,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-رمادي-بنعل-أسود-74"
   },
   {
    "id": 75,
    "name": "حذاء شرقي مطرز أخضر زيتي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -894,17 +998,23 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "gallery": [
+    "./assets/v2/p75-1.jpg"
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-مطرز-أخضر-زيتي-75"
   },
   {
    "id": 76,
    "name": "حذاء شرقي مطرز بيج",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -922,17 +1032,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-مطرز-بيج-76"
   },
   {
    "id": 77,
    "name": "حذاء شرقي مطرز أسود",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -951,17 +1064,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-مطرز-أسود-77"
   },
   {
    "id": 78,
    "name": "حذاء شرقي مطرز بني",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -979,17 +1095,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-مطرز-بني-78"
   },
   {
    "id": 79,
    "name": "حذاء شرقي مطرز كحلي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -1007,17 +1126,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-مطرز-كحلي-79"
   },
   {
    "id": 80,
    "name": "حذاء شرقي شمواه أسود",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -1035,17 +1157,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-شمواه-أسود-80"
   },
   {
    "id": 81,
    "name": "حذاء شرقي شمواه كحلي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -1063,17 +1188,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-شمواه-كحلي-81"
   },
   {
    "id": 82,
    "name": "حذاء شرقي شمواه عسلي",
-   "cat": "الأحذية",
+   "cat": "حذاء شرقي",
    "k": [
+    "easternshoes",
     "shoes",
     "eastern"
    ],
-   "brand": "",
+   "brand": "dazzle",
    "price": null,
    "old": null,
    "soon": true,
@@ -1090,13 +1218,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-شرقي-شمواه-عسلي-82"
   },
   {
    "id": 83,
    "name": "نعال مريح زيتي",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1117,13 +1248,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-مريح-زيتي-83"
   },
   {
    "id": 84,
    "name": "نعال أبيض بإبزيم",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1144,13 +1278,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-أبيض-بإبزيم-84"
   },
   {
    "id": 85,
    "name": "نعال فلورا زيتي رمادي بإبزيم",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1171,13 +1308,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-فلورا-زيتي-رمادي-بإبزيم-85"
   },
   {
    "id": 86,
    "name": "نعال فلورا زيتي بنعل عسلي",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1198,13 +1338,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-فلورا-زيتي-بنعل-عسلي-86"
   },
   {
    "id": 88,
    "name": "نعال فلورا زيتي بإبزيم بارز",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1225,13 +1368,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-فلورا-زيتي-بإبزيم-بارز-88"
   },
   {
    "id": 90,
    "name": "نعال فلورا بيج بإبزيم ذهبي",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1252,13 +1398,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-فلورا-بيج-بإبزيم-ذهبي-90"
   },
   {
    "id": 92,
    "name": "نعال فلورا بيج بأشرطة متقاطعة",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1279,13 +1428,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-فلورا-بيج-بأشرطة-متقاطعة-92"
   },
   {
    "id": 87,
    "name": "نعال بيج بنقشة الزهور",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1306,13 +1458,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-بيج-بنقشة-الزهور-87"
   },
   {
    "id": 89,
    "name": "نعال بني رمادي بإبزيم",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1333,13 +1488,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "نعال-بني-رمادي-بإبزيم-89"
   },
   {
    "id": 91,
    "name": "صندل بأشرطة متقاطعة بيج",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1360,13 +1518,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "صندل-بأشرطة-متقاطعة-بيج-91"
   },
   {
    "id": 93,
    "name": "صندل بأشرطة متقاطعة زيتي",
-   "cat": "الأحذية",
+   "cat": "حذاء كاجول",
    "k": [
+    "casual",
     "shoes",
     "sport"
    ],
@@ -1387,13 +1548,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "صندل-بأشرطة-متقاطعة-زيتي-93"
   },
   {
    "id": 96,
    "name": "حذاء موكاسين أسود بحزام معدني",
-   "cat": "الأحذية",
+   "cat": "الجزم الرسمية",
    "k": [
+    "formalshoes",
     "shoes",
     "formal"
    ],
@@ -1415,13 +1579,20 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "gallery": [
+    "./assets/v2/p96-1.jpg",
+    "./assets/v2/p96-3.jpg"
+   ],
+   "status": "active",
+   "slug": "حذاء-موكاسين-أسود-بحزام-معدني-96"
   },
   {
    "id": 97,
    "name": "حذاء موكاسين رمادي بحزام معدني",
-   "cat": "الأحذية",
+   "cat": "الجزم الرسمية",
    "k": [
+    "formalshoes",
     "shoes",
     "formal"
    ],
@@ -1443,13 +1614,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-موكاسين-رمادي-بحزام-معدني-97"
   },
   {
    "id": 98,
    "name": "حذاء موكاسين عسلي بحزام معدني",
-   "cat": "الأحذية",
+   "cat": "الجزم الرسمية",
    "k": [
+    "formalshoes",
     "shoes",
     "formal"
    ],
@@ -1471,13 +1645,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-موكاسين-عسلي-بحزام-معدني-98"
   },
   {
    "id": 99,
    "name": "حذاء موكاسين أسود بشعار معدني",
-   "cat": "الأحذية",
+   "cat": "الجزم الرسمية",
    "k": [
+    "formalshoes",
     "shoes",
     "formal"
    ],
@@ -1498,13 +1675,16 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-موكاسين-أسود-بشعار-معدني-99"
   },
   {
    "id": 100,
    "name": "حذاء موكاسين أسود بحلية معدنية",
-   "cat": "الأحذية",
+   "cat": "الجزم الرسمية",
    "k": [
+    "formalshoes",
     "shoes",
     "formal"
    ],
@@ -1526,13 +1706,19 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "gallery": [
+    "./assets/v2/p100-1.jpg"
+   ],
+   "status": "active",
+   "slug": "حذاء-موكاسين-أسود-بحلية-معدنية-100"
   },
   {
    "id": 95,
    "name": "حذاء رسمي أسود بنقشة جلد التمساح",
-   "cat": "الأحذية",
+   "cat": "الجزم الرسمية",
    "k": [
+    "formalshoes",
     "shoes",
     "formal"
    ],
@@ -1554,7 +1740,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "حذاء-رسمي-أسود-بنقشة-جلد-التمساح-95"
   },
   {
    "id": 94,
@@ -1581,7 +1769,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "active",
+   "slug": "صندل-بأشرطة-متقاطعة-أسود-بشعار-ذهبي-94"
   },
   {
    "id": 30,
@@ -1600,7 +1790,9 @@
     "feat"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)",
-   "img": "./assets/mv-red-3.jpg"
+   "img": "./assets/mv-red-3.jpg",
+   "status": "active",
+   "slug": "شماغ-ماريو-فالنتينو-أحمر-30"
   },
   {
    "id": 31,
@@ -1619,7 +1811,9 @@
     "feat"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(210,205,195,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#D2CDC3 0 6px,#FFFFFF 6px 14px)",
-   "img": "./assets/mv-white-1.jpg"
+   "img": "./assets/mv-white-1.jpg",
+   "status": "active",
+   "slug": "شماغ-ماريو-فالنتينو-أبيض-31"
   },
   {
    "id": 1,
@@ -1639,7 +1833,9 @@
     "feat"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)",
-   "img": "./assets/b518089758d970d4bee6cdb4e5dd009f.jpg"
+   "img": "./assets/b518089758d970d4bee6cdb4e5dd009f.jpg",
+   "status": "active",
+   "slug": "شماغ-ماي-فير-أحمر-1"
   },
   {
    "id": 21,
@@ -1658,7 +1854,9 @@
     "feat"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)",
-   "img": "./assets/3613c29f70f68fd6d7a772b3a1dadc75.png"
+   "img": "./assets/3613c29f70f68fd6d7a772b3a1dadc75.png",
+   "status": "active",
+   "slug": "شماغ-جون-لين-أحمر-21"
   },
   {
    "id": 22,
@@ -1676,7 +1874,9 @@
     "best"
    ],
    "bg": "repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)",
-   "img": "./assets/fa6555ae8ac749fea5901187f7a28f0b.jpg"
+   "img": "./assets/fa6555ae8ac749fea5901187f7a28f0b.jpg",
+   "status": "active",
+   "slug": "شماغ-أحمر-كلاسيكي-22"
   },
   {
    "id": 2,
@@ -1693,7 +1893,9 @@
    "f": [
     "season"
    ],
-   "bg": "repeating-linear-gradient(0deg,rgba(110,22,22,.85) 0 8px,transparent 8px 18px),repeating-linear-gradient(90deg,#6E1616 0 8px,#E8DFCF 8px 18px)"
+   "bg": "repeating-linear-gradient(0deg,rgba(110,22,22,.85) 0 8px,transparent 8px 18px),repeating-linear-gradient(90deg,#6E1616 0 8px,#E8DFCF 8px 18px)",
+   "status": "draft",
+   "slug": "شماغ-أحمر-صوف-شتوي-2"
   },
   {
    "id": 14,
@@ -1703,7 +1905,7 @@
     "white",
     "classic"
    ],
-   "brand": "",
+   "brand": "tags",
    "price": 179,
    "old": null,
    "soon": false,
@@ -1711,7 +1913,10 @@
     "new",
     "feat"
    ],
-   "bg": "repeating-linear-gradient(0deg,rgba(210,205,195,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#D2CDC3 0 6px,#FFFFFF 6px 14px)"
+   "bg": "repeating-linear-gradient(0deg,rgba(210,205,195,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#D2CDC3 0 6px,#FFFFFF 6px 14px)",
+   "img": "./assets/v2/p14-1.jpg",
+   "status": "draft",
+   "slug": "شماغ-أبيض-14"
   },
   {
    "id": 3,
@@ -1730,7 +1935,9 @@
     "best",
     "feat"
    ],
-   "bg": "repeating-linear-gradient(45deg,#FFFFFF 0 12px,#F1ECE2 12px 24px)"
+   "bg": "repeating-linear-gradient(45deg,#FFFFFF 0 12px,#F1ECE2 12px 24px)",
+   "status": "draft",
+   "slug": "غترة-بيضاء-سويسرية-3"
   },
   {
    "id": 4,
@@ -1748,7 +1955,9 @@
     "new",
     "feat"
    ],
-   "bg": "linear-gradient(180deg,#F4EFE6,#E3DACA)"
+   "bg": "linear-gradient(180deg,#F4EFE6,#E3DACA)",
+   "status": "draft",
+   "slug": "ثوب-رسمي-كلاسيكي-4"
   },
   {
    "id": 19,
@@ -1764,7 +1973,9 @@
    "f": [
     "new"
    ],
-   "bg": "linear-gradient(160deg,#3A4A5C,#1C2530)"
+   "bg": "linear-gradient(160deg,#3A4A5C,#1C2530)",
+   "status": "draft",
+   "slug": "طقم-سبورت-قطني-19"
   },
   {
    "id": 20,
@@ -1780,7 +1991,9 @@
    "f": [
     "feat"
    ],
-   "bg": "linear-gradient(180deg,#E9E1D0 0 70%,#C9A45C 70% 73%,#E9E1D0 73%)"
+   "bg": "linear-gradient(180deg,#E9E1D0 0 70%,#C9A45C 70% 73%,#E9E1D0 73%)",
+   "status": "draft",
+   "slug": "ثوب-شرقي-مطرز-20"
   },
   {
    "id": 15,
@@ -1796,7 +2009,9 @@
    "f": [
     "season"
    ],
-   "bg": "repeating-linear-gradient(90deg,#4A3B2C 0 18px,#5E4C39 18px 36px)"
+   "bg": "repeating-linear-gradient(90deg,#4A3B2C 0 18px,#5E4C39 18px 36px)",
+   "status": "draft",
+   "slug": "شال-شتوي-15"
   },
   {
    "id": 16,
@@ -1813,7 +2028,9 @@
     "season",
     "new"
    ],
-   "bg": "linear-gradient(160deg,#2C3440,#141A22)"
+   "bg": "linear-gradient(160deg,#2C3440,#141A22)",
+   "status": "draft",
+   "slug": "جاكيت-شتوي-16"
   },
   {
    "id": 6,
@@ -1830,7 +2047,9 @@
     "season",
     "feat"
    ],
-   "bg": "linear-gradient(160deg,#5A4632,#3A2C1F)"
+   "bg": "linear-gradient(160deg,#5A4632,#3A2C1F)",
+   "status": "draft",
+   "slug": "فروة-مطرزة-بالذهبي-6"
   },
   {
    "id": 17,
@@ -1854,7 +2073,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "draft",
+   "slug": "حذاء-كاجول-17"
   },
   {
    "id": 8,
@@ -1879,7 +2100,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "draft",
+   "slug": "حذاء-شرقي-8"
   },
   {
    "id": 18,
@@ -1904,7 +2127,9 @@
     "43",
     "44",
     "45"
-   ]
+   ],
+   "status": "draft",
+   "slug": "حذاء-خليجي-18"
   },
   {
    "id": 7,
@@ -1921,7 +2146,9 @@
     "best",
     "feat"
    ],
-   "bg": "radial-gradient(circle at 50% 40%,#C9A45C 0 18%,#2A2116 19% 100%)"
+   "bg": "radial-gradient(circle at 50% 40%,#C9A45C 0 18%,#2A2116 19% 100%)",
+   "status": "draft",
+   "slug": "عطر-عود-فاخر-100-مل-7"
   },
   {
    "id": 9,
@@ -1937,7 +2164,9 @@
    "f": [
     "best"
    ],
-   "bg": "linear-gradient(160deg,#2B2B2B,#141414)"
+   "bg": "linear-gradient(160deg,#2B2B2B,#141414)",
+   "status": "draft",
+   "slug": "محفظة-جلد-طبيعي-9"
   },
   {
    "id": 11,
@@ -1954,7 +2183,9 @@
     "feat",
     "best"
    ],
-   "bg": "linear-gradient(90deg,#141414 0 46%,#C9A45C 46% 54%,#141414 54%)"
+   "bg": "linear-gradient(90deg,#141414 0 46%,#C9A45C 46% 54%,#141414 54%)",
+   "status": "draft",
+   "slug": "طقم-هدية-الراقي-11"
   },
   {
    "id": 13,
@@ -1970,7 +2201,898 @@
    "f": [
     "best"
    ],
-   "bg": "linear-gradient(180deg,#FFFFFF,#ECE6DA)"
+   "bg": "linear-gradient(180deg,#FFFFFF,#ECE6DA)",
+   "status": "draft",
+   "slug": "طقم-ملابس-داخلية-قطن-13"
+  },
+  {
+   "id": 101,
+   "name": "شماغ أحمر بعلبة هدية",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "mariovalentino",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p101-1.jpg",
+   "source": {
+    "canvas_id": 39
+   },
+   "slug": "شماغ-أحمر-بعلبة-هدية-101"
+  },
+  {
+   "id": 102,
+   "name": "شماغ أحمر ملكي",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p102-1.jpg",
+   "source": {
+    "canvas_id": 35
+   },
+   "slug": "شماغ-أحمر-ملكي-102"
+  },
+  {
+   "id": 103,
+   "name": "شماغ أحمر فاخر",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p103-1.jpg",
+   "source": {
+    "canvas_id": 36
+   },
+   "slug": "شماغ-أحمر-فاخر-103"
+  },
+  {
+   "id": 104,
+   "name": "شماغ أحمر ناعم",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "tags",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p104-1.jpg",
+   "source": {
+    "canvas_id": 37
+   },
+   "slug": "شماغ-أحمر-ناعم-104"
+  },
+  {
+   "id": 105,
+   "name": "شماغ أحمر بخيط أسود",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "tags",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p105-1.jpg",
+   "source": {
+    "canvas_id": 38
+   },
+   "slug": "شماغ-أحمر-بخيط-أسود-105"
+  },
+  {
+   "id": 106,
+   "name": "شماغ أبيض سادة",
+   "cat": "شماغ أبيض",
+   "k": [
+    "white",
+    "classic"
+   ],
+   "brand": "tags",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p106-1.jpg",
+   "source": {
+    "canvas_id": 33
+   },
+   "slug": "شماغ-أبيض-سادة-106"
+  },
+  {
+   "id": 107,
+   "name": "شماغ أبيض فاخر",
+   "cat": "شماغ أبيض",
+   "k": [
+    "white",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p107-1.jpg",
+   "source": {
+    "canvas_id": 34
+   },
+   "slug": "شماغ-أبيض-فاخر-107"
+  },
+  {
+   "id": 108,
+   "name": "حذاء رياضي بني",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p108-1.jpg",
+   "source": {
+    "canvas_id": 23
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-رياضي-بني-108"
+  },
+  {
+   "id": 109,
+   "name": "حذاء رياضي أسود",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p109-1.jpg",
+   "source": {
+    "canvas_id": 24
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-رياضي-أسود-109"
+  },
+  {
+   "id": 110,
+   "name": "حذاء رياضي رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p110-1.jpg",
+   "source": {
+    "canvas_id": 25
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-رياضي-رمادي-110"
+  },
+  {
+   "id": 111,
+   "name": "حذاء رياضي كحلي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p111-1.jpg",
+   "source": {
+    "canvas_id": 26
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-رياضي-كحلي-111"
+  },
+  {
+   "id": 112,
+   "name": "حذاء سليب أون رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p112-1.jpg",
+   "source": {
+    "canvas_id": 27
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-سليب-أون-رمادي-112"
+  },
+  {
+   "id": 113,
+   "name": "حذاء كاجول بيج",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p113-1.jpg",
+   "source": {
+    "canvas_id": 28
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-كاجول-بيج-113"
+  },
+  {
+   "id": 114,
+   "name": "حذاء كاجول رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p114-1.jpg",
+   "source": {
+    "canvas_id": 29
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-كاجول-رمادي-114"
+  },
+  {
+   "id": 115,
+   "name": "حذاء لوفر بيج",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p115-1.jpg",
+   "source": {
+    "canvas_id": 30
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-لوفر-بيج-115"
+  },
+  {
+   "id": 116,
+   "name": "حذاء لوفر أسود",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p116-1.jpg",
+   "source": {
+    "canvas_id": 31
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-لوفر-أسود-116"
+  },
+  {
+   "id": 117,
+   "name": "حذاء لوفر رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p117-1.jpg",
+   "source": {
+    "canvas_id": 32
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ],
+   "slug": "حذاء-لوفر-رمادي-117"
+  },
+  {
+   "id": 118,
+   "name": "طقم أقلام أزرق مخطط",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p118-1.jpg",
+   "source": {
+    "canvas_id": 70
+   },
+   "slug": "طقم-أقلام-أزرق-مخطط-118"
+  },
+  {
+   "id": 119,
+   "name": "قلم أخضر منقوش",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p119-1.jpg",
+   "source": {
+    "canvas_id": 71
+   },
+   "slug": "قلم-أخضر-منقوش-119"
+  },
+  {
+   "id": 120,
+   "name": "قلم فضي مصقول بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p120-1.jpg",
+   "source": {
+    "canvas_id": 72
+   },
+   "slug": "قلم-فضي-مصقول-بمشبك-النمر-120"
+  },
+  {
+   "id": 121,
+   "name": "قلم فضي مخطط برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p121-1.jpg",
+   "source": {
+    "canvas_id": 73
+   },
+   "slug": "قلم-فضي-مخطط-برأس-النمر-121"
+  },
+  {
+   "id": 122,
+   "name": "قلم أسود لامع بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p122-1.jpg",
+   "source": {
+    "canvas_id": 74
+   },
+   "slug": "قلم-أسود-لامع-بمشبك-النمر-122"
+  },
+  {
+   "id": 123,
+   "name": "قلم رمادي داكن برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p123-1.jpg",
+   "source": {
+    "canvas_id": 75
+   },
+   "slug": "قلم-رمادي-داكن-برأس-النمر-123"
+  },
+  {
+   "id": 124,
+   "name": "قلم فضي شبكي برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p124-1.jpg",
+   "source": {
+    "canvas_id": 76
+   },
+   "slug": "قلم-فضي-شبكي-برأس-النمر-124"
+  },
+  {
+   "id": 125,
+   "name": "قلم عنابي بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p125-1.jpg",
+   "source": {
+    "canvas_id": 77
+   },
+   "slug": "قلم-عنابي-بمشبك-النمر-125"
+  },
+  {
+   "id": 126,
+   "name": "قلم فضي محفور برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p126-1.jpg",
+   "source": {
+    "canvas_id": 78
+   },
+   "slug": "قلم-فضي-محفور-برأس-النمر-126"
+  },
+  {
+   "id": 127,
+   "name": "قلم أسود بمشبك ذهبي",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p127-1.jpg",
+   "source": {
+    "canvas_id": 79
+   },
+   "slug": "قلم-أسود-بمشبك-ذهبي-127"
+  },
+  {
+   "id": 128,
+   "name": "قلم أسود وفضي برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p128-1.jpg",
+   "source": {
+    "canvas_id": 80
+   },
+   "slug": "قلم-أسود-وفضي-برأس-النمر-128"
+  },
+  {
+   "id": 129,
+   "name": "طقم أقلام أخضر وفضي محفور",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p129-1.jpg",
+   "source": {
+    "canvas_id": 81
+   },
+   "slug": "طقم-أقلام-أخضر-وفضي-محفور-129"
+  },
+  {
+   "id": 130,
+   "name": "طقم أقلام أخضر بغطاء مزخرف",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p130-1.jpg",
+   "source": {
+    "canvas_id": 82
+   },
+   "slug": "طقم-أقلام-أخضر-بغطاء-مزخرف-130"
+  },
+  {
+   "id": 131,
+   "name": "طقم أقلام أزرق وفضي محفور",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p131-1.jpg",
+   "source": {
+    "canvas_id": 83
+   },
+   "slug": "طقم-أقلام-أزرق-وفضي-محفور-131"
+  },
+  {
+   "id": 132,
+   "name": "قلم أخضر لامع بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p132-1.jpg",
+   "source": {
+    "canvas_id": 84
+   },
+   "slug": "قلم-أخضر-لامع-بمشبك-النمر-132"
+  },
+  {
+   "id": 133,
+   "name": "قلم أخضر مطفي منقوش",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p133-1.jpg",
+   "source": {
+    "canvas_id": 85
+   },
+   "slug": "قلم-أخضر-مطفي-منقوش-133"
+  },
+  {
+   "id": 134,
+   "name": "طقم أقلام كحلي منقوش",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p134-1.jpg",
+   "source": {
+    "canvas_id": 86
+   },
+   "slug": "طقم-أقلام-كحلي-منقوش-134"
+  },
+  {
+   "id": 135,
+   "name": "قلم أسود برأس مضيء",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p135-1.jpg",
+   "source": {
+    "canvas_id": 87
+   },
+   "slug": "قلم-أسود-برأس-مضيء-135"
+  },
+  {
+   "id": 136,
+   "name": "قلم فضي منقوش بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p136-1.jpg",
+   "source": {
+    "canvas_id": 88
+   },
+   "slug": "قلم-فضي-منقوش-بمشبك-النمر-136"
   }
  ]
 }

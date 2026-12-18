@@ -90,6 +90,7 @@ dialog::backdrop{background:rgba(20,20,20,.55)}
 
 <section id="login" class="card hide">
 <h2 style="margin-top:0">الدخول إلى لوحة الإدارة</h2>
+<div class="msg err on" role="alert" style="margin-bottom:12px">هذه اللوحة القديمة موقوفة في نسخة V2 لأنها تعتمد على مفتاح GitHub محفوظ في المتصفح. ستحل محلها لوحة تحكم جديدة بتسجيل دخول آمن وصلاحيات من الخادم. لا تُدخل أي مفتاح هنا، وألغِ أي مفتاح سبق إنشاؤه من إعدادات GitHub.</div>
 <p class="muted">تُحفظ تعديلاتك مباشرة في مستودع المتجر على GitHub، ويحتاج ذلك «مفتاح دخول» من حسابك. تنشئه مرة واحدة، ويبقى محفوظاً على هذا الجهاز فقط.</p>
 <details open>
 <summary style="font-weight:700;cursor:pointer;min-height:44px">طريقة إنشاء مفتاح الدخول</summary>
@@ -102,7 +103,7 @@ dialog::backdrop{background:rgba(20,20,20,.55)}
 </ol>
 </details>
 <form id="loginForm" class="row" style="margin-top:10px">
-<label style="flex:3 1 260px">مفتاح الدخول<input id="token" type="password" autocomplete="off" placeholder="github_pat_..." dir="ltr"></label>
+<label style="flex:3 1 260px">مفتاح الدخول<input id="token" type="password" autocomplete="off" placeholder="موقوفة في V2" dir="ltr" disabled></label>
 <button class="btn gold" type="submit" style="flex:0 0 auto">دخول</button>
 </form>
 </section>
@@ -204,8 +205,10 @@ const SHOE = ['40', '41', '42', '43', '44', '45'];
 
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// V2: اللوحة القديمة موقوفة. لا يُقرأ ولا يُحفظ أي مفتاح، ويُمسح أي مفتاح قديم من هذا الجهاز.
+const LEGACY_DISABLED = true;
 let token = '';
-try { token = localStorage.getItem(TK) || ''; } catch (e) {}
+try { localStorage.removeItem(TK); } catch (e) {}
 let data = null, sha = '', saved = '', pending = {}, editing = null, slotImgs = {}, tab = 'products';
 
 function show(text, kind) { const m = $('msg'); m.textContent = text; m.className = 'msg on ' + (kind || 'info'); if (kind !== 'err') setTimeout(() => { if (m.textContent === text) m.className = 'msg'; }, 7000); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -239,6 +242,7 @@ async function load() {
 }
 
 async function login(t) {
+  if (LEGACY_DISABLED) { show('اللوحة القديمة موقوفة في نسخة V2. لم يُحفظ المفتاح ولم يُرسل.', 'err'); return; }
   token = t.trim();
   if (!token) return;
   try {
@@ -467,6 +471,7 @@ $('logout').addEventListener('click', () => {
 });
 
 $('publish').addEventListener('click', async () => {
+  if (LEGACY_DISABLED) return show('النشر من اللوحة القديمة موقوف في نسخة V2.', 'err');
   const s = data.settings;
   if (s.freeShipOver && !/^\d+$/.test(String(s.freeShipOver).trim())) return show('مبلغ الشحن المجاني يجب أن يكون رقماً.', 'err');
   if (s.returnDays && !/^\d+$/.test(String(s.returnDays).trim())) return show('مدة الاسترجاع يجب أن تكون رقماً.', 'err');

@@ -1,0 +1,1347 @@
+{
+ "version": 1,
+ "description": "دمج إضافات ملف التصميم في كتالوج المتجر المنشور. المرجع الأساسي products.json، وأرقام المنتجات الحالية لا تتغير. الأسعار لا تُنقل من التصميم.",
+ "brands_add": [
+  {
+   "id": "dooc",
+   "name": "DOOC",
+   "logo": "",
+   "ticker": true,
+   "visible": true
+  },
+  {
+   "id": "tags",
+   "name": "TAGS",
+   "logo": "",
+   "ticker": true,
+   "visible": true
+  }
+ ],
+ "draft_ids": [
+  2,
+  14,
+  3,
+  4,
+  19,
+  20,
+  15,
+  16,
+  6,
+  17,
+  8,
+  18,
+  7,
+  9,
+  11,
+  13
+ ],
+ "categories": [
+  {
+   "key": "easternshoes",
+   "name": "حذاء شرقي",
+   "ids": [
+    50,
+    51,
+    52,
+    53,
+    55,
+    57,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82
+   ]
+  },
+  {
+   "key": "casual",
+   "name": "حذاء كاجول",
+   "ids": [
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93
+   ]
+  },
+  {
+   "key": "formalshoes",
+   "name": "الجزم الرسمية",
+   "ids": [
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ]
+  }
+ ],
+ "brand_set": {
+  "dazzle": [
+   55,
+   64,
+   65,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82
+  ],
+  "tags": [
+   14
+  ]
+ },
+ "image_fixes": [
+  {
+   "id": 73,
+   "img": "./assets/eastern-navy-cream-worn.jpg",
+   "img2": "./assets/eastern-grey-black.jpg",
+   "reason": "صور 73 (كحلي) و74 (رمادي) كانت متبادلة؛ التوزيع الصحيح كما اعتُمد في ملف التصميم."
+  },
+  {
+   "id": 74,
+   "img": "./assets/eastern-grey-black-worn.jpg",
+   "img2": "./assets/v2/p74-1.jpg",
+   "reason": "صور 73 (كحلي) و74 (رمادي) كانت متبادلة؛ الصورة الملبوسة الرمادية من ملف التصميم."
+  }
+ ],
+ "enrich": [
+  {
+   "id": 14,
+   "canvas_ids": [
+    14
+   ],
+   "img": "./assets/v2/p14-1.jpg"
+  },
+  {
+   "id": 96,
+   "canvas_ids": [
+    61,
+    62
+   ],
+   "gallery": [
+    "./assets/v2/p96-1.jpg",
+    "./assets/v2/p96-3.jpg"
+   ]
+  },
+  {
+   "id": 100,
+   "canvas_ids": [
+    65
+   ],
+   "gallery": [
+    "./assets/v2/p100-1.jpg"
+   ]
+  },
+  {
+   "id": 67,
+   "canvas_ids": [
+    101
+   ],
+   "gallery": [
+    "./assets/v2/p67-1.jpg",
+    "./assets/v2/p67-2.jpg"
+   ]
+  },
+  {
+   "id": 70,
+   "canvas_ids": [
+    104
+   ],
+   "gallery": [
+    "./assets/v2/p70-2.jpg"
+   ]
+  },
+  {
+   "id": 72,
+   "canvas_ids": [
+    106
+   ],
+   "gallery": [
+    "./assets/v2/p72-1.jpg"
+   ]
+  },
+  {
+   "id": 75,
+   "canvas_ids": [
+    109
+   ],
+   "gallery": [
+    "./assets/v2/p75-1.jpg"
+   ]
+  }
+ ],
+ "add": [
+  {
+   "id": 101,
+   "name": "شماغ أحمر بعلبة هدية",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "mariovalentino",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p101-1.jpg",
+   "source": {
+    "canvas_id": 39
+   }
+  },
+  {
+   "id": 102,
+   "name": "شماغ أحمر ملكي",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p102-1.jpg",
+   "source": {
+    "canvas_id": 35
+   }
+  },
+  {
+   "id": 103,
+   "name": "شماغ أحمر فاخر",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p103-1.jpg",
+   "source": {
+    "canvas_id": 36
+   }
+  },
+  {
+   "id": 104,
+   "name": "شماغ أحمر ناعم",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "tags",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p104-1.jpg",
+   "source": {
+    "canvas_id": 37
+   }
+  },
+  {
+   "id": 105,
+   "name": "شماغ أحمر بخيط أسود",
+   "cat": "شماغ أحمر",
+   "k": [
+    "red",
+    "classic"
+   ],
+   "brand": "tags",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p105-1.jpg",
+   "source": {
+    "canvas_id": 38
+   }
+  },
+  {
+   "id": 106,
+   "name": "شماغ أبيض سادة",
+   "cat": "شماغ أبيض",
+   "k": [
+    "white",
+    "classic"
+   ],
+   "brand": "tags",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p106-1.jpg",
+   "source": {
+    "canvas_id": 33
+   }
+  },
+  {
+   "id": 107,
+   "name": "شماغ أبيض فاخر",
+   "cat": "شماغ أبيض",
+   "k": [
+    "white",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p107-1.jpg",
+   "source": {
+    "canvas_id": 34
+   }
+  },
+  {
+   "id": 108,
+   "name": "حذاء رياضي بني",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p108-1.jpg",
+   "source": {
+    "canvas_id": 23
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 109,
+   "name": "حذاء رياضي أسود",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p109-1.jpg",
+   "source": {
+    "canvas_id": 24
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 110,
+   "name": "حذاء رياضي رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p110-1.jpg",
+   "source": {
+    "canvas_id": 25
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 111,
+   "name": "حذاء رياضي كحلي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p111-1.jpg",
+   "source": {
+    "canvas_id": 26
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 112,
+   "name": "حذاء سليب أون رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dooc",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p112-1.jpg",
+   "source": {
+    "canvas_id": 27
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 113,
+   "name": "حذاء كاجول بيج",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p113-1.jpg",
+   "source": {
+    "canvas_id": 28
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 114,
+   "name": "حذاء كاجول رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "sport"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p114-1.jpg",
+   "source": {
+    "canvas_id": 29
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 115,
+   "name": "حذاء لوفر بيج",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p115-1.jpg",
+   "source": {
+    "canvas_id": 30
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 116,
+   "name": "حذاء لوفر أسود",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p116-1.jpg",
+   "source": {
+    "canvas_id": 31
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 117,
+   "name": "حذاء لوفر رمادي",
+   "cat": "الأحذية",
+   "k": [
+    "shoes",
+    "classic"
+   ],
+   "brand": "dazzle",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p117-1.jpg",
+   "source": {
+    "canvas_id": 32
+   },
+   "sizes": [
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45"
+   ]
+  },
+  {
+   "id": 118,
+   "name": "طقم أقلام أزرق مخطط",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p118-1.jpg",
+   "source": {
+    "canvas_id": 70
+   }
+  },
+  {
+   "id": 119,
+   "name": "قلم أخضر منقوش",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p119-1.jpg",
+   "source": {
+    "canvas_id": 71
+   }
+  },
+  {
+   "id": 120,
+   "name": "قلم فضي مصقول بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p120-1.jpg",
+   "source": {
+    "canvas_id": 72
+   }
+  },
+  {
+   "id": 121,
+   "name": "قلم فضي مخطط برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p121-1.jpg",
+   "source": {
+    "canvas_id": 73
+   }
+  },
+  {
+   "id": 122,
+   "name": "قلم أسود لامع بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p122-1.jpg",
+   "source": {
+    "canvas_id": 74
+   }
+  },
+  {
+   "id": 123,
+   "name": "قلم رمادي داكن برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p123-1.jpg",
+   "source": {
+    "canvas_id": 75
+   }
+  },
+  {
+   "id": 124,
+   "name": "قلم فضي شبكي برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p124-1.jpg",
+   "source": {
+    "canvas_id": 76
+   }
+  },
+  {
+   "id": 125,
+   "name": "قلم عنابي بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p125-1.jpg",
+   "source": {
+    "canvas_id": 77
+   }
+  },
+  {
+   "id": 126,
+   "name": "قلم فضي محفور برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p126-1.jpg",
+   "source": {
+    "canvas_id": 78
+   }
+  },
+  {
+   "id": 127,
+   "name": "قلم أسود بمشبك ذهبي",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p127-1.jpg",
+   "source": {
+    "canvas_id": 79
+   }
+  },
+  {
+   "id": 128,
+   "name": "قلم أسود وفضي برأس النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p128-1.jpg",
+   "source": {
+    "canvas_id": 80
+   }
+  },
+  {
+   "id": 129,
+   "name": "طقم أقلام أخضر وفضي محفور",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p129-1.jpg",
+   "source": {
+    "canvas_id": 81
+   }
+  },
+  {
+   "id": 130,
+   "name": "طقم أقلام أخضر بغطاء مزخرف",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p130-1.jpg",
+   "source": {
+    "canvas_id": 82
+   }
+  },
+  {
+   "id": 131,
+   "name": "طقم أقلام أزرق وفضي محفور",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p131-1.jpg",
+   "source": {
+    "canvas_id": 83
+   }
+  },
+  {
+   "id": 132,
+   "name": "قلم أخضر لامع بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p132-1.jpg",
+   "source": {
+    "canvas_id": 84
+   }
+  },
+  {
+   "id": 133,
+   "name": "قلم أخضر مطفي منقوش",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p133-1.jpg",
+   "source": {
+    "canvas_id": 85
+   }
+  },
+  {
+   "id": 134,
+   "name": "طقم أقلام كحلي منقوش",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p134-1.jpg",
+   "source": {
+    "canvas_id": 86
+   }
+  },
+  {
+   "id": 135,
+   "name": "قلم أسود برأس مضيء",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p135-1.jpg",
+   "source": {
+    "canvas_id": 87
+   }
+  },
+  {
+   "id": 136,
+   "name": "قلم فضي منقوش بمشبك النمر",
+   "cat": "الأقلام",
+   "k": [
+    "pens"
+   ],
+   "brand": "",
+   "price": null,
+   "old": null,
+   "soon": true,
+   "status": "draft",
+   "f": [
+    "new"
+   ],
+   "bg": "#F2EEE8",
+   "img": "./assets/v2/p136-1.jpg",
+   "source": {
+    "canvas_id": 88
+   }
+  }
+ ],
+ "canvas_to_repo": [
+  {
+   "canvas_id": 1,
+   "repo_id": 1
+  },
+  {
+   "canvas_id": 21,
+   "repo_id": 21
+  },
+  {
+   "canvas_id": 22,
+   "repo_id": 22
+  },
+  {
+   "canvas_id": 41,
+   "repo_id": 40
+  },
+  {
+   "canvas_id": 42,
+   "repo_id": 41
+  },
+  {
+   "canvas_id": 43,
+   "repo_id": 42
+  },
+  {
+   "canvas_id": 2,
+   "repo_id": 2
+  },
+  {
+   "canvas_id": 40,
+   "repo_id": 31
+  },
+  {
+   "canvas_id": 44,
+   "repo_id": 43
+  },
+  {
+   "canvas_id": 14,
+   "repo_id": 14
+  },
+  {
+   "canvas_id": 3,
+   "repo_id": 3
+  },
+  {
+   "canvas_id": 4,
+   "repo_id": 4
+  },
+  {
+   "canvas_id": 19,
+   "repo_id": 19
+  },
+  {
+   "canvas_id": 20,
+   "repo_id": 20
+  },
+  {
+   "canvas_id": 15,
+   "repo_id": 15
+  },
+  {
+   "canvas_id": 16,
+   "repo_id": 16
+  },
+  {
+   "canvas_id": 6,
+   "repo_id": 6
+  },
+  {
+   "canvas_id": 60,
+   "repo_id": 95
+  },
+  {
+   "canvas_id": 61,
+   "repo_id": 96
+  },
+  {
+   "canvas_id": 62,
+   "repo_id": 96
+  },
+  {
+   "canvas_id": 63,
+   "repo_id": 97
+  },
+  {
+   "canvas_id": 64,
+   "repo_id": 98
+  },
+  {
+   "canvas_id": 65,
+   "repo_id": 100
+  },
+  {
+   "canvas_id": 101,
+   "repo_id": 67
+  },
+  {
+   "canvas_id": 102,
+   "repo_id": 68
+  },
+  {
+   "canvas_id": 103,
+   "repo_id": 69
+  },
+  {
+   "canvas_id": 104,
+   "repo_id": 70
+  },
+  {
+   "canvas_id": 105,
+   "repo_id": 71
+  },
+  {
+   "canvas_id": 106,
+   "repo_id": 72
+  },
+  {
+   "canvas_id": 107,
+   "repo_id": 73
+  },
+  {
+   "canvas_id": 108,
+   "repo_id": 74
+  },
+  {
+   "canvas_id": 109,
+   "repo_id": 75
+  },
+  {
+   "canvas_id": 110,
+   "repo_id": 76
+  },
+  {
+   "canvas_id": 111,
+   "repo_id": 77
+  },
+  {
+   "canvas_id": 112,
+   "repo_id": 78
+  },
+  {
+   "canvas_id": 113,
+   "repo_id": 79
+  },
+  {
+   "canvas_id": 114,
+   "repo_id": 80
+  },
+  {
+   "canvas_id": 115,
+   "repo_id": 81
+  },
+  {
+   "canvas_id": 116,
+   "repo_id": 82
+  },
+  {
+   "canvas_id": 45,
+   "repo_id": 50
+  },
+  {
+   "canvas_id": 46,
+   "repo_id": 51
+  },
+  {
+   "canvas_id": 47,
+   "repo_id": 52
+  },
+  {
+   "canvas_id": 48,
+   "repo_id": 53
+  },
+  {
+   "canvas_id": 55,
+   "repo_id": 61
+  },
+  {
+   "canvas_id": 56,
+   "repo_id": 62
+  },
+  {
+   "canvas_id": 57,
+   "repo_id": 63
+  },
+  {
+   "canvas_id": 58,
+   "repo_id": 64
+  },
+  {
+   "canvas_id": 59,
+   "repo_id": 65
+  },
+  {
+   "canvas_id": 49,
+   "repo_id": 55
+  },
+  {
+   "canvas_id": 50,
+   "repo_id": 66
+  },
+  {
+   "canvas_id": 51,
+   "repo_id": 54
+  },
+  {
+   "canvas_id": 52,
+   "repo_id": 56
+  },
+  {
+   "canvas_id": 53,
+   "repo_id": 59
+  },
+  {
+   "canvas_id": 54,
+   "repo_id": 58
+  },
+  {
+   "canvas_id": 90,
+   "repo_id": 83
+  },
+  {
+   "canvas_id": 91,
+   "repo_id": 84
+  },
+  {
+   "canvas_id": 92,
+   "repo_id": 85
+  },
+  {
+   "canvas_id": 93,
+   "repo_id": 86
+  },
+  {
+   "canvas_id": 94,
+   "repo_id": 87
+  },
+  {
+   "canvas_id": 95,
+   "repo_id": 88
+  },
+  {
+   "canvas_id": 96,
+   "repo_id": 89
+  },
+  {
+   "canvas_id": 97,
+   "repo_id": 90
+  },
+  {
+   "canvas_id": 98,
+   "repo_id": 91
+  },
+  {
+   "canvas_id": 99,
+   "repo_id": 92
+  },
+  {
+   "canvas_id": 100,
+   "repo_id": 93
+  },
+  {
+   "canvas_id": 7,
+   "repo_id": 7
+  },
+  {
+   "canvas_id": 9,
+   "repo_id": 9
+  },
+  {
+   "canvas_id": 11,
+   "repo_id": 11
+  },
+  {
+   "canvas_id": 13,
+   "repo_id": 13
+  }
+ ],
+ "canvas_skipped": [
+  {
+   "canvas_id": 62,
+   "reason": "نفس صورة المنتج 61 في التصميم (الجزمة 96)"
+  }
+ ]
+}

@@ -19,7 +19,10 @@
     { id: 'gazzaz', name: 'GAZZAZ قزاز', logo: './assets/logos/gazzaz.png', ticker: true, visible: true },
     { id: 'ajlan', name: 'عجلان وإخوانه', logo: './assets/logos/ajlan.png', ticker: true, visible: true },
     { id: 'dazzle', name: 'DAZZLE', logo: '', ticker: true, visible: true },
-    { id: 'brugge', name: 'شماغ بروجيه', logo: '', ticker: true, visible: true }
+    { id: 'brugge', name: 'شماغ بروجيه', logo: '', ticker: true, visible: true },
+    // V2: علامتان أكدهما صاحب المتجر. تُرفع شعاراتهما من لوحة الإدارة.
+    { id: 'dooc', name: 'DOOC', logo: '', ticker: true, visible: true },
+    { id: 'tags', name: 'TAGS', logo: '', ticker: true, visible: true }
   ];
 
   // ربط مؤكد من أسماء المنتجات نفسها فقط: «شماغ ماي فير أحمر» و«شماغ جون لين أحمر».
@@ -34,7 +37,10 @@
     '67': 'dazzle', '68': 'dazzle',
     // نعال فلورا: اسم FLORRA محفور على الإبزيم أو مطبوع على النعل الداخلي في صور المنتج.
     '84': 'florra', '85': 'florra', '86': 'florra', '88': 'florra', '90': 'florra', '92': 'florra',
-    '60': 'florra', '61': 'florra', '62': 'florra', '63': 'florra' };
+    '60': 'florra', '61': 'florra', '62': 'florra', '63': 'florra',
+    // V2: DAZZLE على الصنادل الشرقية التي لم تكن لها علامة (طلب صاحب المتجر).
+    '55': 'dazzle', '64': 'dazzle', '65': 'dazzle', '69': 'dazzle', '70': 'dazzle', '71': 'dazzle', '72': 'dazzle', '73': 'dazzle', '74': 'dazzle',
+    '75': 'dazzle', '76': 'dazzle', '77': 'dazzle', '78': 'dazzle', '79': 'dazzle', '80': 'dazzle', '81': 'dazzle', '82': 'dazzle', '14': 'tags' };
 
   // نسخة مرجعية من منتجات الواجهة (المعرّف والاسم) لاستخدامها في شاشة الربط بلوحة الإدارة.
   var CATALOG = [
@@ -131,14 +137,28 @@
     return d;
   }
 
+  // المنتجات التجريبية بلا صور: مخفية عن الزوار حتى يعتمدها المدير (تُستخدم أيضاً إن تعذّر تحميل products.json).
+  var DRAFT_IDS = [2, 14, 3, 4, 19, 20, 15, 16, 6, 17, 8, 18, 7, 9, 11, 13];
+  function isPublic(p) { return p && (p.status ? p.status === 'active' : DRAFT_IDS.indexOf(Number(p.id)) < 0); }
+
   // مقاسات الأحذية المتوفرة (حسب صاحب المتجر): من 40 إلى 45 لكل الأحذية.
   var SHOE_SIZES = ['40', '41', '42', '43', '44', '45'];
 
   window.RaqiStore = {
     CATALOG: CATALOG,
     SHOE_SIZES: SHOE_SIZES,
-    /** منتجات products.json إن وُجد، وإلا null فتستخدم الصفحة بياناتها المضمّنة. */
-    catalogProducts: function () { return catalog ? clone(catalog.products) : null; },
+    /** منتجات products.json الظاهرة للزوار (بدون المسودات)، وإلا null فتستخدم الصفحة بياناتها المضمّنة. */
+    catalogProducts: function () { return catalog ? clone(catalog.products.filter(isPublic)) : null; },
+    /** كل المنتجات بما فيها المسودات (للوحة الإدارة فقط). */
+    catalogAll: function () { return catalog ? clone(catalog.products) : null; },
+    isPublic: isPublic,
+    DRAFT_IDS: DRAFT_IDS,
+    /** صور المنتج بالترتيب: الرئيسية، الثانية، ثم معرض الصور، بلا تكرار. */
+    images: function (p) {
+      var out = [];
+      [p && p.img, p && p.img2].concat((p && p.gallery) || []).forEach(function (u) { if (u && out.indexOf(u) < 0) out.push(u); });
+      return out;
+    },
     subscribe: function (fn) { listeners.push(fn); return function () { listeners = listeners.filter(function (f) { return f !== fn; }); }; },
 
     getBrands: function () { var b = read(K.brands, null); return Array.isArray(b) ? b : catalog && Array.isArray(catalog.brands) ? clone(catalog.brands) : clone(DEFAULT_BRANDS); },

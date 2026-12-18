@@ -211,6 +211,7 @@ input{font-family:inherit}
 </section>
 </sc-for>
 
+<sc-if value="{{hasWinter}}" hint-placeholder-val="{{ true }}">
 <section style="max-width: 1320px; margin: 0 auto; padding: 40px 20px">
 <div style="background: #141414; border-radius: 24px; padding: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; background-image: repeating-linear-gradient(135deg, rgba(201,164,92,.07) 0 2px, transparent 2px 22px)">
 <div style="max-width: 620px">
@@ -221,6 +222,7 @@ input{font-family:inherit}
 <button onClick="{{pickWinter}}" style="background: #C9A45C; color: #141414; border: 0; border-radius: 999px; padding: 16px 32px; font-weight: 700; font-size: 16px">تسوق الشتوي</button>
 </div>
 </section>
+</sc-if>
 
 <sc-if value="{{hasDesarSpot}}" hint-placeholder-val="{{ true }}">
 <section aria-labelledby="desar-h" style="max-width: 1320px; margin: 0 auto; padding: 16px 20px 8px">
@@ -627,19 +629,24 @@ class Component extends DCLogic {
     const s = this.state;
     const R = window.RaqiStore;
     const prices = R.getPrices();
-    const P = this.data().map((p) => R.applyPrice(p, prices)).map((p) => Array.isArray(p.sizes) ? (p.sizes.length ? p : { ...p, sizes: undefined }) : p.k.includes('shoes') ? { ...p, sizes: R.SHOE_SIZES } : p);
+    const P = this.data().filter(R.isPublic).map((p) => R.applyPrice(p, prices)).map((p) => Array.isArray(p.sizes) ? (p.sizes.length ? p : { ...p, sizes: undefined }) : p.k.includes('shoes') ? { ...p, sizes: R.SHOE_SIZES } : p);
     const allBrands = R.getBrands();
     const links = R.getLinks();
     const visibleBrands = allBrands.filter((b) => b.visible !== false);
     const brandName = (p) => { const b = R.brandOf(p.id, allBrands, links); return b ? b.name : ''; };
     const brandProducts = (id) => P.filter((p) => links[String(p.id)] === id);
-    const catDefs = [['red', 'شماغ أحمر'], ['white', 'شماغ أبيض'], ['ghutra', 'غترة بيضاء'], ['winter', 'الشتوي'], ['formal', 'رسمي'], ['sport', 'سبورت'], ['eastern', 'شرقي'], ['shoes', 'الأحذية'], ['perfume', 'العطور والإكسسوارات'], ['gifts', 'أطقم الهدايا'], ['under', 'ملابس داخلية'], ['offers', 'عروض خاصة']];
     const inCat = (p, k) => k === 'offers' ? !p.soon && p.old > p.price : p.k.includes(k);
+    // التصنيفات: «رسمي» و«سبورت» و«شرقي» تظهر فقط عند وجود ملابس فيها، لأن أحذيتها صار لها أقسام مستقلة. والقسم الفارغ لا يظهر.
+    const styleOnly = ['formal', 'sport', 'eastern'];
+    const catDefs = [['red', 'شماغ أحمر'], ['white', 'شماغ أبيض'], ['ghutra', 'غترة بيضاء'], ['winter', 'الشتوي'], ['formal', 'رسمي'], ['sport', 'سبورت'], ['eastern', 'شرقي'], ['easternshoes', 'حذاء شرقي'], ['casual', 'حذاء كاجول'], ['formalshoes', 'الجزم الرسمية'], ['shoes', 'الأحذية'], ['pens', 'الأقلام'], ['perfume', 'العطور والإكسسوارات'], ['gifts', 'أطقم الهدايا'], ['under', 'ملابس داخلية'], ['offers', 'عروض خاصة']]
+      .filter(([k]) => P.some((p) => inCat(p, k) && (!styleOnly.includes(k) || !p.k.includes('shoes'))));
     const toResults = () => setTimeout(() => { try { const el = document.getElementById('results'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 60);
     const pick = (k) => () => { this.setState({ cat: k, brand: null }); toResults(); };
     const pickBrand = (id) => () => { this.setState({ brand: id, cat: null, menuOpen: false }); toResults(); };
     const card = (p) => ({
       ...p,
+      img2: p.img2 || (p.gallery || [])[0] || '',
+      photos: R.images(p).length,
       brand: brandName(p),
       hasOff: !p.soon && p.old > p.price,
       off: Math.round((1 - p.price / p.old) * 100),
@@ -662,8 +669,8 @@ class Component extends DCLogic {
       for (let i = 0; i < Math.min(per, all.length); i++) items.push(card(all[(o + i) % all.length]));
       const move = (d) => () => this.setState({ offs: { ...this.state.offs, [k]: (o + d + all.length) % all.length } });
       return { title, items, prev: move(-1), next: move(1) };
-    });
-    const slides = [
+    }).filter((r) => r.items.length > 0);
+    const slidesAll = [
       { kicker: 'مجموعة 2027', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'red', dark: true },
       { kicker: 'تشكيلة الشتاء', title: 'دفء بأناقة', text: 'الشال والجاكيت والفروة، بخامات فاخرة لأيام الشتاء.', act: 'winter', dark: true },
       { kicker: 'الشماغ الأحمر والأبيض', title: 'كسرة تدوم', text: 'نقشات كلاسيكية وأقمشة تحافظ على شكلها طوال اليوم.', act: 'red', dark: false,
@@ -671,7 +678,9 @@ class Component extends DCLogic {
       { kicker: 'دسار 1999', title: 'الشماغ الذي يليق بمقامك', text: 'تشكيلة دسار من الأشمغة الحمراء والبيضاء — قريباً في المتجر.', brand: 'desar', dark: true,
         art: './assets/desar-red.jpg', artAlt: 'إعلان شماغ دسار الأبيض', artPos: 'center top', artBg: 'linear-gradient(135deg, #8E1238, #3B0818)', artFade: 'linear-gradient(270deg, rgba(59,8,24,1) 48%, rgba(59,8,24,0) 70%)' }
     ];
-    const sl = slides[s.slide];
+    const hasCatK = (k) => P.some((p) => inCat(p, k));
+    const slides = slidesAll.map((x, i) => ({ ...x, n: i })).filter((x) => x.brand ? visibleBrands.some((b) => b.id === x.brand) : hasCatK(x.act));
+    const sl = slides[s.slide % slides.length] || slidesAll[0];
     const go = (i) => this.setState({ slide: (i + slides.length) % slides.length });
     // شريط العلامات: العلامات الظاهرة والمفعّلة للشريط، بترتيب لوحة الإدارة.
     // كل نصف يحوي القائمة مكررة حتى يملأ الشاشات العريضة، والنصفان متطابقان لتكون نقطة إعادة الحركة غير مرئية.
@@ -732,7 +741,7 @@ class Component extends DCLogic {
       catCount: catList.length,
       catList: catList.map(card),
       rails,
-      slide2: s.slide === 1, slide3: s.slide === 2,
+      slide2: sl.n === 1, slide3: sl.n === 2,
       hasSlideArt: !!sl.art, slideArt: sl.art || '', slideArtAlt: sl.artAlt || '', slideArtPos: sl.artPos || 'center', slideArtBg: sl.artBg || 'transparent', slideArtFade: sl.artFade || 'none',
       slideKicker: sl.kicker, slideTitle: sl.title, slideText: sl.text,
       slideKickerColor: sl.dark ? '#C9A45C' : '#7A5C24',
@@ -741,8 +750,9 @@ class Component extends DCLogic {
       slideAction: sl.brand ? pickBrand(sl.brand) : pick(sl.act),
       prevSlide: () => go(s.slide - 1),
       nextSlide: () => go(s.slide + 1),
-      dots: slides.map((_, i) => ({ label: 'الشريحة ' + (i + 1), w: i === s.slide ? '28px' : '10px', bg: i === s.slide ? '#C9A45C' : 'rgba(247,243,234,.6)', pick: () => go(i) })),
+      dots: slides.map((_, i) => ({ label: 'الشريحة ' + (i + 1), w: i === s.slide % slides.length ? '28px' : '10px', bg: i === s.slide % slides.length ? '#C9A45C' : 'rgba(247,243,234,.6)', pick: () => go(i) })),
       pickWinter: pick('winter'),
+      hasWinter: hasCatK('winter'),
       hasDesarSpot: visibleBrands.some((b) => b.id === 'desar'),
       pickDesar: pickBrand('desar'),
       desarLabel: 'تسوق تشكيلة دسار (' + brandProducts('desar').length + ')',
@@ -776,7 +786,7 @@ class Component extends DCLogic {
       ...(() => {
         const v = s.view != null ? P.find((x) => x.id === s.view) : null;
         if (!v) return { viewOpen: false, viewName: '', viewImgs: [], viewMain: '', viewHasMain: false, viewBg: '', viewBrand: '', viewHasBrand: false, viewCat: '', viewTag: '', viewSoon: false, viewHasPrice: false, viewPrice: '', viewOld: '', viewHasOld: false, viewSizes: [], viewHasSizes: false, viewAddLabel: '', viewAdd: () => {}, viewMsg: '', viewFull: false, viewFavLabel: '', viewFav: () => {}, closeView: () => {} };
-        const imgs = [v.img, v.img2].filter(Boolean);
+        const imgs = R.images(v);
         const b = R.brandOf(v.id, allBrands, links);
         const close = () => this.setState({ view: null, viewMsg: '' });
         return {
