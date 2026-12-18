@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>لوحة الإدارة | الرجل الراقي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+<!-- لوحة الإدارة V2: الدخول عبر Supabase Auth، والصلاحيات تتحقق منها قاعدة البيانات (RLS + is_admin).
+     لا مفاتيح سرية هنا، ولا تُحفظ كلمة المرور في المتصفح. -->
+
+<header class="top">
+  <div class="brand">الرجل الراقي <small>لوحة الإدارة</small></div>
+  <div class="who" id="who" hidden>
+    <span id="whoEmail"></span>
+    <button type="button" class="btn ghost sm" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+</header>
+
+<main>
+  <!-- تنبيه الإعداد -->
+  <section class="card notice" id="cfgMissing" hidden>
+    لم يُضبط اتصال Supabase في <code>js/config.js</code>. لا يمكن تشغيل لوحة الإدارة بدونه.
+  </section>
+
+  <!-- الدخول -->
+  <section class="card login" id="loginView" hidden>
+    <h1>تسجيل الدخول</h1>
+    <form id="loginForm" autocomplete="on">
+      <label>البريد الإلكتروني
+        <input type="email" name="email" required autocomplete="username" dir="ltr">
+      </label>
+      <label>كلمة المرور
+        <input type="password" name="password" required autocomplete="current-password" dir="ltr">
+      </label>
+      <button class="btn" type="submit">دخول</button>
+      <p class="msg" id="loginMsg" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- التطبيق -->
+  <section id="appView" hidden>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="orders" class="on">الطلبات</button>
+      <button type="button" role="tab" data-tab="products">المنتجات</button>
+      <button type="button" role="tab" data-tab="brands">العلامات</button>
+      <button type="button" role="tab" data-tab="settings">الإعدادات والشحن والدفع</button>
+      <button type="button" role="tab" data-tab="coupons">الكوبونات</button>
+    </nav>
+
+    <!-- الطلبات -->
+    <div class="pane" data-pane="orders">
+      <div class="bar">
+        <input type="search" id="ordQ" placeholder="بحث برقم الطلب أو الجوال أو الاسم">
+        <select id="ordStatus"><option value="">كل الحالات</option></select>
+        <button type="button" class="btn ghost sm" id="ordReload">تحديث</button>
+      </div>
+      <p class="hint">الطلب الجديد يصل بحالة «بانتظار التأكيد». فتح العميل لواتساب لا يعني تأكيد الطلب ولا الدفع: غيّر الحالة بنفسك بعد التأكد.</p>
+      <div class="tbl-wrap"><table class="tbl" id="ordTbl">
+        <thead><tr><th>الرقم</th><th>التاريخ</th><th>العميل</th><th>المدينة</th><th>الإجمالي</th><th>الحالة</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="empty" id="ordEmpty" hidden>لا توجد طلبات.</p>
+    </div>
+
+    <!-- المنتجات -->
+    <div class="pane" data-pane="products" hidden>
+      <div class="bar">
+        <input type="search" id="prdQ" placeholder="بحث بالاسم أو الرقم">
+        <select id="prdStatus">
+          <option value="">كل الحالات</option>
+          <option value="active">ظاهر</option>
+          <option value="draft">مسودة</option>
+          <option value="archived">مؤرشف</option>
+        </select>
+        <select id="prdCat"><option value="">كل الأقسام</option></select>
+        <button type="button" class="btn sm" id="prdNew">منتج جديد</button>
+      </div>
+      <p class="count" id="prdCount"></p>
+      <div class="tbl-wrap"><table class="tbl" id="prdTbl">
+        <thead><tr><th></th><th>#</th><th>الاسم</th><th>القسم</th><th>العلامة</th><th>السعر</th><th>الحالة</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+
+    <!-- العلامات -->
+    <div class="pane" data-pane="brands" hidden>
+      <div class="bar"><button type="button" class="btn sm" id="brNew">علامة جديدة</button></div>
+      <p class="hint">لا تُرفع شعارات إلا الأصول المعتمدة من صاحب العلامة.</p>
+      <div class="tbl-wrap"><table class="tbl" id="brTbl">
+        <thead><tr><th>الشعار</th><th>المعرّف</th><th>الاسم</th><th>في الشريط</th><th>ظاهرة</th><th>الترتيب</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+
+    <!-- الإعدادات -->
+    <div class="pane" data-pane="settings" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>بيانات المتجر</h2>
+          <form id="setForm" class="stack"></form>
+        </div>
+        <div class="card">
+          <h2>طرق الشحن</h2>
+          <div id="shipList" class="stack"></div>
+          <button type="button" class="btn ghost sm" id="shipNew">إضافة طريقة شحن</button>
+          <h2>طرق الدفع</h2>
+          <p class="hint">لا توجد بوابة دفع إلكتروني في هذه المرحلة.</p>
+          <div id="payList" class="stack"></div>
+          <button type="button" class="btn ghost sm" id="payNew">إضافة طريقة دفع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الكوبونات -->
+    <div class="pane" data-pane="coupons" hidden>
+      <div class="bar"><button type="button" class="btn sm" id="cpNew">كوبون جديد</button></div>
+      <div class="tbl-wrap"><table class="tbl" id="cpTbl">
+        <thead><tr><th>الرمز</th><th>الخصم %</th><th>فعّال</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+
+<!-- نافذة التحرير العامة -->
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <header class="dlg-h"><h2 id="dlgTitle"></h2><button type="button" class="x" id="dlgClose" aria-label="إغلاق">×</button></header>
+    <div id="dlgBody"></div>
+    <p class="msg" id="dlgMsg" role="alert"></p>
+    <footer class="dlg-f" id="dlgFoot"></footer>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/vendor/supabase-2.120.1.js"></script>
+<script src="./admin.js"></script>
+</body>
+</html>
