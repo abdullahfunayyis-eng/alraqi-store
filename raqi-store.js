@@ -118,6 +118,12 @@
     var key = String(c.supabaseAnonKey || '');
     return /^https:\/\/[^\s]+$/.test(url) && key ? { url: url, key: key } : null;
   }
+  // المفتاح العام الجديد (sb_publishable_...) يُرسل في apikey فقط، والقديم (anon JWT) في apikey وAuthorization.
+  function sbHeaders(sb) {
+    var h = { apikey: sb.key, 'Content-Type': 'application/json' };
+    if (/^eyJ/.test(sb.key)) h.Authorization = 'Bearer ' + sb.key;
+    return h;
+  }
   function syncJson(method, url, headers, body) {
     var x = new XMLHttpRequest();
     x.open(method, url, false);
@@ -131,7 +137,7 @@
     if (sb) {
       try {
         var r = syncJson('POST', sb.url + '/rest/v1/rpc/get_catalog',
-          { apikey: sb.key, Authorization: 'Bearer ' + sb.key, 'Content-Type': 'application/json' }, '{}');
+          sbHeaders(sb), '{}');
         if (r && Array.isArray(r.products)) { catalog = r; catalogSource = 'supabase'; return; }
       } catch (e) {}
     }
