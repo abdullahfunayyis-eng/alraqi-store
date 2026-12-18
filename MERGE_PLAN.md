@@ -275,10 +275,17 @@
 
 - `robots.txt` و`sitemap.xml` يولّدهما `node scripts/build-sitemap.mjs`؛ المنتجات من `get_catalog` (المنشورة فقط) وإلا من products.json، مع صور كل منتج. أعد تشغيله بعد إضافة منتجات أو أرشفتها.
 - robots يمنع: لوحة الإدارة، admin.html، إتمام الطلب، حسابي، ومجلدات supabase/migration/scripts/tests.
-- النطاق في مكانين: `js/config.js` (siteUrl) ومُعامل `--site` للسكربت. القيمة الحالية https://alrajul-alraqi.netlify.app وتُغيّر عند ربط نطاق خاص.
+- النطاق في مكانين: `js/config.js` (siteUrl) ومُعامل `--site` للسكربت. القيمة الحالية https://alrajulalraqi.github.io (منظمة Alrajulalraqi على GitHub) وتُغيّر عند ربط نطاق خاص.
 - الرئيسية: عنوان ووصف، viewport، canonical، Open Graph، وبيانات منظّمة OnlineStore + WebSite.
 - صفحة المنتج: العنوان والوصف وcanonical وog:image وبيانات Product منظّمة (السعر بالريال والتوفر للمنتجات المسعّرة فقط) تُبنى من بيانات المتجر؛ المنتج غير الموجود أو المسودة noindex.
 - إتمام الطلب وحسابي: noindex. صفحات من نحن والشروط والخصوصية: canonical وog.
 - صور التصنيفات أصبحت lazy؛ جميع الصور لها alt.
 - معاينة GitHub Pages تبقى محجوبة عن محركات البحث (robots.txt خاص بها: Disallow: /).
 - قيد معروف: معاينة الروابط في واتساب لصفحة منتج بعينها تُظهر الشعار العام، لأن واتساب لا يشغّل JavaScript.
+
+## 11. مكان النشر النهائي
+
+- قرار المالك: المتجر النهائي على GitHub Pages في منظمة Alrajulalraqi: https://alrajulalraqi.github.io/ (مستودع Alrajulalraqi/alrajulalraqi.github.io).
+- حتى الاعتماد النهائي يعمل هذا العنوان معاينةً محجوبة عن محركات البحث (robots.txt: Disallow: /).
+- عند الإطلاق: استبدال robots.txt بالنسخة المولّدة من scripts/build-sitemap.mjs، ونقل المعاينة إلى مستودع منفصل.
+- موقع Netlify alrajul-alraqi خاص (يتطلب دخول الفريق) ولا يُستخدم.

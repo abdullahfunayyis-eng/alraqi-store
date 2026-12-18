@@ -9,4 +9,4 @@ Disallow: /migration/
 Disallow: /scripts/
 Disallow: /tests/
 
-Sitemap: https://alrajul-alraqi.netlify.app/sitemap.xml
+Sitemap: https://alrajulalraqi.github.io/sitemap.xml
