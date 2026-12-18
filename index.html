@@ -77,6 +77,9 @@ input{font-family:inherit}
 #top .hero-art-fade, #top .hero-ov { display: none; }
 #top .hero-body { height: auto !important; padding: 24px 20px 60px !important; }
 #top .hero-h1 { font-size: 36px !important; }
+#top.hero-wide { padding-top: calc(100vw * 736 / 1318); }
+#top.hero-wide .hero-art { height: calc(100vw * 736 / 1318); }
+#top.hero-wide .hero-nav { top: calc(100vw * 736 / 1318 / 2) !important; }
 #top .hero-nav { top: calc(min(100vw, 460px) / 2) !important; width: 42px !important; height: 42px !important; background: rgba(247,243,234,.85) !important; }
 }
 /* شريط العبارة المتحرك تحت شريط التصنيفات */
@@ -172,8 +175,7 @@ input{font-family:inherit}
 </section>
 </sc-if>
 
-<section id="top" aria-label="العروض الرئيسية" style="position: relative; height: 520px; background: #1B1A18; overflow: hidden">
-<video class="hv" src="{{heroVideo}}" poster="./assets/2e915c17fb298a0d0bfd7fdbd6612288.jpg" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" aria-label="فيديو عرض الشماغ"></video>
+<section id="top" class="{{heroClass}}" aria-label="العروض الرئيسية" style="position: relative; height: 520px; background: #1B1A18; overflow: hidden">
 <div class="hero-ov" style="position: absolute; inset: 0; background: linear-gradient(270deg, rgba(20,20,20,.94) 0%, rgba(20,20,20,.75) 45%, rgba(20,20,20,0) 72%)"></div>
 <sc-if value="{{slide2}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: linear-gradient(135deg, #2E241A, #141414); background-image: repeating-linear-gradient(135deg, rgba(201,164,92,.08) 0 2px, transparent 2px 26px)"></div>
@@ -183,7 +185,7 @@ input{font-family:inherit}
 </sc-if>
 <sc-if value="{{hasSlideArt}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: {{slideArtBg}}"></div>
-<img class="hero-art" src="{{slideArt}}" alt="{{slideArtAlt}}" style="object-position: {{slideArtPos}}">
+<img class="hero-art" src="{{slideArt}}" alt="{{slideArtAlt}}" style="object-position: {{slideArtPos}}; object-fit: {{slideArtFit}}">
 <div class="hero-art-fade" style="background: {{slideArtFade}}"></div>
 </sc-if>
 <div class="hero-body" style="position: relative; height: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center">
@@ -710,10 +712,9 @@ class Component extends DCLogic {
       return { title, items, prev: move(-1), next: move(1) };
     }).filter((r) => r.items.length > 0);
     const slidesAll = [
-      { kicker: '', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'red', dark: true },
+      { kicker: '', title: 'أناقة تليق بك', text: 'أشمغة وغتر وثياب مختارة بعناية لحضورك في كل مناسبة.', act: 'white', dark: false,
+        art: './assets/desar-white-banner.jpg', artAlt: 'إعلان شماغ دسار الأبيض من الرجل الراقي', artPos: 'center', artFit: 'contain', artBg: '#E6DCD3', artFade: 'none', wide: true },
       { kicker: 'تشكيلة الشتاء', title: 'دفء بأناقة', text: 'الشال والجاكيت والفروة، بخامات فاخرة لأيام الشتاء.', act: 'winter', dark: true },
-      { kicker: 'الشماغ الأحمر والأبيض', title: 'كسرة تدوم', text: 'نقشات كلاسيكية وأقمشة تحافظ على شكلها طوال اليوم.', act: 'red', dark: false,
-        art: './assets/shemagh-red-model.jpg', artAlt: 'رجل يرتدي شماغاً أحمر وثوباً أبيض', artPos: 'center 20%', artBg: '#F4EFE6', artFade: 'linear-gradient(270deg, rgba(244,239,230,1) 48%, rgba(244,239,230,0) 70%)' },
       { kicker: 'دسار 1999', title: 'الشماغ الذي يليق بمقامك', text: 'تشكيلة دسار من الأشمغة الحمراء والبيضاء — قريباً في المتجر.', brand: 'desar', dark: true,
         art: './assets/desar-red.jpg', artAlt: 'إعلان شماغ دسار الأبيض', artPos: 'center top', artBg: 'linear-gradient(135deg, #8E1238, #3B0818)', artFade: 'linear-gradient(270deg, rgba(59,8,24,1) 48%, rgba(59,8,24,0) 70%)' }
     ];
@@ -783,8 +784,8 @@ class Component extends DCLogic {
       catCount: catList.length,
       catList: catList.map(card),
       rails,
-      slide2: sl.n === 1, slide3: sl.n === 2,
-      hasSlideArt: !!sl.art, slideArt: sl.art || '', slideArtAlt: sl.artAlt || '', slideArtPos: sl.artPos || 'center', slideArtBg: sl.artBg || 'transparent', slideArtFade: sl.artFade || 'none',
+      slide2: sl.n === 1, slide3: false,
+      hasSlideArt: !!sl.art, slideArt: sl.art || '', slideArtAlt: sl.artAlt || '', slideArtPos: sl.artPos || 'center', slideArtFit: sl.artFit || 'cover', heroClass: sl.wide ? 'hero-wide' : '', slideArtBg: sl.artBg || 'transparent', slideArtFade: sl.artFade || 'none',
       slideKicker: sl.kicker, hasKicker: !!sl.kicker, slideTitle: sl.title, slideText: sl.text,
       slideKickerColor: sl.dark ? '#C9A45C' : '#7A5C24',
       slideTitleColor: sl.dark ? '#F7F3EA' : '#141414',
