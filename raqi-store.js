@@ -108,18 +108,36 @@
     } catch (e) {}
   })();
 
-  // كتالوج المتجر المنشور (products.json): المنتجات والعلامات والإعدادات كما حفظها المدير من admin.html.
-  // يُقرأ قبل رسم الصفحة حتى يرى كل زائر الأسعار نفسها. إن تعذّر تحميله تعمل الصفحة بالبيانات المضمّنة.
+  // كتالوج المتجر: من Supabase (rpc/get_catalog) إن ضُبط js/config.js، وإلا من products.json.
+  // يُقرأ قبل رسم الصفحة حتى يرى كل زائر الأسعار نفسها. إن تعذّر الاثنان تعمل الصفحة بالبيانات المضمّنة.
   var catalog = null;
+  var catalogSource = null;
+  function supabaseConfig() {
+    var c = window.RAQI_CONFIG || {};
+    var url = String(c.supabaseUrl || '').replace(/\/+$/, '');
+    var key = String(c.supabaseAnonKey || '');
+    return /^https:\/\/[^\s]+$/.test(url) && key ? { url: url, key: key } : null;
+  }
+  function syncJson(method, url, headers, body) {
+    var x = new XMLHttpRequest();
+    x.open(method, url, false);
+    Object.keys(headers || {}).forEach(function (h) { x.setRequestHeader(h, headers[h]); });
+    x.send(body == null ? null : body);
+    if (x.status >= 200 && x.status < 300 || (x.status === 0 && x.responseText)) return JSON.parse(x.responseText);
+    return null;
+  }
   (function loadCatalog() {
+    var sb = supabaseConfig();
+    if (sb) {
+      try {
+        var r = syncJson('POST', sb.url + '/rest/v1/rpc/get_catalog',
+          { apikey: sb.key, Authorization: 'Bearer ' + sb.key, 'Content-Type': 'application/json' }, '{}');
+        if (r && Array.isArray(r.products)) { catalog = r; catalogSource = 'supabase'; return; }
+      } catch (e) {}
+    }
     try {
-      var x = new XMLHttpRequest();
-      x.open('GET', 'products.json?t=' + Date.now(), false);
-      x.send(null);
-      if (x.status >= 200 && x.status < 300 || (x.status === 0 && x.responseText)) {
-        var j = JSON.parse(x.responseText);
-        if (j && Array.isArray(j.products)) catalog = j;
-      }
+      var j = syncJson('GET', 'products.json?t=' + Date.now());
+      if (j && Array.isArray(j.products)) { catalog = j; catalogSource = 'file'; }
     } catch (e) { catalog = null; }
   })();
   function catalogLinks() {
@@ -146,6 +164,10 @@
 
   window.RaqiStore = {
     CATALOG: CATALOG,
+    /** مصدر الكتالوج: 'supabase' أو 'file' أو null (البيانات المضمّنة). */
+    catalogSource: function () { return catalogSource; },
+    /** إعدادات Supabase العامة (الرابط ومفتاح anon) أو null إن لم تُضبط. */
+    supabase: supabaseConfig,
     SHOE_SIZES: SHOE_SIZES,
     /** منتجات products.json الظاهرة للزوار (بدون المسودات)، وإلا null فتستخدم الصفحة بياناتها المضمّنة. */
     catalogProducts: function () { return catalog ? clone(catalog.products.filter(isPublic)) : null; },
