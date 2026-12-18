@@ -9,6 +9,6 @@
  * إن تُرك الحقلان فارغين يعمل المتجر من products.json كما هو.
  */
 window.RAQI_CONFIG = {
-  supabaseUrl: '',      // مثال: https://xxxxxxxx.supabase.co
+  supabaseUrl: 'https://kxqtgcnbzwqepicjjjoh.supabase.co',
   supabaseAnonKey: 'sb_publishable_vRrayvuwFxmDkx6WclLveg_xUCcfjwf'   // المفتاح العام فقط: Publishable key (sb_publishable_...) أو anon القديم
 };
