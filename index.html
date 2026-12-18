@@ -38,7 +38,9 @@ input{font-family:inherit}
 .bq-btn:hover,.bq-btn:focus-visible{color:#FFFFFF;letter-spacing:3.6px;outline:none}
 .bq-btn:focus-visible{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#C9A45C}
 .bq-sep{color:#C9A45C;font-size:8px;opacity:.85}
-@media(max-width:640px){.bq-btn{font-size:14px;letter-spacing:2px;min-height:48px}.bq-item{gap:20px;padding-left:20px}.bq::before,.bq::after{width:32px}}
+.bq-logo{display:block;height:40px;margin:10px 0;width:auto;max-width:120px;object-fit:contain;padding:6px 12px;background:#F7F3EA;border-radius:8px;box-sizing:content-box;transition:transform .3s ease}
+.bq-btn:hover .bq-logo,.bq-btn:focus-visible .bq-logo{transform:scale(1.06)}
+@media(max-width:640px){.bq-logo{height:34px;max-width:96px;padding:5px 9px}.bq-btn{font-size:14px;letter-spacing:2px;min-height:48px}.bq-item{gap:20px;padding-left:20px}.bq::before,.bq::after{width:32px}}
 @media(prefers-reduced-motion:reduce){
 .mq-track{animation:none}
 .bq-track{animation:none;width:auto;justify-content:center}
@@ -125,7 +127,7 @@ input{font-family:inherit}
 <sc-for list="{{tickerHalves}}" as="h" hint-placeholder-count="2">
 <div class="bq-half" aria-hidden="{{h.hidden}}">
 <sc-for list="{{h.items}}" as="b" hint-placeholder-count="8">
-<span class="{{b.cls}}"><button class="bq-btn" onClick="{{b.pick}}" tabindex="{{h.tab}}" dir="auto" aria-label="{{b.label}}">{{b.name}}</button><span class="bq-sep" aria-hidden="true">◆</span></span>
+<span class="{{b.cls}}"><button class="bq-btn" onClick="{{b.pick}}" tabindex="{{h.tab}}" dir="auto" aria-label="{{b.label}}"><img class="bq-logo" src="{{b.logo}}" alt="{{b.name}}" loading="lazy" decoding="async"></button><span class="bq-sep" aria-hidden="true">◆</span></span>
 </sc-for>
 </div>
 </sc-for>
@@ -687,10 +689,10 @@ class Component extends DCLogic {
     const go = (i) => this.setState({ slide: (i + slides.length) % slides.length });
     // شريط العلامات: العلامات الظاهرة والمفعّلة للشريط، بترتيب لوحة الإدارة.
     // كل نصف يحوي القائمة مكررة حتى يملأ الشاشات العريضة، والنصفان متطابقان لتكون نقطة إعادة الحركة غير مرئية.
-    const tickerBrands = visibleBrands.filter((b) => b.ticker !== false);
+    const tickerBrands = visibleBrands.filter((b) => b.ticker !== false && b.logo); // الشريط يعرض الشعارات المعتمدة فقط، بلا أسماء
     const reps = tickerBrands.length ? Math.max(1, Math.ceil(12 / tickerBrands.length)) : 0;
     const half = [];
-    for (let r = 0; r < reps; r++) tickerBrands.forEach((b) => half.push({ name: b.name, label: 'عرض منتجات ' + b.name, pick: pickBrand(b.id), cls: r === 0 ? 'bq-item' : 'bq-item bq-rep' }));
+    for (let r = 0; r < reps; r++) tickerBrands.forEach((b) => half.push({ name: b.name, logo: b.logo, label: 'عرض منتجات ' + b.name, pick: pickBrand(b.id), cls: r === 0 ? 'bq-item' : 'bq-item bq-rep' }));
     const tickerHalves = [{ hidden: 'false', tab: '0', items: half }, { hidden: 'true', tab: '-1', items: half }];
     const tilesAll = visibleBrands.map((b) => {
       const n = brandProducts(b.id).length;
