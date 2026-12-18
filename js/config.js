@@ -10,5 +10,5 @@
  */
 window.RAQI_CONFIG = {
   supabaseUrl: '',      // مثال: https://xxxxxxxx.supabase.co
-  supabaseAnonKey: ''   // المفتاح العام فقط: Publishable key (sb_publishable_...) أو anon القديم
+  supabaseAnonKey: 'sb_publishable_vRrayvuwFxmDkx6WclLveg_xUCcfjwf'   // المفتاح العام فقط: Publishable key (sb_publishable_...) أو anon القديم
 };
