@@ -1,0 +1,2 @@
+# لا تُنشر ملفات أدوات التطوير مع الموقع (git archive)
+.claude export-ignore
