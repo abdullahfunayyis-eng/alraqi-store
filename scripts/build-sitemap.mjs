@@ -2,8 +2,9 @@
 /*
  * يولّد sitemap.xml و robots.txt للموقع الرسمي.
  *
- * مصدر المنتجات: قاعدة البيانات (get_catalog) بالمفتاح العام إن أمكن الاتصال بها،
- * وإلا products.json. تدخل الخريطة المنتجات المنشورة فقط (status = active).
+ * مصدر المنتجات: قاعدة البيانات (get_catalog) بالمفتاح العام. إن تعذّر الاتصال يتوقف السكربت
+ * ولا يكتب شيئاً (products.json فيه مسودات وبيانات قديمة، ولا يُستخدم إلا بطلب صريح --file).
+ * تدخل الخريطة المنتجات المنشورة فقط (status = active).
  *
  * الاستخدام:
  *   node scripts/build-sitemap.mjs                # النطاق من js/config.js (siteUrl)
@@ -36,8 +37,9 @@ async function loadCatalog() {
       if (key.startsWith('eyJ')) headers.Authorization = 'Bearer ' + key;
       const r = await fetch(url.replace(/\/+$/, '') + '/rest/v1/rpc/get_catalog', { method: 'POST', headers, body: '{}' });
       if (r.ok) { const c = await r.json(); if (c && Array.isArray(c.products)) return { c, src: 'supabase' }; }
-      console.warn('تعذّر القراءة من قاعدة البيانات (' + r.status + ')، سأستخدم products.json');
-    } catch (e) { console.warn('تعذّر الاتصال بقاعدة البيانات، سأستخدم products.json'); }
+      console.error('تعذّر القراءة من قاعدة البيانات (' + r.status + '). لم يُكتب أي ملف.');
+    } catch (e) { console.error('تعذّر الاتصال بقاعدة البيانات. لم يُكتب أي ملف.'); }
+    process.exit(1);
   }
   return { c: JSON.parse(readFileSync(join(root, 'products.json'), 'utf8')), src: 'products.json' };
 }

@@ -1,2 +1,25 @@
-# لا تُنشر ملفات أدوات التطوير مع الموقع (git archive)
+# ملفات التطوير: تبقى في المستودع ولا تُنشر مع الموقع.
+# النشر يتم بـ git archive (scripts/build-public.sh)، وهو يحترم export-ignore.
+
+# أدوات وإعدادات التطوير
 .claude export-ignore
+.netlify export-ignore
+.gitattributes export-ignore
+
+# بيانات قديمة فيها مسودات (المرجع الوحيد للمتجر هو Supabase)
+products.json export-ignore
+
+# قاعدة البيانات والاختبارات والسكربتات والترحيل
+supabase export-ignore
+tests export-ignore
+scripts export-ignore
+migration export-ignore
+
+# الوثائق الداخلية
+*.md export-ignore
+
+# مصدر التصميم المكرر لـ index.html (غير مرتبط من أي صفحة)
+Main.dc.html export-ignore
+
+# لوحة الإدارة القديمة (تحفظ مفتاح GitHub في المتصفح). اللوحة المعتمدة: admin/
+admin.html export-ignore

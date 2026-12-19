@@ -111,8 +111,9 @@
     } catch (e) {}
   })();
 
-  // كتالوج المتجر: من Supabase (rpc/get_catalog) إن ضُبط js/config.js، وإلا من products.json.
-  // يُقرأ قبل رسم الصفحة حتى يرى كل زائر الأسعار نفسها. إن تعذّر الاثنان تعمل الصفحة بالبيانات المضمّنة.
+  // كتالوج المتجر: من Supabase (rpc/get_catalog) إن ضُبط js/config.js. قاعدة البيانات هي المصدر الوحيد للأسعار:
+  // إن تعذّر الاتصال لا يُستخدم products.json ولا البيانات المضمّنة (أسعارها قديمة)، فتعرض الصفحات رسالة
+  // «تعذّر تحميل المنتجات والأسعار» ويتوقف الشراء (catalogDown). products.json للتطوير المحلي فقط (بدون config).
   var catalog = null;
   var catalogSource = null;
   function supabaseConfig() {
@@ -141,8 +142,9 @@
       try {
         var r = syncJson('POST', sb.url + '/rest/v1/rpc/get_catalog',
           sbHeaders(sb), '{}');
-        if (r && Array.isArray(r.products)) { catalog = r; catalogSource = 'supabase'; return; }
+        if (r && Array.isArray(r.products)) { catalog = r; catalogSource = 'supabase'; }
       } catch (e) {}
+      return; // لا احتياط بأسعار قديمة
     }
     try {
       var j = syncJson('GET', 'products.json?t=' + Date.now());
@@ -178,10 +180,12 @@
     CATALOG: CATALOG,
     /** مصدر الكتالوج: 'supabase' أو 'file' أو null (البيانات المضمّنة). */
     catalogSource: function () { return catalogSource; },
+    /** تعذّر تحميل الكتالوج والأسعار الصحيحة: تُخفى الأسعار ويتوقف الشراء. */
+    catalogDown: function () { return !catalog; },
     /** إعدادات Supabase العامة (الرابط ومفتاح anon) أو null إن لم تُضبط. */
     supabase: supabaseConfig,
     SHOE_SIZES: SHOE_SIZES,
-    /** منتجات products.json الظاهرة للزوار (بدون المسودات)، وإلا null فتستخدم الصفحة بياناتها المضمّنة. */
+    /** منتجات الكتالوج الظاهرة للزوار (بدون المسودات)، أو null إن تعذّر التحميل (catalogDown). */
     catalogProducts: function () { return catalog ? clone(catalog.products.filter(isPublic)) : null; },
     /** كل المنتجات بما فيها المسودات (للوحة الإدارة فقط). */
     catalogAll: function () { return catalog ? clone(catalog.products) : null; },

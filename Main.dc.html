@@ -207,6 +207,20 @@ input{font-family:inherit}
 </div>
 </section>
 
+<sc-if value="{{catalogDown}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="max-width: 1320px; margin: 24px auto 0; padding: 0 20px">
+<div style="background: #FFFFFF; border: 1px solid #E5C9C9; border-radius: 16px; padding: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font-weight: 800; font-size: 17px; color: #9B2C2C">تعذّر تحميل المنتجات والأسعار الآن</div>
+<div style="font-size: 14px; color: #3A3630; line-height: 1.8; margin-top: 4px">لا نعرض أسعاراً قد تكون قديمة، والطلب متوقف مؤقتاً. أعد المحاولة بعد قليل، أو تواصل معنا عبر واتساب.</div>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button onClick="{{retryCatalog}}" style="min-height: 46px; border: 0; border-radius: 999px; background: #141414; color: #F7F3EA; padding: 0 22px; font-weight: 700; font-size: 15px">إعادة المحاولة</button>
+<a href="{{downWa}}" target="_blank" rel="noopener" style="min-height: 46px; border: 1px solid #C9A45C; border-radius: 999px; color: #141414; padding: 0 22px; font-weight: 700; font-size: 15px; display: flex; align-items: center">تواصل عبر واتساب</a>
+</div>
+</div>
+</div>
+</sc-if>
 <section style="max-width: 1320px; margin: 0 auto; padding: 56px 20px 16px">
 <h2 style="margin: 0 0 24px; font-family: 'Almarai', sans-serif; font-size: 32px; text-align: center">تسوق حسب التصنيف</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 12px">
@@ -509,7 +523,7 @@ input{font-family:inherit}
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <div style="font-weight: 700; font-size: 14px">{{ci.name}}</div>
 <sc-if value="{{ci.hasOpts}}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; color: #6B655A">{{ci.opts}}</div></sc-if>
-<div style="font-size: 13px; color: #6B655A">{{ci.price}} ر.س</div>
+<div style="font-size: 13px; color: #6B655A">{{ci.priceText}}</div>
 <div style="display: flex; align-items: center; gap: 8px">
 <button onClick="{{ci.dec}}" aria-label="إنقاص" style="width: 34px; height: 34px; border-radius: 17px; border: 1px solid #CFC5AE; background: #FFFFFF; font-size: 16px">−</button>
 <span style="min-width: 20px; text-align: center; font-weight: 700">{{ci.qty}}</span>
@@ -529,11 +543,16 @@ input{font-family:inherit}
 <sc-if value="{{couponMsg}}" hint-placeholder-val="{{ false }}">
 <div style="font-size: 13px; color: #7A5C24">{{couponMsg}}</div>
 </sc-if>
+<sc-if value="{{pricesUp}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; justify-content: space-between"><span>المجموع الفرعي</span><span>{{subtotal}} ر.س</span></div>
 <div style="display: flex; justify-content: space-between"><span>الخصم</span><span>− {{discount}} ر.س</span></div>
 <div style="display: flex; justify-content: space-between"><span>الشحن</span><span>{{shipping}} ر.س</span></div>
 <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; padding-top: 6px; border-top: 1px dashed #CFC5AE"><span>الإجمالي</span><span>{{total}} ر.س</span></div>
-<sc-if value="{{cartHasItems}}" hint-placeholder-val="{{ true }}">
+</sc-if>
+<sc-if value="{{cartDown}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="font-size: 13px; color: #9B2C2C; line-height: 1.8; text-align: center">تعذّر تحميل الأسعار الحالية، فإتمام الطلب متوقف مؤقتاً. أعد المحاولة بعد قليل.</div>
+</sc-if>
+<sc-if value="{{cartCanCheckout}}" hint-placeholder-val="{{ true }}">
 <a href="Checkout.dc.html" style="margin-top: 6px; background: #141414; color: #F7F3EA; border-radius: 999px; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"></path></svg>إتمام الطلب عبر واتساب</a>
 <div style="font-size: 12px; color: #6B655A; text-align: center">يُتفق على الدفع والتوصيل في محادثة واتساب بعد تأكيد الطلب</div>
 </sc-if>
@@ -555,6 +574,8 @@ class Component extends DCLogic {
   data() {
     const live = window.RaqiStore.catalogProducts();
     if (live) return live.map((p) => ({ ...p, k: p.k || [], f: p.f || [], bg: p.bg || '#F2EEE8', soon: !(Number(p.price) > 0), price: Number(p.price) > 0 ? Number(p.price) : null, old: Number(p.old) > 0 ? Number(p.old) : null }));
+    // تعذّر تحميل الكتالوج: لا تُعرض البيانات المضمّنة أدناه لأن أسعارها قديمة (تبقى في الملف مرجعاً فقط).
+    if (window.RaqiStore.catalogDown()) return [];
     const red = 'repeating-linear-gradient(0deg,rgba(158,27,27,.9) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#9E1B1B 0 6px,#F4EFE6 6px 14px)';
     const white = 'repeating-linear-gradient(0deg,rgba(210,205,195,.7) 0 6px,transparent 6px 14px),repeating-linear-gradient(90deg,#D2CDC3 0 6px,#FFFFFF 6px 14px)';
     return [
@@ -738,12 +759,14 @@ class Component extends DCLogic {
     const activeBrand = s.brand ? allBrands.find((b) => b.id === s.brand) : null;
     const q = s.query.trim();
     const matches = q ? P.filter((p) => (p.name + ' ' + p.cat + ' ' + brandName(p)).toLowerCase().includes(q.toLowerCase())).slice(0, 5) : [];
+    const down = R.catalogDown();
     const cartItems = Object.keys(s.cart).filter((key) => s.cart[key] && s.cart[key].qty > 0).map((key) => {
       const line = s.cart[key];
       const p = P.find((x) => x.id === Number(line.id)) || {};
       const qty = line.qty;
       const opts = [line.size ? 'المقاس: ' + line.size : '', line.color ? 'اللون: ' + line.color : ''].filter(Boolean).join(' · ');
-      return { name: p.name || line.name, price: p.price || line.price, bg: p.bg || '#1B1A18', qty, opts, hasOpts: !!opts, inc: () => this.setQty(key, qty + 1), dec: () => this.setQty(key, qty - 1), remove: () => this.setQty(key, 0) };
+      const price = p.price || line.price;
+      return { name: p.name || line.name, price, priceText: down ? 'السعر غير متاح الآن' : price + ' ر.س', bg: p.bg || '#1B1A18', qty, opts, hasOpts: !!opts, inc: () => this.setQty(key, qty + 1), dec: () => this.setQty(key, qty - 1), remove: () => this.setQty(key, 0) };
     });
     const subtotal = cartItems.reduce((a, c) => a + c.price * c.qty, 0);
     const discount = s.couponOk ? Math.round(subtotal * R.couponPct(s.coupon) / 100) : 0;
@@ -864,6 +887,12 @@ class Component extends DCLogic {
       cartItems,
       cartEmpty: cartItems.length === 0,
       cartHasItems: cartItems.length > 0,
+      cartCanCheckout: cartItems.length > 0 && !down,
+      cartDown: cartItems.length > 0 && down,
+      pricesUp: !down,
+      catalogDown: down,
+      downWa: R.waUrl('السلام عليكم، أرغب بالاستفسار عن منتجات متجر الرجل الراقي.'),
+      retryCatalog: () => { try { location.reload(); } catch (e) {} },
       coupon: s.coupon,
       onCoupon: (e) => this.setState({ coupon: e.target.value }),
       applyCoupon: () => {

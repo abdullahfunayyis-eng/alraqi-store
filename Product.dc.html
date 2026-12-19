@@ -40,6 +40,17 @@ button{font-family:inherit;cursor:pointer}
 </header>
 <main id="main">
 
+<sc-if value="{{down}}" hint-placeholder-val="{{ false }}">
+<section role="alert" style="max-width: 720px; margin: 0 auto; padding: 96px 20px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center">
+<h1 style="margin: 0; font-size: 32px">تعذّر تحميل بيانات المنتج</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.9; color: #3A3630">لا نعرض أسعاراً قد تكون قديمة، والطلب متوقف مؤقتاً. أعد المحاولة بعد قليل، أو تواصل معنا عبر واتساب.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{retry}}" style="min-height: 48px; border: 0; background: #141414; color: #F7F3EA; border-radius: 999px; padding: 0 28px; font-weight: 700; font-size: 16px">إعادة المحاولة</button>
+<a href="{{footWa}}" target="_blank" rel="noopener" style="min-height: 48px; border: 1px solid #C9A45C; color: #141414; border-radius: 999px; padding: 0 28px; font-weight: 700; display: flex; align-items: center">تواصل عبر واتساب</a>
+</div>
+</section>
+</sc-if>
+
 <sc-if value="{{missing}}" hint-placeholder-val="{{ false }}">
 <section style="max-width: 720px; margin: 0 auto; padding: 96px 20px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center">
 <h1 style="margin: 0; font-size: 32px">المنتج غير متوفر</h1>
@@ -208,9 +219,13 @@ class Component extends DCLogic {
     const all = (R.catalogProducts() || []).map((p) => R.applyPrice({ ...p, k: p.k || [], soon: !(Number(p.price) > 0), price: Number(p.price) > 0 ? Number(p.price) : null, old: Number(p.old) > 0 ? Number(p.old) : null }, prices));
     const cartCount = Object.values(R.getCart()).reduce((a, l) => a + (l && l.qty > 0 ? l.qty : 0), 0);
     const v = this.product(all);
+    if (R.catalogDown()) {
+      try { document.title = 'تعذّر تحميل المنتج — الرجل الراقي'; if (!document.querySelector('meta[name="robots"]')) { const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r); } } catch (e) {}
+      return { cartCount, down: true, missing: false, found: false, footWa: R.waUrl(''), retry: () => { try { location.reload(); } catch (e) {} } };
+    }
     if (!v) {
       try { document.title = 'المنتج غير متوفر — الرجل الراقي'; if (!document.querySelector('meta[name="robots"]')) { const r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r); } } catch (e) {}
-      return { cartCount, missing: true, found: false, footWa: R.waUrl('') };
+      return { cartCount, down: false, missing: true, found: false, footWa: R.waUrl('') };
     }
     const brand = R.brandOf(v.id, R.getBrands(), R.getLinks());
     const imgs = R.images(v);
@@ -229,7 +244,7 @@ class Component extends DCLogic {
       this.seo(v, brand, imgs, m.content);
     } catch (e) {}
     return {
-      cartCount, missing: false, found: true, footWa: R.waUrl(''),
+      cartCount, down: false, missing: false, found: true, footWa: R.waUrl(''),
       name: v.name, cat: v.cat, bg: v.bg || '#F4F1EC',
       kicker: [v.cat, brand && brand.name].filter(Boolean).join(' · '),
       hasImg: imgs.length > 0, mainImg: imgs[cur] || '', mainAlt: v.name + (imgs.length > 1 ? ' — صورة ' + (cur + 1) : ''),

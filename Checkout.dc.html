@@ -34,6 +34,12 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 20px 72px">
 <h1 style="margin: 0 0 6px; font-family: 'Almarai', sans-serif; font-size: 36px">إتمام الطلب</h1>
 <p style="margin: 0 0 24px; font-size: 14px; color: #6B655A; line-height: 1.8">أكمل بياناتك، وسنفتح لك محادثة واتساب مع المتجر تحتوي تفاصيل طلبك جاهزة للإرسال. لا يُدفع أي مبلغ في هذه الصفحة.</p>
+<sc-if value="{{down}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="background: #FFFFFF; border: 1px solid #E5C9C9; border-radius: 18px; padding: 20px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 24px">
+<div style="flex: 1 1 300px; min-width: 0"><div style="font-weight: 800; font-size: 17px; color: #9B2C2C">تعذّر تحميل الأسعار الحالية</div><div style="font-size: 14px; color: #3A3630; line-height: 1.8; margin-top: 4px">إتمام الطلب متوقف مؤقتاً حتى لا يُعرض سعر قديم. أعد المحاولة بعد قليل، أو تواصل معنا عبر واتساب.</div></div>
+<button onClick="{{retry}}" style="min-height: 46px; border: 0; border-radius: 999px; background: #141414; color: #F7F3EA; padding: 0 22px; font-weight: 700; font-size: 15px">إعادة المحاولة</button>
+</div>
+</sc-if>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
 <div style="background: #FFFFFF; border-radius: 18px; padding: 40px 20px; text-align: center; display: flex; flex-direction: column; gap: 14px; align-items: center; margin-bottom: 24px">
 <div style="font-size: 17px; font-weight: 700">سلتك فارغة</div>
@@ -81,13 +87,13 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <aside style="flex: 1 1 340px; min-width: 0; background: #141414; color: #F7F3EA; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
 <h2 style="margin: 0 0 6px; font-size: 20px; color: #C9A45C">ملخص الطلب</h2>
 <sc-for list="{{items}}" as="i" hint-placeholder-count="2">
-<div style="display: flex; justify-content: space-between; gap: 10px"><span>{{i.name}} × {{i.qty}}<sc-if value="{{i.hasOpts}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 12px; color: #BDB6A6">{{i.opts}}</span></sc-if></span><span style="white-space: nowrap">{{i.sum}} ر.س</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px"><span>{{i.name}} × {{i.qty}}<sc-if value="{{i.hasOpts}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 12px; color: #BDB6A6">{{i.opts}}</span></sc-if></span><span style="white-space: nowrap">{{i.sumText}}</span></div>
 </sc-for>
-<div style="border-top: 1px solid #3A3630; padding-top: 12px; display: flex; justify-content: space-between"><span>المجموع الفرعي</span><span>{{subtotal}} ر.س</span></div>
+<div style="border-top: 1px solid #3A3630; padding-top: 12px; display: flex; justify-content: space-between"><span>المجموع الفرعي</span><span>{{subtotalText}}</span></div>
 <sc-if value="{{discount}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; justify-content: space-between"><span>الخصم ({{couponCode}})</span><span>− {{discount}} ر.س</span></div>
 </sc-if>
-<div style="display: flex; justify-content: space-between"><span>الشحن</span><span>{{shipFee}} ر.س</span></div>
+<div style="display: flex; justify-content: space-between"><span>الشحن</span><span>{{shipText}}</span></div>
 <sc-if value="{{freeShip}}" hint-placeholder-val="{{ false }}">
 <div style="color: #9FD3B4; font-size: 13px">شحن مجاني لطلبك</div>
 </sc-if>
@@ -95,7 +101,7 @@ button,input,select{font-family:inherit}button{cursor:pointer}
 <div style="color: #BDB6A6; font-size: 13px">أضف {{freeLeft}} ر.س للحصول على شحن مجاني</div>
 </sc-if>
 <sc-if value="{{hasVat}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; color: #BDB6A6; font-size: 13px"><span>شامل ضريبة القيمة المضافة 15%</span><span>{{vat}} ر.س</span></div></sc-if>
-<div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; border-top: 1px dashed #4A463F; padding-top: 12px"><span>الإجمالي</span><span>{{total}} ر.س</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: 700; border-top: 1px dashed #4A463F; padding-top: 12px"><span>الإجمالي</span><span>{{totalText}}</span></div>
 <sc-if value="{{err}}" hint-placeholder-val="{{ false }}">
 <div role="alert" style="background: #3A1E1E; color: #F2C6C6; border-radius: 10px; padding: 10px 12px; font-size: 13px">{{err}}</div>
 </sc-if>
@@ -161,8 +167,10 @@ class Component extends DCLogic {
     // السعر يُحدَّث من الكتالوج المنشور (الخادم يحسب الإجمالي النهائي من قاعدة البيانات على أي حال).
     const items = Object.keys(cart).map((k) => cart[k]).filter((l) => l && l.qty > 0).map((l) => {
       const cur = R.currentPrice(l.id);
-      return cur === undefined ? { ...l, ok: true } : { ...l, price: cur == null ? l.price : cur, ok: cur != null };
+      // cur === undefined: تعذّر تحميل الكتالوج، فلا يُعتمد السعر المحفوظ في السلة.
+      return cur === undefined ? { ...l, ok: false } : { ...l, price: cur == null ? l.price : cur, ok: cur != null };
     });
+    const down = R.catalogDown();
     const unavailable = items.filter((i) => !i.ok);
     const ok = items.filter((i) => i.ok);
     const shipDefs = R.shippingMethods();
@@ -177,20 +185,23 @@ class Component extends DCLogic {
     const shipFee = ok.length && !freeShip ? shipDef.fee : 0;
     const total = subtotal - discount + shipFee;
     const set = (k) => (e) => this.setState({ [k]: e.target.value });
-    const optsOf = (i) => [i.size ? 'المقاس: ' + i.size : '', i.color ? 'اللون: ' + i.color : '', i.ok ? '' : 'غير متاح حالياً — احذفه من السلة'].filter(Boolean).join(' · ');
+    const optsOf = (i) => [i.size ? 'المقاس: ' + i.size : '', i.color ? 'اللون: ' + i.color : '', i.ok || down ? '' : 'غير متاح حالياً — احذفه من السلة'].filter(Boolean).join(' · ');
+    const sar = (n) => down ? '—' : n + ' ر.س';
     const contact = R.waUrl('السلام عليكم، لدي استفسار عن طلب من متجر الرجل الراقي.');
     return {
       notDone: !s.done, done: s.done,
       empty: items.length === 0,
+      down, retry: () => { try { location.reload(); } catch (e) {} },
+      subtotalText: sar(subtotal), shipText: sar(shipFee), totalText: sar(total),
       name: s.name, phone: s.phone, city: s.city, street: s.street, nat: s.nat, note: s.note,
       onName: set('name'), onPhone: set('phone'), onCity: set('city'), onStreet: set('street'), onNat: set('nat'), onNote: set('note'),
       ships: shipDefs.map((d) => ({ label: d.label, fee: d.fee, style: opt(d.key === s.ship), pick: () => this.setState({ ship: d.key }) })),
       pays: payDefs.map((d) => ({ label: d.label, style: opt(d.key === s.pay) + '; justify-content: center; font-weight: 700', pick: () => this.setState({ pay: d.key }) })),
-      items: items.map((i) => { const o = optsOf(i); return { name: i.name, qty: i.qty, sum: i.price * i.qty, opts: o, hasOpts: !!o }; }),
+      items: items.map((i) => { const o = optsOf(i); return { name: i.name, qty: i.qty, sumText: down ? '—' : (i.price * i.qty) + ' ر.س', opts: o, hasOpts: !!o }; }),
       subtotal, shipFee, total, discount, couponCode,
       showFreeLeft: freeOver > 0 && !freeShip && ok.length > 0, freeShip,
       freeLeft: Math.max(0, freeOver - (subtotal - discount)),
-      vat: Math.round(total * 15 / 115), hasVat: R.hasVat(),
+      vat: Math.round(total * 15 / 115), hasVat: R.hasVat() && !down,
       err: s.err,
       showContact: !!s.err && s.server,
       contactHref: contact,
@@ -201,6 +212,7 @@ class Component extends DCLogic {
       localDone: s.done && !s.server,
       place: () => {
         if (s.busy) return;
+        if (down) { this.setState({ err: 'تعذّر تحميل الأسعار الحالية، فإتمام الطلب متوقف مؤقتاً. أعد المحاولة بعد قليل.' }); return; }
         if (!items.length) { this.setState({ err: 'السلة فارغة. أضف منتجات أولاً.' }); return; }
         if (unavailable.length) { this.setState({ err: 'في سلتك منتجات لم تعد متاحة أو لم يُحدَّد سعرها. احذفها ثم أعد المحاولة.' }); return; }
         const phone = s.phone.trim().replace(/[\s-]+/g, '');
