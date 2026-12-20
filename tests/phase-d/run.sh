@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# اختبار المرحلة D كاملاً على قاعدة PostgreSQL محلية معزولة (لا يتصل بـ Supabase إطلاقاً).
+# الاستخدام: PGHOST=localhost PGUSER=postgres PGPASSWORD=... tests/phase-d/run.sh
+# الخطوات: قاعدة جديدة ← 001 + 002 + seed ← «قبل» ← 003..007 ← اختبارات الصلاحيات القديمة + «بعد»
+#          ← إعادة تطبيق 003..007 (التكرار آمن) ← التراجع 007..003 ← «قبل» مرة أخرى ← إعادة التطبيق ← «بعد».
+set -euo pipefail
+export PGOPTIONS="${PGOPTIONS:-} -c client_min_messages=warning"
+cd "$(dirname "$0")/../.."
+DB="${PHASE_D_DB:-raqi_phase_d}"
+case "$DB" in raqi_*) ;; *) echo "اسم القاعدة يجب أن يبدأ بـ raqi_ (حماية من تشغيله على قاعدة أخرى)"; exit 1;; esac
+P="psql -X -q -v ON_ERROR_STOP=1 -d $DB"
+step() { echo; echo "══ $*"; }
+apply_up()   { for f in 003_order_validation 004_order_abuse_protection 005_storage_hardening 006_rls_privileges_hardening 007_admin_audit_log; do $P -f supabase/migrations/$f.sql >/dev/null; echo "  ✓ $f"; done; }
+apply_down() { for f in 007 006 005 004 003; do $P -f supabase/rollback/${f}_down.sql >/dev/null; echo "  ✓ ${f}_down"; done; }
+quiet() { "$@" 2>&1 | grep -E "FAIL|ERROR|BEFORE:|AFTER:|كل الاختبارات" || true; "$@" >/dev/null 2>&1; }
+
+step "قاعدة محلية جديدة: $DB"
+psql -X -q -d postgres -c "drop database if exists $DB" -c "create database $DB" >/dev/null
+for f in tests/supabase-local-stub.sql supabase/migrations/001_schema.sql supabase/migrations/002_orders_rpc.sql supabase/seed.sql; do $P -f $f >/dev/null; done
+echo "  ✓ stub + 001 + 002 + seed"
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+# هيكل القاعدة وصلاحياتها كاملة. تُرتَّب الأسطر لأن pg_dump قد يغيّر ترتيب المنح دون اختلاف في المعنى.
+schema() { pg_dump -s -d "$DB" --no-owner | grep -v -e '^--' -e '^$' -e '^\\restrict' -e '^\\unrestrict' | sed 's/[[:space:]]*$//' | LC_ALL=C sort > "$1"; }
+schema "$TMP/base.sql"
+
+step "قبل: نقاط الضعف موجودة"; quiet $P -f tests/phase-d/before.test.sql
+step "اختبارات الصلاحيات الحالية على النسخة القديمة"; quiet $P -f tests/supabase-rls.test.sql
+step "تطبيق 003..007"; apply_up
+step "اختبارات الصلاحيات الحالية بعد التطبيق (لا تراجع في أي حماية)"; quiet $P -f tests/supabase-rls.test.sql
+step "بعد"; quiet $P -f tests/phase-d/after.test.sql
+step "إعادة تطبيق 003..007 مرة ثانية (يجب ألا يفشل)"; apply_up; quiet $P -f tests/phase-d/after.test.sql
+step "التراجع 007..003"; apply_down
+step "قبل (بعد التراجع): يجب أن يعود السلوك القديم تماماً"; quiet $P -f tests/phase-d/before.test.sql
+quiet $P -f tests/supabase-rls.test.sql
+schema "$TMP/rolled.sql"
+if diff -u "$TMP/base.sql" "$TMP/rolled.sql" > "$TMP/diff.txt"; then echo "  ✓ هيكل القاعدة بعد التراجع مطابق تماماً للأصل (pg_dump)";
+else echo "  ✗ اختلاف بعد التراجع:"; head -60 "$TMP/diff.txt"; exit 1; fi
+step "إعادة التطبيق بعد التراجع"; apply_up; quiet $P -f tests/phase-d/after.test.sql
+step "التحقق أن الاختبارات لم تترك بيانات"
+$P -tAc "select 'orders=' || (select count(*) from public.orders) || ' products=' || (select count(*) from public.products) || ' stock_set=' || (select count(*) from public.products where stock is not null)"
+echo; echo "نجحت كل خطوات المرحلة D"

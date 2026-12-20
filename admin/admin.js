@@ -62,6 +62,10 @@
     if (/Invalid login credentials/i.test(m)) return 'البريد أو كلمة المرور غير صحيحة.';
     if (/permission denied|row-level security|42501/i.test(m)) return 'لا تملك صلاحية لهذه العملية.';
     if (/duplicate key/i.test(m)) return 'القيمة مستخدمة من قبل (مكررة).';
+    if (/out_of_stock/i.test(m)) return 'لا يكفي المخزون لإعادة فتح هذا الطلب. عدّل المخزون أولاً.';
+    if (/products_stock_nonneg/i.test(m)) return 'المخزون لا يكون أقل من صفر.';
+    if (/exceeded the maximum allowed size|Payload too large|413/i.test(m)) return 'حجم الصورة أكبر من الحد المسموح (8 ميجابايت).';
+    if (/mime type|invalid_mime_type|not supported/i.test(m)) return 'نوع الملف غير مسموح. المقبول: JPG أو PNG أو WEBP.';
     if (/violates check constraint/i.test(m)) return 'قيمة غير مقبولة: ' + m;
     return m;
   }
@@ -253,13 +257,28 @@
   ['#prdQ', '#prdStatus', '#prdCat'].forEach(function (s) { $(s).addEventListener(s === '#prdQ' ? 'input' : 'change', renderProducts); });
   $('#prdNew').addEventListener('click', function () { editProduct(null); });
 
+  // نوع الصورة الحقيقي من أول بايتات الملف (التوقيع)، لا من اسمه أو النوع الذي يعلنه المتصفح.
+  async function sniffImage(file) {
+    var b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+    var at = function (i, bytes) { return bytes.every(function (x, j) { return b[i + j] === x; }); };
+    if (at(0, [0xFF, 0xD8, 0xFF])) return 'image/jpeg';
+    if (at(0, [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A])) return 'image/png';
+    if (at(0, [0x52, 0x49, 0x46, 0x46]) && at(8, [0x57, 0x45, 0x42, 0x50])) return 'image/webp';
+    return '';
+  }
+
   async function uploadImage(file, pid) {
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('الصيغ المقبولة: JPG أو PNG أو WEBP');
     if (file.size > 8 * 1024 * 1024) throw new Error('حجم الصورة أكبر من 8 ميجابايت');
-    var ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
-    var path = 'p' + (pid || 'new') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    if (file.size < 64) throw new Error('الملف فارغ أو تالف');
+    var real = await sniffImage(file);
+    if (!real) throw new Error('الملف ليس صورة JPG أو PNG أو WEBP حقيقية (تم فحص محتواه)');
+    if (real !== file.type) throw new Error('امتداد الملف لا يطابق محتواه. احفظ الصورة من جديد ثم ارفعها');
+    var ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[real];
+    var folder = String(pid || 'new').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'new';
+    var path = 'p' + folder + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
     // تُرفع الصورة كما هي دون أي تعديل على ألوانها.
-    must(await sb.storage.from('products').upload(path, file, { contentType: file.type, cacheControl: '31536000', upsert: false }));
+    must(await sb.storage.from('products').upload(path, file, { contentType: real, cacheControl: '31536000', upsert: false }));
     return sb.storage.from('products').getPublicUrl(path).data.publicUrl;
   }
 

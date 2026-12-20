@@ -19,3 +19,9 @@ grant usage on schema public, storage to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
+-- أعمدة حاوية التخزين كما في Supabase (المرحلة D)
+alter table storage.buckets add column if not exists file_size_limit bigint;
+alter table storage.buckets add column if not exists allowed_mime_types text[];
+-- كما في Supabase: الصلاحيات على storage.objects ممنوحة، وRLS هي التي تحكم
+grant select, insert, update, delete on storage.objects to anon, authenticated;
+grant select on storage.buckets to anon, authenticated;
