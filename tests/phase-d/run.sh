@@ -42,6 +42,8 @@ step "التراجع 007..003"; apply_down
 step "قبل (بعد التراجع): يجب أن يعود السلوك القديم تماماً"; quiet $P -f tests/phase-d/before.test.sql
 quiet $P -f tests/supabase-rls.test.sql
 schema "$TMP/rolled.sql"
+PGOPTIONS="$PGOPTIONS -c default_transaction_read_only=on" $P -AtF '¦' -f supabase/checks/phase_d_preflight.sql > "$TMP/pre3.txt"
+if [ "$(awk -F'¦' '$6=="⚠️" && !($1==1 && $2==15)' "$TMP/pre3.txt" | wc -l)" = 0 ]; then echo "  ✓ الفحص المسبق بعد التراجع: كل الأقسام (السياسات والصلاحيات وإعدادات الدوال) عادت ✅"; else awk -F'¦' '$6=="⚠️"' "$TMP/pre3.txt"; exit 1; fi
 if diff -u "$TMP/base.sql" "$TMP/rolled.sql" > "$TMP/diff.txt"; then echo "  ✓ هيكل القاعدة بعد التراجع مطابق تماماً للأصل (pg_dump)";
 else echo "  ✗ اختلاف بعد التراجع:"; head -60 "$TMP/diff.txt"; exit 1; fi
 step "إعادة التطبيق بعد التراجع"; apply_up; quiet $P -f tests/phase-d/after.test.sql
