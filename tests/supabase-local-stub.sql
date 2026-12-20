@@ -25,3 +25,6 @@ alter table storage.buckets add column if not exists allowed_mime_types text[];
 -- كما في Supabase: الصلاحيات على storage.objects ممنوحة، وRLS هي التي تحكم
 grant select, insert, update, delete on storage.objects to anon, authenticated;
 grant select on storage.buckets to anon, authenticated;
+-- أعمدة storage.objects كما في Supabase (لفحص المسارات والأنواع والأحجام في preflight)
+alter table storage.objects add column if not exists metadata jsonb;
+alter table storage.objects add column if not exists created_at timestamptz default now();

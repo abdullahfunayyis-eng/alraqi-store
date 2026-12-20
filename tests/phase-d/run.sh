@@ -23,6 +23,15 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 schema() { pg_dump -s -d "$DB" --no-owner | grep -v -e '^--' -e '^$' -e '^\\restrict' -e '^\\unrestrict' | sed 's/[[:space:]]*$//' | LC_ALL=C sort > "$1"; }
 schema "$TMP/base.sql"
 
+step "الفحص المسبق (preflight) في وضع القراءة فقط: يجب أن يعمل دون أي كتابة"
+PGOPTIONS="$PGOPTIONS -c default_transaction_read_only=on" $P -AtF '¦' -f supabase/checks/phase_d_preflight.sql > "$TMP/pre.txt"
+awk -F'¦' '$6=="⚠️"{print "  ⚠️ "$1"#"$2" "$3}' "$TMP/pre.txt"
+if [ "$(awk -F'¦' '$6=="⚠️" && !($1==1 && $2==15)' "$TMP/pre.txt" | wc -l)" = 0 ]; then echo "  ✓ $(wc -l < "$TMP/pre.txt") صفاً، كلها مطابقة (عدا #15: لا مشرف في القاعدة المحلية)"; else echo "  ✗ اختلافات غير متوقعة"; exit 1; fi
+# يكتشف تغيّر تعريف سياسة أو صلاحية حتى لو بقي العدد نفسه
+$P -c "begin; alter policy products_read on public.products using (true); grant insert on public.orders to anon;" \
+   -c "\\o $TMP/pre2.txt" -c "\\pset format unaligned" -c "\\pset fieldsep '¦'" -c "\\pset tuples_only on" -f supabase/checks/phase_d_preflight.sql -c "rollback" >/dev/null
+if grep -q "products_read¦.*⚠️" "$TMP/pre2.txt" && grep -q "orders ← anon¦.*⚠️" "$TMP/pre2.txt"; then echo "  ✓ تغيير تعريف سياسة RLS أو منح صلاحية يظهر ⚠️ (والعدد لم يتغير)"; else echo "  ✗ لم يُكتشف التغيير"; exit 1; fi
+
 step "قبل: نقاط الضعف موجودة"; quiet $P -f tests/phase-d/before.test.sql
 step "اختبارات الصلاحيات الحالية على النسخة القديمة"; quiet $P -f tests/supabase-rls.test.sql
 step "تطبيق 003..007"; apply_up
@@ -38,4 +47,8 @@ else echo "  ✗ اختلاف بعد التراجع:"; head -60 "$TMP/diff.txt";
 step "إعادة التطبيق بعد التراجع"; apply_up; quiet $P -f tests/phase-d/after.test.sql
 step "التحقق أن الاختبارات لم تترك بيانات"
 $P -tAc "select 'orders=' || (select count(*) from public.orders) || ' products=' || (select count(*) from public.products) || ' stock_set=' || (select count(*) from public.products where stock is not null)"
+step "الفحص اللاحق (postflight) في وضع القراءة فقط"
+PGOPTIONS="$PGOPTIONS -c default_transaction_read_only=on" $P -AtF '¦' -f supabase/checks/phase_d_postflight.sql > "$TMP/post.txt"
+if [ "$(awk -F'¦' '$5=="⚠️"' "$TMP/post.txt" | wc -l)" = 0 ]; then echo "  ✓ $(wc -l < "$TMP/post.txt") فحصاً، لا اختلاف"; else awk -F'¦' '$5=="⚠️"' "$TMP/post.txt"; exit 1; fi
+step "اختبارات التزامن (قاعدة منفصلة)"; bash tests/phase-d/concurrency.sh | grep -E "✗|النتيجة"; [ "${PIPESTATUS[0]}" = 0 ] || exit 1
 echo; echo "نجحت كل خطوات المرحلة D"

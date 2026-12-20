@@ -12,6 +12,11 @@
 --   • public.admin_audit_log(): قراءة للمشرف فقط.
 --
 -- الخصوصية: لا يسجّل أي بيانات عملاء (الجداول المراقَبة كلها إعدادات وكتالوج).
+--   (مراجعة) store_settings: محتواها الحالي معلومات عامة للمتجر (واتساب، البريد، العنوان، السجل
+--   التجاري، الرقم الضريبي، معروف، حد الشحن المجاني، أيام الاسترجاع) وكلها is_public = true.
+--   مع ذلك، أي إعداد غير عام، أو اسمه يدل على سر (key/secret/token/password…)، أو قيمته تشبه
+--   مفتاحاً (JWT أو sb_secret_ أو sk_live_…) تُستبدل قيمته في السجل بـ «[محجوب]»، فلا يُحفظ أي سر.
+--   السجل للإضافة فقط: لا يُعدَّل ولا يُحذف صف منه (مشغّل يمنع ذلك)، ولا يقرؤه إلا المشرف عبر دالة.
 -- التأثير على البيانات: جدول جديد داخل private فقط. لا تعديل على أي صف موجود.
 --   كل تعديل لاحق من اللوحة يضيف صفاً للسجل في نفس المعاملة.
 -- التراجع: supabase/rollback/007_down.sql
@@ -32,6 +37,32 @@ create table if not exists private.audit_log (
 create index if not exists audit_log_created on private.audit_log (created_at desc);
 revoke all on private.audit_log from public, anon, authenticated;
 
+-- سجل للإضافة فقط: أي تعديل أو حذف أو تفريغ يُرفض (حتى من المالك، ما لم يُعطّل المشغّل عمداً)
+create or replace function private.audit_log_append_only() returns trigger
+language plpgsql as $$
+begin
+  raise exception 'audit_log_append_only' using errcode = '42501';
+end $$;
+drop trigger if exists audit_log_no_update on private.audit_log;
+create trigger audit_log_no_update before update or delete on private.audit_log
+  for each row execute function private.audit_log_append_only();
+drop trigger if exists audit_log_no_truncate on private.audit_log;
+create trigger audit_log_no_truncate before truncate on private.audit_log
+  for each statement execute function private.audit_log_append_only();
+
+-- حجب القيم الحساسة قبل الحفظ في السجل
+create or replace function private.audit_redact(p_tbl text, r jsonb) returns jsonb
+language sql immutable as $$
+  select case
+    when r is null then null
+    when p_tbl = 'store_settings' and (
+           coalesce((r->>'is_public')::boolean, true) = false
+        or coalesce(r->>'key', '') ~* '(secret|token|passw|pwd|api[_-]?key|apikey|service[_-]?role|private|credential|jwt|smtp|webhook|signing|salt|auth)'
+        or coalesce(r->>'value', '') ~ '(eyJ[A-Za-z0-9_-]{10,}|sb_secret_|sb_publishable_|sk_(live|test)_|pk_(live|test)_|service_role|-----BEGIN)')
+      then r || jsonb_build_object('value', '[محجوب]')
+    else r end;
+$$;
+
 create or replace function private.audit_row() returns trigger
 language plpgsql security definer set search_path = private, public as $$
 declare o jsonb; n jsonb; k text;
@@ -40,11 +71,15 @@ begin
   if tg_op in ('INSERT', 'UPDATE') then n := to_jsonb(new); end if;
   if tg_op = 'UPDATE' and o = n then return new; end if;
   k := coalesce(n, o) ->> tg_argv[0];
+  o := private.audit_redact(tg_table_name, o);
+  n := private.audit_redact(tg_table_name, n);
   insert into private.audit_log (tbl, op, row_key, old_row, new_row, actor)
     values (tg_table_name, tg_op, k, o, n, auth.uid());
   return coalesce(new, old);
 end $$;
 revoke all on function private.audit_row() from public, anon, authenticated;
+revoke all on function private.audit_redact(text, jsonb) from public, anon, authenticated;
+revoke all on function private.audit_log_append_only() from public, anon, authenticated;
 
 do $$
 declare r record;

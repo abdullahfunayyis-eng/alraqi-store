@@ -10,12 +10,17 @@ update public.products set price = 199 where id = 40;
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000000a', 'admin@test'), ('00000000-0000-0000-0000-00000000000b', 'user@test');
 insert into public.admin_users (user_id, role) values ('00000000-0000-0000-0000-00000000000a', 'owner');
 
+-- الرفض إما خطأ مرمي، أو (منذ المرحلة D للكوبون غير الصالح) رد {"error": "..."} يحتوي الرمز نفسه
 create function pg_temp.expect_error(sql text, needle text) returns void language plpgsql as $$
+declare r text;
 begin
-  begin execute sql; exception when others then
+  begin execute sql into r; exception when others then
     if position(needle in sqlerrm) = 0 then raise exception 'FAIL: % → خطأ غير متوقع: %', sql, sqlerrm; end if;
     raise notice 'ok (رُفض كما يجب): %', left(sql, 70); return;
   end;
+  if r is not null and r ~ '^\{' and r::jsonb ->> 'error' = needle then
+    raise notice 'ok (رُفض برسالة): %', left(sql, 70); return;
+  end if;
   raise exception 'FAIL: كان يجب أن يُرفض: %', sql;
 end $$;
 create function pg_temp.ok(cond boolean, label text) returns void language plpgsql as $$

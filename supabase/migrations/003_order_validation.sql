@@ -8,6 +8,9 @@
 --   3) حد الشحن المجاني كان يُقرأ بحذف كل ما ليس رقماً: «100.5» تصبح 1005.
 --   4) لا حد لحجم الطلب المرسل، ولا تحقق من نوع القيم (رقم المنتج نص عشوائي ⇒ خطأ عام).
 --   5) لا قيود على جدول الطلبات نفسه تمنع حفظ مبالغ غير متسقة لو أُضيف مسار آخر للإدراج.
+--   6) (مراجعة) القراءة كانت قبل القفل: طلب يتزامن مع تعديل السعر أو الأرشفة قد يُحسب بالسعر القديم
+--      أو يُقبل لمنتج أُرشف للتو. الآن: تُقفل صفوف المنتجات أولاً بترتيب رقم المنتج، ثم يُقرأ كل
+--      شيء (الحالة والسعر والمقاسات والمخزون) بعد القفل.
 --
 -- التأثير على البيانات:
 --   • products: عمود جديد stock (فارغ = المخزون غير مُتابع، وهو الوضع الحالي لكل المنتجات).
@@ -98,6 +101,7 @@ declare
   num      text;
   oid      bigint;
   v_pid    text;
+  v_ids    int[];
   cc       constant text := '[\x01-\x09\x0B-\x1F\x7F]';            -- محارف تحكم (يُسمح بسطر جديد في الملاحظات)
   spam     constant text := '(https?://|www\.|<[a-zA-Z/!?])';       -- روابط ووسوم HTML
 begin
@@ -147,17 +151,32 @@ begin
     raise exception 'invalid_items' using errcode = '22023';
   end if;
 
-  -- المنتجات: منشورة ومسعّرة، المقاس من مقاسات المنتج نفسه، والسعر من القاعدة فقط
+  -- (1) شكل العناصر فقط، دون قراءة أي منتج بعد: الرقم والكمية، وجمع الكمية لكل منتج
   for it in select * from jsonb_array_elements(v_items) loop
     if jsonb_typeof(it) <> 'object' or coalesce(it->>'id', '') !~ '^[0-9]{1,9}$'
        or coalesce(it->>'qty', '') !~ '^[0-9]{1,3}$' then
       raise exception 'invalid_items' using errcode = '22023';
     end if;
+    v_qty := (it->>'qty')::int;
+    if v_qty < 1 or v_qty > 20 then raise exception 'invalid_qty:%', (it->>'id')::int using errcode = '22023'; end if;
+    total_qty := total_qty + v_qty;
+    v_pid := ((it->>'id')::int)::text;
+    need := jsonb_set(need, array[v_pid], to_jsonb(coalesce((need->>v_pid)::int, 0) + v_qty));
+  end loop;
+  if total_qty > 60 then raise exception 'invalid_items' using errcode = '22023'; end if;
+
+  -- (2) قفل صفوف كل المنتجات المطلوبة مرة واحدة، بترتيب ثابت حسب رقم المنتج (يمنع Deadlock بين
+  --     طلبين يطلبان المنتجات نفسها بترتيب مختلف). من يعدّل السعر أو الحالة أو المخزون الآن
+  --     ينتظر حتى ينتهي هذا الطلب، ومن بدأ قبلنا ننتظره ثم نقرأ ما حفظه.
+  select array_agg(k::int order by k::int) into v_ids from jsonb_object_keys(need) k;
+  perform 1 from public.products where id = any (v_ids) order by id for update;
+
+  -- (3) بعد القفل فقط: قراءة المنتج من جديد والتحقق أنه ما زال منشوراً ومسعّراً، والمقاس، والسعر من القاعدة
+  for it in select * from jsonb_array_elements(v_items) loop
     select * into p from public.products where id = (it->>'id')::int and status = 'active';
-    if not found then raise exception 'product_unavailable:%', it->>'id' using errcode = 'P0001'; end if;
+    if not found then raise exception 'product_unavailable:%', (it->>'id')::int using errcode = 'P0001'; end if;
     if p.price is null or p.price <= 0 then raise exception 'product_not_priced:%', p.id using errcode = 'P0001'; end if;
     v_qty := (it->>'qty')::int;
-    if v_qty < 1 or v_qty > 20 then raise exception 'invalid_qty:%', p.id using errcode = '22023'; end if;
     v_size := btrim(coalesce(it->>'size', ''));
     allowed := case when cardinality(p.sizes) > 0 then p.sizes
                     when 'shoes' = any (p.k) then array['40', '41', '42', '43', '44', '45']
@@ -169,25 +188,22 @@ begin
     if cardinality(allowed) = 0 and v_size <> '' then
       raise exception 'invalid_size:%', p.id using errcode = '22023';
     end if;
-    total_qty := total_qty + v_qty;
-    need := jsonb_set(need, array[p.id::text], to_jsonb(coalesce((need->>p.id::text)::int, 0) + v_qty));
     lines := lines || jsonb_build_object('product_id', p.id, 'name', p.name, 'size', v_size, 'price', p.price, 'qty', v_qty);
     sub := sub + p.price * v_qty;
   end loop;
-  if total_qty > 60 then raise exception 'invalid_items' using errcode = '22023'; end if;
 
-  -- المخزون: قفل صفوف المنتجات المتابَعة ثم التحقق والإنقاص (المخزون الفارغ = غير مُتابع)
-  for v_pid in select jsonb_object_keys(need) loop
-    select * into p from public.products where id = v_pid::int for update;
-    if p.stock is not null and p.stock < (need->>v_pid)::int then
-      raise exception 'out_of_stock:%', p.id using errcode = 'P0001';
+  -- (4) المخزون: الصفوف مقفلة، فالقراءة والإنقاص لا يتداخلان مع طلب آخر (المخزون الفارغ = غير مُتابع)
+  for v_pid in select k from jsonb_object_keys(need) k order by k::int loop
+    if exists (select 1 from public.products where id = v_pid::int and stock is not null and stock < (need->>v_pid)::int) then
+      raise exception 'out_of_stock:%', v_pid using errcode = 'P0001';
     end if;
   end loop;
   update public.products pr set stock = pr.stock - (need->>pr.id::text)::int
-   where pr.id in (select jsonb_object_keys(need)::int) and pr.stock is not null;
+   where pr.id = any (v_ids) and pr.stock is not null;
 
   if v_coupon is not null then
-    select c.pct into pct from public.coupons c where c.code = v_coupon and c.active;
+    -- قفل مشترك: لو عُطّل الكوبون الآن ننتظر ثم نرى الحالة الجديدة
+    select c.pct into pct from public.coupons c where c.code = v_coupon and c.active for share;
     if not found then raise exception 'invalid_coupon' using errcode = '22023'; end if;
     disc := least(round(sub * pct / 100.0), sub);
   end if;
@@ -223,12 +239,18 @@ create or replace function public.order_stock_on_status() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare r record;
 begin
+  if (new.status = 'cancelled') is distinct from (old.status = 'cancelled') then
+    -- قفل منتجات الطلب بنفس الترتيب الذي يستخدمه create_order (حسب الرقم) لتجنب Deadlock
+    perform 1 from public.products
+     where id in (select product_id from public.order_items where order_id = new.id and product_id is not null)
+     order by id for update;
+  end if;
   if new.status = 'cancelled' and old.status <> 'cancelled' then
     update public.products pr set stock = pr.stock + s.q
       from (select product_id, sum(qty) q from public.order_items where order_id = new.id and product_id is not null group by product_id) s
      where pr.id = s.product_id and pr.stock is not null;
   elsif old.status = 'cancelled' and new.status <> 'cancelled' then
-    for r in select product_id, sum(qty) q from public.order_items where order_id = new.id and product_id is not null group by product_id loop
+    for r in select product_id, sum(qty) q from public.order_items where order_id = new.id and product_id is not null group by product_id order by product_id loop
       if exists (select 1 from public.products where id = r.product_id and stock is not null and stock < r.q) then
         raise exception 'out_of_stock:%', r.product_id using errcode = 'P0001';
       end if;

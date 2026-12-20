@@ -15,7 +15,10 @@
 --   • حدود الطلب: لكل جوال 3 / 10 دقائق و10 / يوم، لكل عنوان IP 5 / 10 دقائق و30 / يوم (أعلى من حد الجوال لأن شبكات الجوال
 --     تُشارك عنوان IP واحداً بين عملاء كثيرين)،
 --     وللمتجر كله 20 / دقيقة و200 / ساعة، ورفض الطلب المطابق خلال 3 دقائق.
---   • التحقق من الكوبون: 40 محاولة لكل IP خلال 10 دقائق، وبعدها يعيد 0.
+--   • التحقق من الكوبون: 40 محاولة لكل IP خلال 10 دقائق، و600 للمتجر كله، وبعدها يعيد 0.
+--     الكوبون غير الصحيح داخل create_order يُحتسب من العدّاد نفسه (كان طريقاً للتخمين بلا حد).
+--   • (مراجعة) التزامن: كل الحدود تُفحص بعد pg_advisory_xact_lock على مفاتيحها (بترتيب ثابت)،
+--     ويُحفظ حدث الحد قبل تحرير القفل، فلا يتجاوز طلبان متزامنان الحد. انظر private.lock_keys.
 --   • دالة للمشرف فقط لقراءة السجل الأمني: public.admin_security_events.
 --
 -- طريقة البناء: نسخة 003 من create_order تُنقل كما هي إلى private.create_order_core،
@@ -114,21 +117,62 @@ do $$ begin
 end $$;
 revoke all on function private.create_order_core(jsonb) from public, anon, authenticated;
 
+-- أقفال معاملة استشارية (pg_advisory_xact_lock) لعدة مفاتيح، بترتيب ثابت دائماً (حسب قيمة
+-- المفتاح المجزّأ تصاعدياً)، فلا يحدث Deadlock مهما اختلفت المفاتيح بين دالتين أو طلبين.
+-- القفل يبقى حتى نهاية المعاملة (أي حتى يُحفظ الطلب وأحداث الحد)، ثم يُحرَّر تلقائياً.
+-- قاعدة: كل دالة تأخذ كل أقفالها الاستشارية في استدعاء واحد لهذه الدالة، قبل أي قفل صفوف.
+create or replace function private.lock_keys(p_keys text[]) returns void
+language plpgsql volatile security definer set search_path = private, public as $$
+declare k bigint;
+begin
+  for k in select distinct hashtextextended('raqi:' || x, 0) from unnest(p_keys) x where x is not null order by 1 loop
+    perform pg_advisory_xact_lock(k);
+  end loop;
+end $$;
+
 create or replace function public.create_order(payload jsonb) returns jsonb
 language plpgsql volatile security definer
 set search_path = public
 set statement_timeout = '5s'
+set lock_timeout = '3s'
 as $$
 declare
   client  text := private.client_fingerprint();
   v_phone text := public.normalize_sa_phone(payload->>'phone');
+  v_coupon text;
   phone_k text;
   fp      text;
   reason  text;
   res     jsonb;
+  err_msg text;
 begin
   if random() < 0.02 then perform private.prune(); end if;
 
+  if jsonb_typeof(payload) = 'object' then
+    v_coupon := nullif(upper(btrim(coalesce(payload->>'coupon', ''))), '');
+  end if;
+  if v_phone is not null then
+    phone_k := private.fingerprint('phone:' || v_phone);
+    if jsonb_typeof(payload->'items') = 'array' then
+      select string_agg(x, ',' order by x) into fp
+        from (select coalesce(e->>'id', '') || ':' || btrim(coalesce(e->>'size', '')) || ':' || coalesce(e->>'qty', '') x
+              from jsonb_array_elements(payload->'items') e) t;
+      fp := private.fingerprint('order:' || v_phone || '|' || coalesce(fp, ''));
+    end if;
+  end if;
+
+  -- (1) الأقفال أولاً: الحد العام، ثم IP والجوال والكوبون (بترتيب ثابت داخل lock_keys).
+  --     طلبان متزامنان لا يستطيعان قراءة العدّاد نفسه قبل أن يحفظ أحدهما حدثه.
+  begin
+    perform private.lock_keys(array['order:global', 'order:ip:' || client, 'order:phone:' || phone_k,
+                                    case when v_coupon is not null then 'coupon:ip:' || client end,
+                                    case when v_coupon is not null then 'coupon:global' end]);
+  exception when lock_not_available then
+    perform private.log_security('store_busy', client, jsonb_build_object('fn', 'create_order', 'why', 'lock_timeout'));
+    return jsonb_build_object('error', 'store_busy', 'message', 'store_busy');
+  end;
+
+  -- (2) بعد الحصول على الأقفال: إعادة فحص كل الحدود على بيانات محفوظة فعلاً
   -- الحد العام للمتجر (يحمي من الإغراق الموزّع)
   if (select count(*) from public.orders where created_at > now() - interval '1 minute') >= 20
      or (select count(*) from public.orders where created_at > now() - interval '1 hour') >= 200 then
@@ -142,8 +186,7 @@ begin
     reason := 'too_many_orders';
   end if;
 
-  if reason is null and v_phone is not null then
-    phone_k := private.fingerprint('phone:' || v_phone);
+  if reason is null and phone_k is not null then
     -- لكل رقم جوال
     if private.rate_count('order_phone', phone_k, interval '10 minutes') >= 3
        or private.rate_count('order_phone', phone_k, interval '1 day') >= 10
@@ -151,13 +194,15 @@ begin
       reason := 'too_many_orders';
     end if;
     -- الطلب نفسه (الجوال + المنتجات والمقاسات والكميات) خلال 3 دقائق
-    if reason is null and jsonb_typeof(payload->'items') = 'array' then
-      select string_agg(x, ',' order by x) into fp
-        from (select coalesce(e->>'id', '') || ':' || btrim(coalesce(e->>'size', '')) || ':' || coalesce(e->>'qty', '') x
-              from jsonb_array_elements(payload->'items') e) t;
-      fp := private.fingerprint('order:' || v_phone || '|' || coalesce(fp, ''));
-      if private.rate_count('order_fp', fp, interval '3 minutes') > 0 then reason := 'duplicate_order'; end if;
+    if reason is null and fp is not null and private.rate_count('order_fp', fp, interval '3 minutes') > 0 then
+      reason := 'duplicate_order';
     end if;
+  end if;
+
+  -- تخمين الكوبونات عبر الطلب نفسه: نفس عدّاد check_coupon لكل IP
+  if reason is null and v_coupon is not null and client is not null
+     and private.rate_count('coupon_ip', client, interval '10 minutes') >= 40 then
+    reason := 'coupon_rate_limited';
   end if;
 
   if reason is not null then
@@ -165,7 +210,23 @@ begin
     return jsonb_build_object('error', reason, 'message', reason);
   end if;
 
-  res := private.create_order_core(payload);   -- أي خطأ تحقق يُرمى من هنا كما في 003
+  -- (3) إنشاء الطلب. الكوبون غير الصحيح يُحتسب محاولة (ولا يُرمى خطأ يلغي تسجيلها)،
+  --     وأي خطأ تحقق آخر يُرمى كما في 003.
+  begin
+    res := private.create_order_core(payload);
+  exception
+    when lock_not_available then
+      perform private.log_security('store_busy', client, jsonb_build_object('fn', 'create_order', 'why', 'row_lock_timeout'));
+      return jsonb_build_object('error', 'store_busy', 'message', 'store_busy');
+    when others then
+      get stacked diagnostics err_msg = message_text;
+      if err_msg = 'invalid_coupon' then
+        if client is not null then insert into private.rate_events (bucket, key) values ('coupon_ip', client); end if;
+        insert into private.rate_events (bucket, key) values ('coupon_all', 'all');
+        return jsonb_build_object('error', 'invalid_coupon', 'message', 'invalid_coupon');
+      end if;
+      raise;
+  end;
 
   if client is not null then insert into private.rate_events (bucket, key) values ('order_ip', client); end if;
   if phone_k is not null then insert into private.rate_events (bucket, key) values ('order_phone', phone_k); end if;
@@ -175,14 +236,31 @@ end $$;
 revoke all on function public.create_order(jsonb) from public;
 grant execute on function public.create_order(jsonb) to anon, authenticated;
 
--- التحقق من الكوبون: نفس النتيجة، مع حد لكل IP ضد التخمين
+-- التحقق من الكوبون: نفس النتيجة، مع حد لكل IP (40 / 10 دقائق) وحد عام للمتجر (600 / 10 دقائق)
+-- ضد التخمين. العدّ والإضافة يتمّان تحت قفل، فالطلبات المتزامنة لا تتجاوز الحد.
 create or replace function public.check_coupon(code text) returns int
-language plpgsql volatile security definer set search_path = public as $$
-declare client text := private.client_fingerprint();
+language plpgsql volatile security definer set search_path = public
+set lock_timeout = '3s'
+as $$
+declare client text := private.client_fingerprint(); n int;
 begin
+  begin
+    perform private.lock_keys(array['coupon:global', 'coupon:ip:' || client]);
+  exception when lock_not_available then
+    return 0;
+  end;
+  n := private.rate_count('coupon_all', 'all', interval '10 minutes');
+  if n >= 600 then
+    if n = 600 then
+      perform private.log_security('coupon_global_limited', null, '{}'::jsonb);
+      insert into private.rate_events (bucket, key) values ('coupon_all', 'all');
+    end if;
+    return 0;
+  end if;
   if client is not null then
-    if private.rate_count('coupon_ip', client, interval '10 minutes') >= 40 then
-      if private.rate_count('coupon_ip', client, interval '10 minutes') = 40 then
+    n := private.rate_count('coupon_ip', client, interval '10 minutes');
+    if n >= 40 then
+      if n = 40 then
         perform private.log_security('coupon_rate_limited', client, '{}'::jsonb);
         insert into private.rate_events (bucket, key) values ('coupon_ip', client);
       end if;
@@ -190,6 +268,7 @@ begin
     end if;
     insert into private.rate_events (bucket, key) values ('coupon_ip', client);
   end if;
+  insert into private.rate_events (bucket, key) values ('coupon_all', 'all');
   if code is null or length(code) > 30 then return 0; end if;
   return coalesce((select pct from public.coupons c where c.code = upper(btrim(check_coupon.code)) and c.active), 0);
 end $$;

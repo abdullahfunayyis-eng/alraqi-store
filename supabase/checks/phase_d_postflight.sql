@@ -22,9 +22,18 @@ with checks(n, label, expected, actual) as (
   (15, 'أنواع الحاوية', '{image/jpeg,image/png,image/webp}', (select allowed_mime_types::text from storage.buckets where id = 'products')),
   (16, 'سياسات الحاوية الجديدة', 'products_bucket_admin_delete,products_bucket_admin_insert,products_bucket_admin_select,products_bucket_admin_update',
         (select string_agg(policyname, ',' order by policyname) from pg_policies where schemaname = 'storage' and tablename = 'objects' and policyname like 'products_bucket%')),
-  (17, 'مشغّلات سجل التدقيق (7)', '7', (select count(*)::text from pg_trigger where tgname like 'audit_%' and not tgisinternal)),
+  (17, 'مشغّلات سجل التدقيق على الجداول (7)', '7', (select count(*)::text from pg_trigger t join pg_class c on c.oid = t.tgrelid join pg_namespace n on n.oid = c.relnamespace
+         where n.nspname = 'public' and t.tgname like 'audit_%' and not t.tgisinternal)),
   (18, 'مشغّل المخزون عند تغيير حالة الطلب', '1', (select count(*)::text from pg_trigger where tgname = 'orders_stock_on_status')),
-  (19, 'الكتالوج يعمل (عدد المنتجات الظاهرة)', '(نفس العدد قبل التطبيق)', (select jsonb_array_length(public.get_catalog()->'products')::text))
+  (19, 'الكتالوج يعمل (عدد المنتجات الظاهرة)', '(نفس العدد قبل التطبيق)', (select jsonb_array_length(public.get_catalog()->'products')::text)),
+  (20, 'دالة الأقفال المرتبة موجودة', 'true', (select (to_regprocedure('private.lock_keys(text[])') is not null)::text)),
+  (21, 'create_order: مهلة انتظار القفل 3s', 'true', (select (proconfig @> array['lock_timeout=3s'])::text from pg_proc where oid = to_regprocedure('public.create_order(jsonb)'))),
+  (22, 'check_coupon: مهلة انتظار القفل 3s', 'true', (select (proconfig @> array['lock_timeout=3s'])::text from pg_proc where oid = to_regprocedure('public.check_coupon(text)'))),
+  (23, 'سجل التدقيق للإضافة فقط (مشغّلان)', '2', (select count(*)::text from pg_trigger where tgrelid = to_regclass('private.audit_log') and tgname in ('audit_log_no_update', 'audit_log_no_truncate'))),
+  (24, 'حجب القيم الحساسة في سجل التدقيق', 'true', (select (to_regprocedure('private.audit_redact(text,jsonb)') is not null)::text)),
+  (25, 'الزائر والمستخدم المسجّل لا يقرآن سجل التدقيق', 'false,false', (select has_table_privilege('anon', 'private.audit_log', 'SELECT')::text || ',' || has_table_privilege('authenticated', 'private.audit_log', 'SELECT')::text)),
+  (26, 'أي سر مكشوف في سجل التدقيق', '0', (select count(*)::text from private.audit_log where tbl = 'store_settings'
+         and coalesce(new_row->>'value', old_row->>'value', '') ~ '(eyJ[A-Za-z0-9_-]{10,}|sb_secret_|sk_(live|test)_|service_role|-----BEGIN)'))
 )
 select n as "#", label as "الفحص", expected as "المتوقع", coalesce(actual, '(غير موجود)') as "الفعلي",
        case when expected like '(%' then 'ℹ️' when actual = expected then '✅' else '⚠️' end as "النتيجة"

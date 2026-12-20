@@ -11,5 +11,7 @@ begin
 end $$;
 drop function if exists public.admin_audit_log(int);
 drop function if exists private.audit_row();
-drop table if exists private.audit_log;
+drop table if exists private.audit_log;   -- يحذف معه مشغّلي منع التعديل
+drop function if exists private.audit_log_append_only();
+drop function if exists private.audit_redact(text, jsonb);
 commit;

@@ -17,6 +17,7 @@ $$;
 revoke all on function public.check_coupon(text) from public;
 grant execute on function public.check_coupon(text) to anon, authenticated;
 
+drop function if exists private.lock_keys(text[]);
 drop function if exists private.prune();
 drop function if exists private.log_security(text, text, jsonb);
 drop function if exists private.rate_count(text, text, interval);
